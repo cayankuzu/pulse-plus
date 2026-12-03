@@ -2849,7 +2849,7 @@ body.build3d-locked .topbar {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  max-width: 260px;
+  max-width: 340px;
   padding: 4px 10px 4px 8px;
   border-radius: 999px;
   background: rgba(10, 12, 18, 0.88);
@@ -3124,6 +3124,11 @@ body.build3d-locked .topbar {
   border-color: rgba(52, 211, 153, 0.22);
 }
 
+.b3d-sec-warn {
+  background: rgba(239, 68, 68, 0.07);
+  border-color: rgba(239, 68, 68, 0.34);
+}
+
 .b3d-sec-lbl {
   font-family: var(--font-mono);
   font-size: 10px;
@@ -3134,6 +3139,19 @@ body.build3d-locked .topbar {
 
 .b3d-sec-why .b3d-sec-lbl { color: var(--gold); }
 .b3d-sec-how .b3d-sec-lbl { color: var(--mint); }
+.b3d-sec-warn .b3d-sec-lbl { color: #f87171; }
+.b3d-sec-warn p { color: #fecaca; }
+
+.b3d-wire-trigger {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.09);
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+.b3d-wire-trigger:hover {
+  background: rgba(56, 189, 248, 0.16);
+  color: #bae6fd;
+}
 
 .b3d-sec p {
   font-size: 12.5px;
@@ -3322,6 +3340,77 @@ body.build3d-locked .topbar {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 12px;
   color: var(--text-2);
+}
+
+/* ---------- CH1-CH8 Master Wiring & Pinout Matrix Table ---------- */
+.b3d-wiring-table-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(14, 16, 23, 0.92);
+}
+
+.b3d-wiring-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  min-width: 920px;
+}
+
+.b3d-wiring-table th {
+  position: sticky;
+  top: 0;
+  background: #141824;
+  color: var(--gold);
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(232, 196, 118, 0.28);
+}
+
+.b3d-wiring-table td {
+  padding: 10px 12px;
+  color: var(--text-2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  line-height: 1.4;
+}
+
+.b3d-wiring-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.b3d-wiring-table td.w-ch {
+  color: var(--gold);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.b3d-wiring-table td.w-amp {
+  color: var(--mint);
+  font-weight: 600;
+}
+
+.b3d-wiring-table td.w-res {
+  color: #fbbf24;
+}
+
+.b3d-wiring-table td.w-piezo {
+  color: #e2e8f0;
+}
+
+.b3d-wiring-foot {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.09);
+  border: 1px solid rgba(239, 68, 68, 0.34);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #fecaca;
 }
 
 /* ---------- Responsive ---------- */

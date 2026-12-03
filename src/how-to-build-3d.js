@@ -2,14 +2,19 @@
  * PULSE+ — Full-Viewport Wheel-Driven 3D WebGL "How to Build" Experience (TR / EN)
  *
  * Docked Split-Workbench Architecture (Zero Panel Overlap):
- * - Left / Center Column: Dedicated unobstructed 3D WebGL Stage (Three.js PBR models,
- *   auto-aspect camera framing, animated epoxy syringe, giant 3D piezo cutaway,
- *   3D dimension arrows, symmetrical 4-amp layout, color-coded 7.1 cables, 12,000 3D sand grains).
- * - Right Column: Docked 10-Step Master Engineering Dossier with step-specific high-contrast
- *   SVG technical blueprints (millimeter coordinates, piezo +/- solder polarity, 100Ω resistor
- *   series circuit, TPA3116D2 terminal pinout, 7.1 jack color mapping, troubleshooting).
- * - Locked Full-Viewport (`overflow: hidden`): Scrolling the mouse wheel anywhere scrubs the
- *   10-stage assembly timeline smoothly without scrolling the page.
+ * - Left / Center Column: Dedicated unobstructed 3D WebGL Stage (Three.js PBR models with
+ *   printed PCB/plate/DAC silkscreens, properly oriented 4x TPA3116D2 amps, zero-clipping
+ *   perimeter cable routing for all 16 piezo leads + 16 amp BTL speaker wires + 1-to-4 DC
+ *   power splitter + 4 color-coded 3.5mm TRS AUX cables + USB cable, animated signal pulses,
+ *   giant isolated 3D piezo soldering cutaway with twisted-pair leads & soldering iron,
+ *   animated 3D epoxy syringe, eye-level 20mm air-gap cross-section, 12,000 3D sand grains).
+ * - Right Column: Docked 10-Step Master Engineering Dossier with custom step-specific SVG
+ *   engineering schematics (millimeter ruler, piezo +/- & strain relief, epoxy layer stack,
+ *   eye-level correct vs wrong, 100Ω 2W series resistor + direct BTL return, TPA3116D2 BTL
+ *   pinout & 24V center-positive jack, 3.5mm TRS Tip/Ring/Sleeve & 7.1 jack color mapping,
+ *   multimeter pre-power check & troubleshooting) + Warning Callouts.
+ * - Full-Screen Overlays: Zero-Link Parts & Alternatives Inventory (P-01..P-07) AND Complete
+ *   End-to-End CH1–CH8 Master Wiring & Pinout Matrix.
  */
 
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
@@ -33,89 +38,97 @@ function smoothstep(edge0, edge1, x) {
 function getStepBlueprintSVG(stepIdx, lang = 'tr') {
   const tr = lang !== 'en';
   switch (stepIdx) {
-    case 0: // Step 1: Full System Signal Flow Block Diagram
+    case 0: // Step 1: Full System Signal Flow & Power Block Diagram
       return `
-        <svg viewBox="0 0 420 118" class="b3d-blueprint-svg" xmlns="http://www.w3.org/2000/svg">
-          <rect x="1" y="1" width="418" height="116" rx="10" fill="#090b10" stroke="rgba(232,196,118,0.28)"/>
-          <text x="12" y="17" fill="#e8c476" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700">
-            ${tr ? 'SİNYAL AKIŞ ŞEMASI (PC → 8 BAĞIMSIZ FAZ-SENKRON KANAL → PLAKA)' : 'SIGNAL FLOW ARCHITECTURE (PC → 8 PHASE-LOCKED CHANNELS → PLATE)'}
+        <svg viewBox="0 0 420 124" class="b3d-blueprint-svg" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="418" height="122" rx="10" fill="#090b10" stroke="rgba(232,196,118,0.28)"/>
+          <text x="12" y="17" fill="#e8c476" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">
+            ${tr ? 'SİNYAL & GÜÇ AKIŞ ŞEMASI (PC → 8 BAĞIMSIZ BTL KANAL → PLAKA)' : 'SIGNAL & POWER ARCHITECTURE (PC → 8 INDEPENDENT BTL CHANNELS → PLATE)'}
           </text>
-          <!-- Blocks -->
-          <rect x="10" y="28" width="66" height="52" rx="6" fill="#131722" stroke="#38bdf8" stroke-width="1.2"/>
-          <text x="43" y="49" text-anchor="middle" fill="#f4f4f5" font-size="9" font-family="Inter, sans-serif" font-weight="700">PC / Laptop</text>
-          <text x="43" y="62" text-anchor="middle" fill="#38bdf8" font-size="8" font-family="JetBrains Mono, monospace">PULSE+ Web</text>
-          <text x="43" y="73" text-anchor="middle" fill="#9ca3af" font-size="7.5" font-family="JetBrains Mono, monospace">8 Frekans</text>
+          <rect x="10" y="27" width="66" height="54" rx="6" fill="#131722" stroke="#38bdf8" stroke-width="1.2"/>
+          <text x="43" y="45" text-anchor="middle" fill="#f4f4f5" font-size="8.5" font-family="Inter, sans-serif" font-weight="700">PC / Laptop</text>
+          <text x="43" y="58" text-anchor="middle" fill="#38bdf8" font-size="7.5" font-family="JetBrains Mono, monospace">PULSE+ Web</text>
+          <text x="43" y="70" text-anchor="middle" fill="#9ca3af" font-size="7" font-family="JetBrains Mono, monospace">8× Faz/Hz</text>
 
-          <path d="M76 54 L94 54" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr)"/>
-          <text x="85" y="48" text-anchor="middle" fill="#38bdf8" font-size="7" font-family="JetBrains Mono, monospace">USB</text>
+          <line x1="76" y1="54" x2="94" y2="54" stroke="#38bdf8" stroke-width="1.8"/>
+          <text x="85" y="43" text-anchor="middle" fill="#38bdf8" font-size="6.3" font-family="JetBrains Mono, monospace">USB</text>
 
-          <rect x="94" y="28" width="76" height="52" rx="6" fill="#131722" stroke="#e8c476" stroke-width="1.2"/>
-          <text x="132" y="47" text-anchor="middle" fill="#f4f4f5" font-size="8.5" font-family="Inter, sans-serif" font-weight="700">${tr ? '7.1 USB DAC' : '7.1 USB Card'}</text>
-          <text x="132" y="59" text-anchor="middle" fill="#e8c476" font-size="7.5" font-family="JetBrains Mono, monospace">4× 3.5mm Jak</text>
-          <text x="132" y="71" text-anchor="middle" fill="#34d399" font-size="7.5" font-family="JetBrains Mono, monospace">48kHz Senkron</text>
+          <rect x="94" y="27" width="74" height="54" rx="6" fill="#131722" stroke="#e8c476" stroke-width="1.2"/>
+          <text x="131" y="44" text-anchor="middle" fill="#f4f4f5" font-size="8.2" font-family="Inter, sans-serif" font-weight="700">${tr ? '7.1 USB DAC' : '7.1 USB Card'}</text>
+          <text x="131" y="57" text-anchor="middle" fill="#e8c476" font-size="7.2" font-family="JetBrains Mono, monospace">4× TRS 3.5mm</text>
+          <text x="131" y="69" text-anchor="middle" fill="#34d399" font-size="7.2" font-family="JetBrains Mono, monospace">48kHz Senkron</text>
 
-          <path d="M170 54 L190 54" stroke="#e8c476" stroke-width="1.6"/>
-          <text x="180" y="47" text-anchor="middle" fill="#e8c476" font-size="7" font-family="JetBrains Mono, monospace">4×AUX</text>
+          <line x1="168" y1="54" x2="194" y2="54" stroke="#e8c476" stroke-width="1.8"/>
+          <text x="181" y="43" text-anchor="middle" fill="#e8c476" font-size="6.3" font-family="JetBrains Mono, monospace">4×TRS</text>
 
-          <rect x="190" y="28" width="78" height="52" rx="6" fill="#131722" stroke="#34d399" stroke-width="1.2"/>
-          <text x="229" y="47" text-anchor="middle" fill="#f4f4f5" font-size="8.5" font-family="Inter, sans-serif" font-weight="700">4× TPA3116D2</text>
-          <text x="229" y="59" text-anchor="middle" fill="#34d399" font-size="7.5" font-family="JetBrains Mono, monospace">8 Kanal Amfi</text>
-          <text x="229" y="71" text-anchor="middle" fill="#9ca3af" font-size="7.5" font-family="JetBrains Mono, monospace">24V 5A DC</text>
+          <rect x="194" y="27" width="76" height="54" rx="6" fill="#131722" stroke="#34d399" stroke-width="1.2"/>
+          <text x="232" y="44" text-anchor="middle" fill="#f4f4f5" font-size="8.1" font-family="Inter, sans-serif" font-weight="700">4× TPA3116D2</text>
+          <text x="232" y="57" text-anchor="middle" fill="#34d399" font-size="7.2" font-family="JetBrains Mono, monospace">8× BTL Çıkış</text>
+          <text x="232" y="69" text-anchor="middle" fill="#f59e0b" font-size="7" font-family="JetBrains Mono, monospace">24V 5A (1→4)</text>
 
-          <path d="M268 54 L288 54" stroke="#f59e0b" stroke-width="1.6"/>
-          <text x="278" y="47" text-anchor="middle" fill="#f59e0b" font-size="7" font-family="JetBrains Mono, monospace">8×100Ω</text>
+          <line x1="270" y1="54" x2="298" y2="54" stroke="#ef4444" stroke-width="1.8"/>
+          <text x="284" y="43" text-anchor="middle" fill="#f59e0b" font-size="6.2" font-family="JetBrains Mono, monospace">8×100Ω</text>
 
-          <rect x="288" y="28" width="120" height="52" rx="6" fill="#131722" stroke="#e8c476" stroke-width="1.4"/>
-          <text x="348" y="47" text-anchor="middle" fill="#e8c476" font-size="8.5" font-family="Inter, sans-serif" font-weight="700">${tr ? '8× Piezo + Plaka' : '8× Piezo + Plate'}</text>
-          <text x="348" y="59" text-anchor="middle" fill="#f4f4f5" font-size="7.5" font-family="JetBrains Mono, monospace">250×250×1.0 mm Al</text>
-          <text x="348" y="71" text-anchor="middle" fill="#34d399" font-size="7.5" font-family="JetBrains Mono, monospace">${tr ? 'Alttan Paralel (±z)' : 'Underside Parallel'}</text>
+          <rect x="298" y="27" width="112" height="54" rx="6" fill="#131722" stroke="#e8c476" stroke-width="1.4"/>
+          <text x="354" y="44" text-anchor="middle" fill="#e8c476" font-size="8.1" font-family="Inter, sans-serif" font-weight="700">${tr ? '8× Piezo + Plaka' : '8× Piezo + Plate'}</text>
+          <text x="354" y="57" text-anchor="middle" fill="#f4f4f5" font-size="7.1" font-family="JetBrains Mono, monospace">250×250×1.0mm Al</text>
+          <text x="354" y="69" text-anchor="middle" fill="#34d399" font-size="7.1" font-family="JetBrains Mono, monospace">${tr ? 'Alttan Paralel (±z)' : 'Underside Parallel'}</text>
 
-          <text x="210" y="102" text-anchor="middle" fill="#a1a1aa" font-size="8.5" font-family="JetBrains Mono, monospace">
-            ${tr ? '✓ Arduino / Kodlama Yok   ✓ Plakada Delik/Oluk Yok   ✓ Tamamen Standart Parçalar' : '✓ No Arduino / Coding   ✓ No Plate Grooves/Holes   ✓ 100% Off-The-Shelf Parts'}
+          <text x="210" y="99" text-anchor="middle" fill="#d4d4d8" font-size="7.8" font-family="JetBrains Mono, monospace">
+            ${tr ? 'Toplam Kablo: 1×USB + 4×TRS AUX + 1×(1→4 DC) + 8×Burgu Çift (16 Tel)' : 'Total Cables: 1×USB + 4×TRS AUX + 1×(1→4 DC) + 8×Twisted Pairs (16 Wires)'}
+          </text>
+          <text x="210" y="113" text-anchor="middle" fill="#34d399" font-size="7.8" font-family="JetBrains Mono, monospace">
+            ${tr ? '✓ Arduino/Kod Yok   ✓ Plakada Delik/Oluk Yok   ✓ Her Kanal Bağımsız BTL' : '✓ No Arduino/Code   ✓ No Plate Grooves/Holes   ✓ Independent BTL Channels'}
           </text>
         </svg>`;
 
     case 1: // Step 2: Exact Millimeter Coordinates on the 250x250mm Plate
       return `
-        <svg viewBox="0 0 420 132" class="b3d-blueprint-svg" xmlns="http://www.w3.org/2000/svg">
-          <rect x="1" y="1" width="418" height="130" rx="10" fill="#090b10" stroke="rgba(232,196,118,0.28)"/>
-          <text x="12" y="17" fill="#e8c476" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700">
+        <svg viewBox="0 0 420 136" class="b3d-blueprint-svg" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="418" height="134" rx="10" fill="#090b10" stroke="rgba(232,196,118,0.28)"/>
+          <text x="12" y="17" fill="#e8c476" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">
             ${tr ? 'PLAKA ALT YÜZÜ MİLİMETRİK İŞARETLEME CETVELİ (250 × 250 mm)' : 'PLATE UNDERSIDE MILLIMETER MARKING BLUEPRINT (250 × 250 mm)'}
           </text>
-          <!-- Square Plate Diagram -->
-          <rect x="26" y="25" width="96" height="96" fill="#181c26" stroke="#94a3b8" stroke-width="1.5"/>
-          <!-- 4 Foam Pad Squares (35mm from corner) -->
-          <rect x="36" y="35" width="12" height="12" fill="rgba(52,211,153,0.25)" stroke="#34d399" stroke-width="1.2"/>
-          <rect x="100" y="35" width="12" height="12" fill="rgba(52,211,153,0.25)" stroke="#34d399" stroke-width="1.2"/>
-          <rect x="36" y="99" width="12" height="12" fill="rgba(52,211,153,0.25)" stroke="#34d399" stroke-width="1.2"/>
-          <rect x="100" y="99" width="12" height="12" fill="rgba(52,211,153,0.25)" stroke="#34d399" stroke-width="1.2"/>
-          <!-- 8 Piezo Circles (85mm and 165mm along each 250mm edge, 18mm inset) -->
-          <circle cx="58" cy="33" r="6" fill="rgba(232,196,118,0.25)" stroke="#e8c476" stroke-width="1.2"/>
-          <circle cx="90" cy="33" r="6" fill="rgba(232,196,118,0.25)" stroke="#e8c476" stroke-width="1.2"/>
-          <circle cx="114" cy="57" r="6" fill="rgba(232,196,118,0.25)" stroke="#e8c476" stroke-width="1.2"/>
-          <circle cx="114" cy="89" r="6" fill="rgba(232,196,118,0.25)" stroke="#e8c476" stroke-width="1.2"/>
-          <circle cx="90" cy="113" r="6" fill="rgba(232,196,118,0.25)" stroke="#e8c476" stroke-width="1.2"/>
-          <circle cx="58" cy="113" r="6" fill="rgba(232,196,118,0.25)" stroke="#e8c476" stroke-width="1.2"/>
-          <circle cx="34" cy="89" r="6" fill="rgba(232,196,118,0.25)" stroke="#e8c476" stroke-width="1.2"/>
-          <circle cx="34" cy="57" r="6" fill="rgba(232,196,118,0.25)" stroke="#e8c476" stroke-width="1.2"/>
-          <!-- Coordinate Legend on Right -->
-          <text x="138" y="42" fill="#e8c476" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">
-            ${tr ? '● 8× Piezo Merkezi (P1..P8):' : '● 8× Piezo Centers (P1..P8):'}
+          <rect x="26" y="26" width="98" height="98" fill="#181c26" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="36" y="36" width="12" height="12" fill="rgba(52,211,153,0.25)" stroke="#34d399" stroke-width="1.2"/>
+          <rect x="102" y="36" width="12" height="12" fill="rgba(52,211,153,0.25)" stroke="#34d399" stroke-width="1.2"/>
+          <rect x="36" y="102" width="12" height="12" fill="rgba(52,211,153,0.25)" stroke="#34d399" stroke-width="1.2"/>
+          <rect x="102" y="102" width="12" height="12" fill="rgba(52,211,153,0.25)" stroke="#34d399" stroke-width="1.2"/>
+          <!-- P1..P8 -->
+          <circle cx="59" cy="34" r="6" fill="rgba(232,196,118,0.25)" stroke="#e8c476" stroke-width="1.2"/>
+          <text x="59" y="36.5" text-anchor="middle" fill="#e8c476" font-size="5.8" font-family="JetBrains Mono, monospace" font-weight="700">P1</text>
+          <circle cx="91" cy="34" r="6" fill="rgba(232,196,118,0.25)" stroke="#e8c476" stroke-width="1.2"/>
+          <text x="91" y="36.5" text-anchor="middle" fill="#e8c476" font-size="5.8" font-family="JetBrains Mono, monospace" font-weight="700">P2</text>
+          <circle cx="116" cy="59" r="6" fill="rgba(232,196,118,0.25)" stroke="#e8c476" stroke-width="1.2"/>
+          <text x="116" y="61.5" text-anchor="middle" fill="#e8c476" font-size="5.8" font-family="JetBrains Mono, monospace" font-weight="700">P3</text>
+          <circle cx="116" cy="91" r="6" fill="rgba(232,196,118,0.25)" stroke="#e8c476" stroke-width="1.2"/>
+          <text x="116" y="93.5" text-anchor="middle" fill="#e8c476" font-size="5.8" font-family="JetBrains Mono, monospace" font-weight="700">P4</text>
+          <circle cx="91" cy="116" r="6" fill="rgba(232,196,118,0.25)" stroke="#e8c476" stroke-width="1.2"/>
+          <text x="91" y="118.5" text-anchor="middle" fill="#e8c476" font-size="5.8" font-family="JetBrains Mono, monospace" font-weight="700">P5</text>
+          <circle cx="59" cy="116" r="6" fill="rgba(232,196,118,0.25)" stroke="#e8c476" stroke-width="1.2"/>
+          <text x="59" y="118.5" text-anchor="middle" fill="#e8c476" font-size="5.8" font-family="JetBrains Mono, monospace" font-weight="700">P6</text>
+          <circle cx="34" cy="91" r="6" fill="rgba(232,196,118,0.25)" stroke="#e8c476" stroke-width="1.2"/>
+          <text x="34" y="93.5" text-anchor="middle" fill="#e8c476" font-size="5.8" font-family="JetBrains Mono, monospace" font-weight="700">P7</text>
+          <circle cx="34" cy="59" r="6" fill="rgba(232,196,118,0.25)" stroke="#e8c476" stroke-width="1.2"/>
+          <text x="34" y="61.5" text-anchor="middle" fill="#e8c476" font-size="5.8" font-family="JetBrains Mono, monospace" font-weight="700">P8</text>
+
+          <text x="138" y="40" fill="#e8c476" font-size="8.8" font-family="JetBrains Mono, monospace" font-weight="700">
+            ${tr ? '● 8× Piezo Merkezi (Saat Yönünde P1..P8):' : '● 8× Piezo Centers (Clockwise P1..P8):'}
           </text>
-          <text x="138" y="56" fill="#d4d4d8" font-size="8.5" font-family="JetBrains Mono, monospace">
-            ${tr ? '• Kenar boyunca: Sol köşeden 85 mm ve 165 mm' : '• Along edge: 85 mm and 165 mm from corner'}
+          <text x="138" y="54" fill="#d4d4d8" font-size="8" font-family="JetBrains Mono, monospace">
+            ${tr ? '• Kenar boyunca: Köşeden 85 mm ve 165 mm' : '• Along each 250mm edge: 85 mm & 165 mm'}
           </text>
-          <text x="138" y="70" fill="#d4d4d8" font-size="8.5" font-family="JetBrains Mono, monospace">
-            ${tr ? '• Kenardan içeri: 18 mm (disk kenara sıfır oturur)' : '• Inset from edge: 18 mm (35mm disc sits flush)'}
+          <text x="138" y="68" fill="#d4d4d8" font-size="8" font-family="JetBrains Mono, monospace">
+            ${tr ? '• Kenardan içeri: 18 mm (Ø35mm disk tam oturur)' : '• Inset from edge: 18 mm (Ø35mm disc sits flush)'}
           </text>
-          <text x="138" y="92" fill="#34d399" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">
+          <text x="138" y="88" fill="#34d399" font-size="8.8" font-family="JetBrains Mono, monospace" font-weight="700">
             ${tr ? '■ 4× Sünger Takoz Merkezi (T1..T4):' : '■ 4× Foam Pad Centers (T1..T4):'}
           </text>
-          <text x="138" y="106" fill="#d4d4d8" font-size="8.5" font-family="JetBrains Mono, monospace">
-            ${tr ? '• Her köşeden X = 35 mm, Y = 35 mm içeride' : '• Inset X = 35 mm, Y = 35 mm from all 4 corners'}
+          <text x="138" y="102" fill="#d4d4d8" font-size="8" font-family="JetBrains Mono, monospace">
+            ${tr ? '• 4 köşeden X = 35 mm, Y = 35 mm içeride' : '• Inset X = 35 mm, Y = 35 mm from corners'}
           </text>
-          <text x="138" y="120" fill="#38bdf8" font-size="8" font-family="JetBrains Mono, monospace">
-            ${tr ? 'İpucu: 8 piezo yerini 400 kum zımpara + alkolle temizle!' : 'Tip: Sand 8 piezo zones with 400-grit + clean with alcohol!'}
+          <text x="138" y="120" fill="#38bdf8" font-size="7.8" font-family="JetBrains Mono, monospace">
+            ${tr ? '★ P1..P8 numaralarını asetat kalemiyle kenara yaz!' : '★ Label P1..P8 with marker next to each circle!'}
           </text>
         </svg>`;
 
@@ -123,111 +136,112 @@ function getStepBlueprintSVG(stepIdx, lang = 'tr') {
       return `
         <svg viewBox="0 0 420 118" class="b3d-blueprint-svg" xmlns="http://www.w3.org/2000/svg">
           <rect x="1" y="1" width="418" height="116" rx="10" fill="#090b10" stroke="rgba(52,211,153,0.32)"/>
-          <text x="12" y="17" fill="#34d399" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700">
+          <text x="12" y="17" fill="#34d399" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">
             ${tr ? '4× YUMUŞAK İZOLASYON TAKOZU (30×30 mm TABAN · 25 mm YÜKSEKLİK)' : '4× SOFT ISOLATION PADS (30×30 mm BASE · 25 mm HEIGHT)'}
           </text>
-          <!-- Desk line -->
           <line x1="20" y1="94" x2="210" y2="94" stroke="#64748b" stroke-width="2"/>
-          <!-- Two foam pads in side view -->
           <rect x="42" y="54" width="28" height="40" rx="3" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="1.5"/>
           <rect x="160" y="54" width="28" height="40" rx="3" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="1.5"/>
-          <!-- Plate on top -->
           <rect x="26" y="48" width="178" height="6" rx="2" fill="#cbd5e1"/>
-          <!-- Height arrow -->
           <line x1="115" y1="54" x2="115" y2="94" stroke="#e8c476" stroke-width="1.3" stroke-dasharray="3 2"/>
           <text x="115" y="77" text-anchor="middle" fill="#e8c476" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">25 mm (2.5 cm)</text>
-          <!-- Right explanation -->
-          <text x="225" y="44" fill="#f4f4f5" font-size="8.8" font-family="Inter, sans-serif" font-weight="700">
+          <text x="225" y="42" fill="#f4f4f5" font-size="8.6" font-family="Inter, sans-serif" font-weight="700">
             ${tr ? 'Neden Tam 2.5 cm Yükseklik?' : 'Why Exactly 2.5 cm Height?'}
           </text>
-          <text x="225" y="60" fill="#d4d4d8" font-size="8.2" font-family="JetBrains Mono, monospace">
-            ${tr ? '1) Alttaki piezolara 20 mm boşluk açar.' : '1) Creates 20 mm clearance for piezos.'}
+          <text x="225" y="58" fill="#d4d4d8" font-size="8" font-family="JetBrains Mono, monospace">
+            ${tr ? '1) Alttaki piezo & kablolara 20mm boşluk.' : '1) 20mm clearance for piezos & leads.'}
           </text>
-          <text x="225" y="75" fill="#d4d4d8" font-size="8.2" font-family="JetBrains Mono, monospace">
-            ${tr ? '2) Titreşimin masaya kaçmasını önler.' : '2) Stops vibration leaking into desk.'}
+          <text x="225" y="73" fill="#d4d4d8" font-size="8" font-family="JetBrains Mono, monospace">
+            ${tr ? '2) Titreşimi masadan yalıtır (Serbest kenar).' : '2) Decouples plate from desk vibration.'}
           </text>
-          <text x="225" y="90" fill="#f87171" font-size="8.2" font-family="JetBrains Mono, monospace">
+          <text x="225" y="88" fill="#f87171" font-size="8" font-family="JetBrains Mono, monospace">
             ${tr ? '✗ Ortadan vida/cıvata ASLA takılmaz!' : '✗ NEVER bolt the center of the plate!'}
           </text>
         </svg>`;
 
-    case 3: // Step 4: Piezo Disc Polarity (+ White Ceramic vs - Brass Ring) & Soldering
+    case 3: // Step 4: Piezo Disc Polarity (+ White Ceramic vs - Brass Ring) & Strain Relief
       return `
-        <svg viewBox="0 0 420 128" class="b3d-blueprint-svg" xmlns="http://www.w3.org/2000/svg">
-          <rect x="1" y="1" width="418" height="126" rx="10" fill="#090b10" stroke="rgba(232,196,118,0.35)"/>
-          <text x="12" y="17" fill="#e8c476" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700">
-            ${tr ? '35 mm PİEZO DİSK KUTUPLARI (+ / −) VE LEHİM NOKTALARI' : '35 mm PIEZO DISC POLARITY (+ / −) & SOLDER PAD DIAGRAM'}
+        <svg viewBox="0 0 420 138" class="b3d-blueprint-svg" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="418" height="136" rx="10" fill="#090b10" stroke="rgba(232,196,118,0.35)"/>
+          <text x="12" y="17" fill="#e8c476" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">
+            ${tr ? '35 mm PİEZO LEHİM DETAYI: (+/−) KUTUPLAR + 22 AWG BURGU ÇİFT' : '35 mm PIEZO SOLDERING DETAIL: (+/−) POLARITY + 22 AWG TWISTED PAIR'}
           </text>
-          <!-- Outer Brass Disc -->
-          <circle cx="72" cy="72" r="42" fill="#d4a13e" stroke="#f5d996" stroke-width="1.5"/>
-          <!-- Inner White Ceramic Disc -->
-          <circle cx="72" cy="72" r="27" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
-          <!-- Positive Solder Pad (on white ceramic) -->
-          <circle cx="78" cy="66" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1"/>
-          <path d="M82 66 C115 66, 125 46, 152 46" stroke="#ef4444" stroke-width="2.4" fill="none"/>
-          <!-- Negative Solder Pad (on outer brass ring) -->
-          <circle cx="104" cy="84" r="4.5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
-          <path d="M108 84 C128 84, 134 92, 152 92" stroke="#38bdf8" stroke-width="2.4" fill="none"/>
-          <!-- Labels -->
-          <text x="158" y="44" fill="#f87171" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">
-            ${tr ? 'KIRMIZI KABLO (+ SİNYAL)' : 'RED WIRE (+ SIGNAL)'}
+          <circle cx="68" cy="76" r="42" fill="#d4a13e" stroke="#f5d996" stroke-width="1.5"/>
+          <circle cx="68" cy="76" r="27" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+          <!-- Positive pad near edge of white ceramic -->
+          <circle cx="85" cy="68" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1"/>
+          <!-- Negative pad on outer brass ring -->
+          <circle cx="101" cy="86" r="4.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3"/>
+          <!-- Twisted pair cables exiting right -->
+          <path d="M89 68 C108 68, 114 54, 128 54 C138 54, 142 64, 152 64" stroke="#ef4444" stroke-width="2.3" fill="none"/>
+          <path d="M105 86 C115 86, 119 64, 128 64 C138 64, 142 54, 152 54" stroke="#38bdf8" stroke-width="2.3" fill="none"/>
+          <text x="132" y="101" text-anchor="middle" fill="#a1a1aa" font-size="6.6" font-family="JetBrains Mono, monospace">${tr ? '40cm Burgu' : '40cm Twist'}</text>
+
+          <text x="160" y="40" fill="#f87171" font-size="8.1" font-family="JetBrains Mono, monospace" font-weight="700">
+            ${tr ? 'KIRMIZI (+ SİNYAL · 22 AWG Çok Telli)' : 'RED (+ SIGNAL · 22 AWG Stranded)'}
           </text>
-          <text x="158" y="57" fill="#d4d4d8" font-size="8.2" font-family="JetBrains Mono, monospace">
-            ${tr ? '→ Ortadaki BEYAZ SERAMİK yüzeye lehimlenir' : '→ Solder to inner WHITE CERAMIC circle'}
+          <text x="160" y="53" fill="#d4d4d8" font-size="7.3" font-family="JetBrains Mono, monospace">
+            ${tr ? '→ Beyaz seramik KENARINA (320°C, <2 sn)' : '→ Near WHITE CERAMIC rim (320°C, <2s)'}
           </text>
-          <text x="158" y="88" fill="#38bdf8" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">
-            ${tr ? 'SİYAH KABLO (− TOPRAK / GND)' : 'BLACK WIRE (− GROUND / GND)'}
+          <text x="160" y="75" fill="#38bdf8" font-size="8.1" font-family="JetBrains Mono, monospace" font-weight="700">
+            ${tr ? 'SİYAH (− BTL · 3B’de Mavi Gösterim)' : 'BLACK (− BTL · Shown Cyan in 3D)'}
           </text>
-          <text x="158" y="101" fill="#d4d4d8" font-size="8.2" font-family="JetBrains Mono, monospace">
-            ${tr ? '→ Dıştaki SARI PİRİNÇ halkaya lehimlenir' : '→ Solder to outer BRASS metal rim'}
+          <text x="160" y="88" fill="#d4d4d8" font-size="7.3" font-family="JetBrains Mono, monospace">
+            ${tr ? '→ Dış sarı pirinci hafifçe kazı & lehimle' : '→ Lightly scrape outer BRASS rim & solder'}
           </text>
-          <text x="158" y="118" fill="#34d399" font-size="8" font-family="JetBrains Mono, monospace">
-            ${tr ? '★ 8 piezoda da aynı yönü koru (Faz uyumu için şart!)' : '★ Keep identical polarity on all 8 piezos for phase lock!'}
+          <text x="160" y="108" fill="#34d399" font-size="7.2" font-family="JetBrains Mono, monospace">
+            ${tr ? '★ 8 piezoda AYNI yön · Uçlara P1..P8 yaz' : '★ Match all 8 · Tape P1..P8 on wire ends'}
+          </text>
+          <text x="160" y="123" fill="#f59e0b" font-size="7.1" font-family="JetBrains Mono, monospace">
+            ${tr ? '⚠ Tek damar sert kablo kullanma (kopar!)' : '⚠ No solid-core wire (snaps under vibes!)'}
           </text>
         </svg>`;
 
     case 4: // Step 5: Flipping Plate & Parallel Epoxy Bonding on Underside
       return `
-        <svg viewBox="0 0 420 126" class="b3d-blueprint-svg" xmlns="http://www.w3.org/2000/svg">
-          <rect x="1" y="1" width="418" height="124" rx="10" fill="#090b10" stroke="rgba(56,189,248,0.35)"/>
-          <text x="12" y="17" fill="#38bdf8" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700">
+        <svg viewBox="0 0 420 128" class="b3d-blueprint-svg" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="418" height="126" rx="10" fill="#090b10" stroke="rgba(56,189,248,0.35)"/>
+          <text x="12" y="17" fill="#38bdf8" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">
             ${tr ? 'EPOKSİ KATMAN KESİTİ: HANGİ YÜZ PLAKAYA YAPIŞIR?' : 'EPOXY BONDING CROSS-SECTION: WHICH FACE TOUCHES THE PLATE?'}
           </text>
-          <!-- Layer Stack -->
-          <rect x="24" y="34" width="165" height="14" rx="2" fill="#cbd5e1"/>
-          <text x="106" y="44" text-anchor="middle" fill="#090b10" font-size="8.2" font-family="JetBrains Mono, monospace" font-weight="700">
+          <rect x="20" y="32" width="172" height="14" rx="2" fill="#cbd5e1"/>
+          <text x="106" y="42" text-anchor="middle" fill="#090b10" font-size="8" font-family="JetBrains Mono, monospace" font-weight="700">
             ${tr ? 'ALÜMİNYUM PLAKA (ALT YÜZÜ)' : 'ALUMINUM PLATE (UNDERSIDE)'}
           </text>
-          <rect x="44" y="48" width="125" height="8" rx="2" fill="#38bdf8"/>
-          <text x="106" y="55" text-anchor="middle" fill="#090b10" font-size="7.2" font-family="JetBrains Mono, monospace" font-weight="700">
+          <rect x="40" y="46" width="132" height="9" rx="2" fill="#38bdf8"/>
+          <text x="106" y="53" text-anchor="middle" fill="#090b10" font-size="7.2" font-family="JetBrains Mono, monospace" font-weight="700">
             ${tr ? '0.2 mm SERT EPOKSİ (A+B)' : '0.2 mm RIGID EPOXY (A+B)'}
           </text>
-          <rect x="38" y="56" width="137" height="11" rx="2" fill="#d4a13e"/>
-          <text x="106" y="64" text-anchor="middle" fill="#090b10" font-size="7.5" font-family="JetBrains Mono, monospace" font-weight="700">
-            ${tr ? 'PİEZO DÜZ PİRİNÇ YÜZÜ (ÜSTE)' : 'FLAT BRASS BACKING (TOUCHES EPOXY)'}
+          <rect x="34" y="55" width="144" height="11" rx="2" fill="#d4a13e"/>
+          <text x="106" y="63" text-anchor="middle" fill="#090b10" font-size="7.3" font-family="JetBrains Mono, monospace" font-weight="700">
+            ${tr ? 'PİEZO DÜZ PİRİNÇ YÜZÜ (YAPIŞAN)' : 'FLAT BRASS BACKING (BONDS FLUSH)'}
           </text>
-          <rect x="52" y="67" width="109" height="9" rx="2" fill="#f8fafc"/>
-          <text x="106" y="74" text-anchor="middle" fill="#090b10" font-size="7" font-family="JetBrains Mono, monospace" font-weight="700">
-            ${tr ? 'BEYAZ SERAMİK + LEHİM (AŞAĞIYA)' : 'WHITE CERAMIC + SOLDER (FACES DOWN)'}
+          <rect x="48" y="66" width="116" height="10" rx="2" fill="#f8fafc"/>
+          <text x="106" y="73.5" text-anchor="middle" fill="#090b10" font-size="7" font-family="JetBrains Mono, monospace" font-weight="700">
+            ${tr ? 'BEYAZ SERAMİK + LEHİM (AŞAĞI)' : 'WHITE CERAMIC + SOLDER (DOWN)'}
           </text>
-          <!-- Solder blobs facing down into air -->
-          <circle cx="70" cy="79" r="3.5" fill="#ef4444"/>
-          <circle cx="152" cy="70" r="3.5" fill="#38bdf8"/>
-          <text x="106" y="96" text-anchor="middle" fill="#34d399" font-size="8" font-family="JetBrains Mono, monospace">
-            ${tr ? '↑ Lehim tümseği aşağı baktığı için pirinç yüzey plakaya %100 sıfır oturur!' : '↑ Solder faces down so the flat brass back bonds 100% flush to the plate!'}
+          <circle cx="72" cy="79" r="3.5" fill="#ef4444"/>
+          <circle cx="150" cy="71" r="3.5" fill="#38bdf8"/>
+          <path d="M72 82 C72 95, 165 95, 195 95" stroke="#ef4444" stroke-width="1.8" fill="none"/>
+          <path d="M150 74 C150 90, 175 90, 195 90" stroke="#38bdf8" stroke-width="1.8" fill="none"/>
+          <text x="106" y="114" text-anchor="middle" fill="#34d399" font-size="7.6" font-family="JetBrains Mono, monospace">
+            ${tr ? 'Kablolar en yakın dış kenara doğru yönlendirilir' : 'Route twisted leads straight toward nearest outer edge'}
           </text>
-          <!-- Right checklist -->
-          <text x="204" y="44" fill="#e8c476" font-size="8.8" font-family="JetBrains Mono, monospace" font-weight="700">
+
+          <text x="206" y="42" fill="#e8c476" font-size="8.6" font-family="JetBrains Mono, monospace" font-weight="700">
             ${tr ? 'Yapıştırma Kuralları:' : 'Bonding Rules:'}
           </text>
-          <text x="204" y="59" fill="#d4d4d8" font-size="8" font-family="JetBrains Mono, monospace">
-            ${tr ? '✓ 5 dk çift bileşenli sert epoksi kullan' : '✓ Use 5-min rigid 2-part epoxy'}
+          <text x="206" y="57" fill="#d4d4d8" font-size="7.8" font-family="JetBrains Mono, monospace">
+            ${tr ? '✓ 5 dk çift bileşenli (A+B) sert epoksi' : '✓ 5-min 2-part (A+B) rigid epoxy'}
           </text>
-          <text x="204" y="73" fill="#d4d4d8" font-size="8" font-family="JetBrains Mono, monospace">
-            ${tr ? '✓ Hava kabarcığı kalmayacak şekilde bastır' : '✓ Press firmly to squeeze out air bubbles'}
+          <text x="206" y="71" fill="#d4d4d8" font-size="7.8" font-family="JetBrains Mono, monospace">
+            ${tr ? '✓ 60 sn bastır — sıfır hava kabarcığı' : '✓ Press 60s — zero trapped air bubbles'}
           </text>
-          <text x="204" y="87" fill="#f87171" font-size="8" font-family="JetBrains Mono, monospace">
-            ${tr ? '✗ Silikon / köpük bant kullanma (sesi yutar)' : '✗ Never use silicone or foam tape'}
+          <text x="206" y="85" fill="#d4d4d8" font-size="7.8" font-family="JetBrains Mono, monospace">
+            ${tr ? '✓ Tam kürleşme için 20 dk kıpırdatma' : '✓ Cure untouched for 20 minutes'}
+          </text>
+          <text x="206" y="100" fill="#f87171" font-size="7.8" font-family="JetBrains Mono, monospace">
+            ${tr ? '✗ Silikon / sıcak silikon / köpük bant YASAK' : '✗ NO silicone, hot-glue or foam tape'}
           </text>
         </svg>`;
 
@@ -235,174 +249,206 @@ function getStepBlueprintSVG(stepIdx, lang = 'tr') {
       return `
         <svg viewBox="0 0 420 128" class="b3d-blueprint-svg" xmlns="http://www.w3.org/2000/svg">
           <rect x="1" y="1" width="418" height="126" rx="10" fill="#090b10" stroke="rgba(52,211,153,0.35)"/>
-          <text x="12" y="17" fill="#34d399" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700">
-            ${tr ? 'GÖZ HİZASI YAN KESİT: DOĞRU vs YANLIŞ MONTAJ' : 'EYE-LEVEL SIDE CROSS-SECTION: CORRECT vs WRONG MOUNTING'}
+          <text x="12" y="17" fill="#34d399" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">
+            ${tr ? 'GÖZ HİZASI YAN KESİT: DOĞRU vs YANLIŞ MONTAJ & KABLO ÇIKIŞI' : 'EYE-LEVEL SIDE CROSS-SECTION: CORRECT vs WRONG & LEAD ROUTING'}
           </text>
-          <!-- Left: CORRECT -->
           <rect x="12" y="25" width="236" height="94" rx="7" fill="rgba(52,211,153,0.06)" stroke="#34d399" stroke-width="1.2"/>
-          <text x="20" y="39" fill="#34d399" font-size="8.8" font-family="JetBrains Mono, monospace" font-weight="700">
+          <text x="20" y="39" fill="#34d399" font-size="8.4" font-family="JetBrains Mono, monospace" font-weight="700">
             ${tr ? '✓ DOĞRU: ALTTA PARALEL & HAVADA ASILI' : '✓ CORRECT: UNDERSIDE PARALLEL & SUSPENDED'}
           </text>
           <line x1="22" y1="102" x2="236" y2="102" stroke="#64748b" stroke-width="1.5"/>
           <rect x="30" y="64" width="22" height="38" rx="2" fill="rgba(52,211,153,0.28)" stroke="#34d399"/>
           <rect x="206" y="64" width="22" height="38" rx="2" fill="rgba(52,211,153,0.28)" stroke="#34d399"/>
           <rect x="22" y="59" width="214" height="5" fill="#e2e8f0"/>
-          <!-- Piezos hanging under plate with 20mm air gap -->
           <rect x="68" y="64" width="34" height="5" fill="#e8c476"/>
           <rect x="156" y="64" width="34" height="5" fill="#e8c476"/>
-          <text x="129" y="88" text-anchor="middle" fill="#38bdf8" font-size="8" font-family="JetBrains Mono, monospace" font-weight="700">
+          <!-- Gentle slack cables dropping smoothly to desk -->
+          <path d="M85 69 C85 92, 62 96, 18 98" stroke="#ef4444" stroke-width="1.3" fill="none" stroke-dasharray="2 1"/>
+          <path d="M173 69 C173 92, 196 96, 242 98" stroke="#ef4444" stroke-width="1.3" fill="none" stroke-dasharray="2 1"/>
+          <text x="129" y="87" text-anchor="middle" fill="#38bdf8" font-size="8" font-family="JetBrains Mono, monospace" font-weight="700">
             ${tr ? '20 mm HAVA BOŞLUĞU' : '20 mm AIR GAP'}
           </text>
-          <text x="129" y="52" text-anchor="middle" fill="#e8c476" font-size="8" font-family="JetBrains Mono, monospace">
+          <text x="129" y="52" text-anchor="middle" fill="#e8c476" font-size="7.8" font-family="JetBrains Mono, monospace">
             ${tr ? 'Kum Üstte · Dalga ↕ (±z)' : 'Sand on Top · Bending ↕ (±z)'}
           </text>
 
-          <!-- Right: WRONG -->
           <rect x="256" y="25" width="152" height="94" rx="7" fill="rgba(239,68,68,0.07)" stroke="#ef4444" stroke-width="1.2"/>
-          <text x="264" y="39" fill="#f87171" font-size="8.5" font-family="JetBrains Mono, monospace" font-weight="700">
+          <text x="264" y="39" fill="#f87171" font-size="8.4" font-family="JetBrains Mono, monospace" font-weight="700">
             ${tr ? '✗ YANLIŞ MONTAJLAR' : '✗ WRONG MOUNTINGS'}
           </text>
-          <text x="264" y="57" fill="#fca5a5" font-size="7.8" font-family="JetBrains Mono, monospace">
+          <text x="264" y="56" fill="#fca5a5" font-size="7.6" font-family="JetBrains Mono, monospace">
             ${tr ? '1) Piezoların üstüne basmak' : '1) Resting plate on piezos'}
           </text>
-          <text x="264" y="71" fill="#9ca3af" font-size="7.5" font-family="JetBrains Mono, monospace">
+          <text x="264" y="69" fill="#9ca3af" font-size="7.3" font-family="JetBrains Mono, monospace">
             ${tr ? '   (Titreşimi masaya kilitler)' : '   (Clamps vibration to desk)'}
           </text>
-          <text x="264" y="89" fill="#fca5a5" font-size="7.8" font-family="JetBrains Mono, monospace">
-            ${tr ? '2) Kenara dik (90°) takmak' : '2) Edge-on vertical (90°)'}
+          <text x="264" y="86" fill="#fca5a5" font-size="7.6" font-family="JetBrains Mono, monospace">
+            ${tr ? '2) Gergin/kısa kablo çekmek' : '2) Tight/pulled piezo wires'}
           </text>
-          <text x="264" y="103" fill="#9ca3af" font-size="7.5" font-family="JetBrains Mono, monospace">
-            ${tr ? '   (1mm kenara yapışmaz)' : '   (Cannot bond to 1mm edge)'}
+          <text x="264" y="99" fill="#9ca3af" font-size="7.3" font-family="JetBrains Mono, monospace">
+            ${tr ? '   (Plakayı yan yatırır/kopar)' : '   (Tilts plate & snaps solder)'}
           </text>
         </svg>`;
 
-    case 6: // Step 7: 8x 100 Ohm 2W Series Protection Resistors Wiring Diagram
+    case 6: // Step 7: 8x 100 Ohm 2W Series Protection Resistors Wiring + BTL Independent Return
       return `
-        <svg viewBox="0 0 420 122" class="b3d-blueprint-svg" xmlns="http://www.w3.org/2000/svg">
-          <rect x="1" y="1" width="418" height="120" rx="10" fill="#090b10" stroke="rgba(245,158,11,0.35)"/>
-          <text x="12" y="17" fill="#f59e0b" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700">
-            ${tr ? 'HER KANAL İÇİN 100 Ω 2W SERİ KORUMA DİRENCİ BAĞLANTISI (×8 ADET)' : '100 Ω 2W SERIES PROTECTION RESISTOR WIRING PER CHANNEL (×8)'}
+        <svg viewBox="0 0 420 134" class="b3d-blueprint-svg" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="418" height="132" rx="10" fill="#090b10" stroke="rgba(245,158,11,0.35)"/>
+          <text x="12" y="17" fill="#f59e0b" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">
+            ${tr ? 'HER KANAL İÇİN 100 Ω 2W SERİ DİRENÇ & BAĞIMSIZ (−) DÖNÜŞ HATTI (×8)' : '100 Ω 2W SERIES RESISTOR & INDEPENDENT (−) RETURN PER CHANNEL (×8)'}
           </text>
           <!-- Amp Terminal -->
-          <rect x="16" y="34" width="82" height="62" rx="6" fill="#132a1c" stroke="#34d399" stroke-width="1.3"/>
-          <text x="57" y="52" text-anchor="middle" fill="#34d399" font-size="8.5" font-family="JetBrains Mono, monospace" font-weight="700">TPA3116D2</text>
-          <text x="57" y="66" text-anchor="middle" fill="#f87171" font-size="8.5" font-family="JetBrains Mono, monospace">OUT +</text>
-          <text x="57" y="84" text-anchor="middle" fill="#38bdf8" font-size="8.5" font-family="JetBrains Mono, monospace">OUT −</text>
+          <rect x="14" y="30" width="84" height="64" rx="6" fill="#132a1c" stroke="#34d399" stroke-width="1.3"/>
+          <text x="56" y="46" text-anchor="middle" fill="#34d399" font-size="8.2" font-family="JetBrains Mono, monospace" font-weight="700">TPA3116D2</text>
+          <text x="56" y="61" text-anchor="middle" fill="#f87171" font-size="8.2" font-family="JetBrains Mono, monospace">L+ / R+ (+)</text>
+          <text x="56" y="83" text-anchor="middle" fill="#38bdf8" font-size="8.2" font-family="JetBrains Mono, monospace">L− / R− (−)</text>
 
           <!-- Positive wire through 100 Ohm resistor -->
-          <line x1="98" y1="62" x2="146" y2="62" stroke="#ef4444" stroke-width="2.5"/>
-          <!-- Resistor body -->
-          <rect x="146" y="52" width="86" height="20" rx="5" fill="#3b82f6" stroke="#93c5fd" stroke-width="1.3"/>
-          <!-- Color bands: Brown Black Brown Gold -->
-          <rect x="158" y="52" width="6" height="20" fill="#78350f"/>
-          <rect x="172" y="52" width="6" height="20" fill="#09090b"/>
-          <rect x="186" y="52" width="6" height="20" fill="#78350f"/>
-          <rect x="212" y="52" width="5" height="20" fill="#eab308"/>
-          <text x="189" y="45" text-anchor="middle" fill="#e8c476" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">100 Ω · 2 Watt</text>
-          <line x1="232" y1="62" x2="296" y2="62" stroke="#ef4444" stroke-width="2.5"/>
+          <line x1="98" y1="58" x2="142" y2="58" stroke="#ef4444" stroke-width="2.5"/>
+          <rect x="142" y="48" width="90" height="20" rx="5" fill="#3b82f6" stroke="#93c5fd" stroke-width="1.3"/>
+          <rect x="154" y="48" width="6" height="20" fill="#78350f"/>
+          <rect x="168" y="48" width="6" height="20" fill="#09090b"/>
+          <rect x="182" y="48" width="6" height="20" fill="#78350f"/>
+          <rect x="210" y="48" width="5" height="20" fill="#eab308"/>
+          <text x="187" y="42" text-anchor="middle" fill="#e8c476" font-size="8.5" font-family="JetBrains Mono, monospace" font-weight="700">100 Ω · 2W (Yönsüz)</text>
+          <line x1="232" y1="58" x2="300" y2="58" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="266" y="51" text-anchor="middle" fill="#fca5a5" font-size="7" font-family="JetBrains Mono, monospace">${tr ? 'Makaronlu' : 'Heat-shrink'}</text>
 
-          <!-- Negative wire direct -->
-          <line x1="98" y1="82" x2="296" y2="82" stroke="#38bdf8" stroke-width="2.5"/>
+          <!-- Negative wire direct pass-through (NO common ground!) -->
+          <line x1="98" y1="80" x2="300" y2="80" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="198" y="92" text-anchor="middle" fill="#38bdf8" font-size="7.4" font-family="JetBrains Mono, monospace">
+            ${tr ? 'Direnç YOK — Doğrudan Kendi Klemensine (BTL Bağımsız Dönüş)' : 'NO Resistor — Direct to Own Terminal (Independent BTL Return)'}
+          </text>
 
           <!-- Piezo Disc on Right -->
-          <circle cx="338" cy="72" r="28" fill="#d4a13e" stroke="#f5d996" stroke-width="1.4"/>
-          <circle cx="338" cy="72" r="17" fill="#f8fafc"/>
-          <circle cx="338" cy="64" r="3.5" fill="#ef4444"/>
-          <circle cx="322" cy="82" r="3.5" fill="#38bdf8"/>
-          <line x1="296" y1="62" x2="338" y2="64" stroke="#ef4444" stroke-width="2.2"/>
-          <line x1="296" y1="82" x2="322" y2="82" stroke="#38bdf8" stroke-width="2.2"/>
+          <circle cx="344" cy="69" r="28" fill="#d4a13e" stroke="#f5d996" stroke-width="1.4"/>
+          <circle cx="344" cy="69" r="17" fill="#f8fafc"/>
+          <circle cx="344" cy="61" r="3.5" fill="#ef4444"/>
+          <circle cx="326" cy="80" r="3.5" fill="#38bdf8"/>
+          <line x1="300" y1="58" x2="344" y2="61" stroke="#ef4444" stroke-width="2.2"/>
+          <line x1="300" y1="80" x2="326" y2="80" stroke="#38bdf8" stroke-width="2.2"/>
 
-          <text x="210" y="110" text-anchor="middle" fill="#d4d4d8" font-size="8.2" font-family="JetBrains Mono, monospace">
-            ${tr ? 'Direnç yönü fark etmez; sadece KIRMIZI (+) hattın arasına seri lehimlenir veya klemenslenir.' : 'Resistor has no polarity; wire it in series on the RED (+) line between amp and piezo.'}
+          <text x="210" y="110" text-anchor="middle" fill="#f87171" font-size="7.9" font-family="JetBrains Mono, monospace" font-weight="700">
+            ${tr ? '⚠ ASLA 8 piezonun siyah (−) kablolarını birleştirme! BTL amfiler kısa devre yapar!' : '⚠ NEVER tie the 8 black (−) wires together! BTL amps will short-circuit!'}
+          </text>
+          <text x="210" y="123" text-anchor="middle" fill="#a1a1aa" font-size="7.5" font-family="JetBrains Mono, monospace">
+            ${tr ? 'Renk Kodu: Kahve(1) – Siyah(0) – Kahve(×10) = 100 Ω · En az 2W (0.25W yanar!)' : 'Bands: Brown(1) – Black(0) – Brown(×10) = 100 Ω · Min 2W (1/4W burns!)'}
           </text>
         </svg>`;
 
-    case 7: // Step 8: 4x TPA3116D2 Amplifiers & 8-Channel Terminal Mapping
+    case 7: // Step 8: 4x TPA3116D2 Amplifiers, Screw Terminals & 24V Center-Positive DC Polarity
       return `
-        <svg viewBox="0 0 420 132" class="b3d-blueprint-svg" xmlns="http://www.w3.org/2000/svg">
-          <rect x="1" y="1" width="418" height="130" rx="10" fill="#090b10" stroke="rgba(52,211,153,0.35)"/>
-          <text x="12" y="17" fill="#34d399" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700">
-            ${tr ? '4× TPA3116D2 STEREO AMFİ → 8 PİEZO KANAL EŞLEŞTİRME TABLOSU' : '4× TPA3116D2 STEREO AMP → 8 PIEZO CHANNEL MAPPING TABLE'}
+        <svg viewBox="0 0 420 148" class="b3d-blueprint-svg" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="418" height="146" rx="10" fill="#090b10" stroke="rgba(52,211,153,0.35)"/>
+          <text x="12" y="16" fill="#34d399" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">
+            ${tr ? '4× TPA3116D2 KLEMENS HARİTASI & 24V DC GÜÇ KUTUP ŞEMASI' : '4× TPA3116D2 SCREW TERMINAL MAP & 24V DC POWER POLARITY'}
           </text>
-          <!-- 4 Amp Boxes -->
-          <g font-family="JetBrains Mono, monospace" font-size="8">
-            <rect x="12" y="26" width="192" height="42" rx="6" fill="#111d18" stroke="#34d399"/>
-            <text x="20" y="40" fill="#34d399" font-weight="700">${tr ? 'AMFİ-1 (KUZEY KENAR)' : 'AMP-1 (NORTH EDGE)'}</text>
-            <text x="20" y="53" fill="#e2e8f0">OUT_L → <tspan fill="#e8c476">P1 (Kuzey-Sol, 85mm)</tspan></text>
-            <text x="20" y="63" fill="#e2e8f0">OUT_R → <tspan fill="#e8c476">P2 (Kuzey-Sağ, 165mm)</tspan></text>
+          <g font-family="JetBrains Mono, monospace" font-size="7.7">
+            <rect x="12" y="24" width="192" height="40" rx="6" fill="#111d18" stroke="#34d399"/>
+            <text x="19" y="37" fill="#34d399" font-weight="700">${tr ? 'AMFİ-1 (KUZEY · Yeşil Jak)' : 'AMP-1 (NORTH · Green Jack)'}</text>
+            <text x="19" y="49" fill="#e2e8f0">L+/L− → <tspan fill="#e8c476">P1 (Kuzey-Sol, 85mm)</tspan></text>
+            <text x="19" y="59" fill="#e2e8f0">R+/R− → <tspan fill="#e8c476">P2 (Kuzey-Sağ, 165mm)</tspan></text>
 
-            <rect x="216" y="26" width="192" height="42" rx="6" fill="#111d18" stroke="#34d399"/>
-            <text x="224" y="40" fill="#34d399" font-weight="700">${tr ? 'AMFİ-2 (DOĞU KENAR)' : 'AMP-2 (EAST EDGE)'}</text>
-            <text x="224" y="53" fill="#e2e8f0">OUT_L → <tspan fill="#e8c476">P3 (Doğu-Üst, 85mm)</tspan></text>
-            <text x="224" y="63" fill="#e2e8f0">OUT_R → <tspan fill="#e8c476">P4 (Doğu-Alt, 165mm)</tspan></text>
+            <rect x="216" y="24" width="192" height="40" rx="6" fill="#111d18" stroke="#34d399"/>
+            <text x="223" y="37" fill="#34d399" font-weight="700">${tr ? 'AMFİ-2 (DOĞU · Siyah Jak)' : 'AMP-2 (EAST · Black Jack)'}</text>
+            <text x="223" y="49" fill="#e2e8f0">L+/L− → <tspan fill="#e8c476">P3 (Doğu-Üst, 85mm)</tspan></text>
+            <text x="223" y="59" fill="#e2e8f0">R+/R− → <tspan fill="#e8c476">P4 (Doğu-Alt, 165mm)</tspan></text>
 
-            <rect x="12" y="74" width="192" height="42" rx="6" fill="#111d18" stroke="#34d399"/>
-            <text x="20" y="88" fill="#34d399" font-weight="700">${tr ? 'AMFİ-3 (GÜNEY KENAR)' : 'AMP-3 (SOUTH EDGE)'}</text>
-            <text x="20" y="101" fill="#e2e8f0">OUT_L → <tspan fill="#e8c476">P5 (Güney-Sağ, 165mm)</tspan></text>
-            <text x="20" y="111" fill="#e2e8f0">OUT_R → <tspan fill="#e8c476">P6 (Güney-Sol, 85mm)</tspan></text>
+            <rect x="12" y="70" width="192" height="40" rx="6" fill="#111d18" stroke="#34d399"/>
+            <text x="19" y="83" fill="#34d399" font-weight="700">${tr ? 'AMFİ-3 (GÜNEY · Turuncu Jak)' : 'AMP-3 (SOUTH · Orange Jack)'}</text>
+            <text x="19" y="95" fill="#e2e8f0">L+/L− → <tspan fill="#e8c476">P5 (Güney-Sağ, 165mm)</tspan></text>
+            <text x="19" y="105" fill="#e2e8f0">R+/R− → <tspan fill="#e8c476">P6 (Güney-Sol, 85mm)</tspan></text>
 
-            <rect x="216" y="74" width="192" height="42" rx="6" fill="#111d18" stroke="#34d399"/>
-            <text x="224" y="88" fill="#34d399" font-weight="700">${tr ? 'AMFİ-4 (BATI KENAR)' : 'AMP-4 (WEST EDGE)'}</text>
-            <text x="224" y="101" fill="#e2e8f0">OUT_L → <tspan fill="#e8c476">P7 (Batı-Alt, 165mm)</tspan></text>
-            <text x="224" y="111" fill="#e2e8f0">OUT_R → <tspan fill="#e8c476">P8 (Batı-Üst, 85mm)</tspan></text>
+            <rect x="216" y="70" width="192" height="40" rx="6" fill="#111d18" stroke="#34d399"/>
+            <text x="223" y="83" fill="#34d399" font-weight="700">${tr ? 'AMFİ-4 (BATI · Gri Jak)' : 'AMP-4 (WEST · Grey Jack)'}</text>
+            <text x="223" y="95" fill="#e2e8f0">L+/L− → <tspan fill="#e8c476">P7 (Batı-Alt, 165mm)</tspan></text>
+            <text x="223" y="105" fill="#e8c476"><tspan fill="#e2e8f0">R+/R− → </tspan>P8 (Batı-Üst, 85mm)</text>
           </g>
-          <text x="210" y="126" text-anchor="middle" fill="#38bdf8" font-size="7.8" font-family="JetBrains Mono, monospace">
-            ${tr ? 'Güç: 24V 5A DC Adaptör → 1-4 DC Ahtapot Kablo ile 4 amfinin VCC(+)/GND(−) girişine' : 'Power: 24V 5A DC Brick → 1-to-4 DC Splitter to all 4 amps VCC(+)/GND(−)'}
+          <!-- 24V DC Barrel Center-Positive Polarity Box -->
+          <rect x="12" y="116" width="396" height="24" rx="5" fill="rgba(245,158,11,0.09)" stroke="rgba(245,158,11,0.4)"/>
+          <circle cx="28" cy="128" r="6" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+          <circle cx="28" cy="128" r="2.3" fill="#ef4444"/>
+          <text x="41" y="131" fill="#f59e0b" font-size="7.1" font-family="JetBrains Mono, monospace" font-weight="700">
+            ${tr ? '24V 5A DC (5.5×2.5): İÇ PİM = +24V · DIŞ = GND (−) → 1→4 Dağıtıcı' : '24V 5A DC (5.5×2.5): CENTER = +24V · SLEEVE = GND → 1→4 Splitter'}
           </text>
         </svg>`;
 
-    case 8: // Step 9: 7.1 USB Sound Card Color-Coded Jack Mapping
+    case 8: // Step 9: 7.1 USB Sound Card Color-Coded Jacks + 3.5mm TRS Tip/Ring/Sleeve Pinout
       return `
-        <svg viewBox="0 0 420 128" class="b3d-blueprint-svg" xmlns="http://www.w3.org/2000/svg">
-          <rect x="1" y="1" width="418" height="126" rx="10" fill="#090b10" stroke="rgba(56,189,248,0.35)"/>
-          <text x="12" y="17" fill="#38bdf8" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700">
-            ${tr ? '7.1 USB SES KARTI 4× JAK RENK KODU VE BİLGİSAYAR AYARI' : '7.1 USB SOUND CARD 4× JACK COLOR MAP & OS AUDIO SETUP'}
+        <svg viewBox="0 0 420 148" class="b3d-blueprint-svg" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="418" height="146" rx="10" fill="#090b10" stroke="rgba(56,189,248,0.35)"/>
+          <text x="12" y="16" fill="#38bdf8" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">
+            ${tr ? '7.1 USB SES KARTI JAK HARİTASI & 3.5 mm TRS STEREO FİŞ PİNLERİ' : '7.1 USB DAC JACK MAP & 3.5 mm TRS STEREO PLUG PINOUT'}
           </text>
-          <g font-family="JetBrains Mono, monospace" font-size="8.2">
-            <circle cx="22" cy="36" r="6" fill="#22c55e"/>
-            <text x="34" y="39" fill="#f4f4f5"><tspan fill="#22c55e" font-weight="700">${tr ? '1. YEŞİL JAK (Front L/R)' : '1. GREEN JACK (Front L/R)'}</tspan> ──► Amfi-1 (P1, P2 Kuzey)</text>
+          <!-- Left: 4 Jacks -->
+          <g font-family="JetBrains Mono, monospace" font-size="7.8">
+            <circle cx="20" cy="34" r="5.5" fill="#22c55e"/>
+            <text x="31" y="37" fill="#f4f4f5"><tspan fill="#22c55e" font-weight="700">1. YEŞİL (Front L/R)</tspan> → Amfi-1 (P1/P2)</text>
 
-            <circle cx="22" cy="56" r="6" fill="#64748b" stroke="#e2e8f0"/>
-            <text x="34" y="59" fill="#f4f4f5"><tspan fill="#cbd5e1" font-weight="700">${tr ? '2. SİYAH JAK (Rear L/R) ' : '2. BLACK JACK (Rear L/R) '}</tspan> ──► Amfi-2 (P3, P4 Doğu)</text>
+            <circle cx="20" cy="52" r="5.5" fill="#64748b" stroke="#e2e8f0"/>
+            <text x="31" y="55" fill="#f4f4f5"><tspan fill="#cbd5e1" font-weight="700">2. SİYAH (Rear L/R) </tspan> → Amfi-2 (P3/P4)</text>
 
-            <circle cx="22" cy="76" r="6" fill="#f59e0b"/>
-            <text x="34" y="79" fill="#f4f4f5"><tspan fill="#f59e0b" font-weight="700">${tr ? '3. TURUNCU JAK (Cen/Sub)' : '3. ORANGE JACK (Cen/Sub)'}</tspan> ──► Amfi-3 (P5, P6 Güney)</text>
+            <circle cx="20" cy="70" r="5.5" fill="#f59e0b"/>
+            <text x="31" y="73" fill="#f4f4f5"><tspan fill="#f59e0b" font-weight="700">3. TURUNCU (Cen/Sub)</tspan> → Amfi-3 (P5/P6)</text>
 
-            <circle cx="22" cy="96" r="6" fill="#38bdf8"/>
-            <text x="34" y="99" fill="#f4f4f5"><tspan fill="#38bdf8" font-weight="700">${tr ? '4. GRİ JAK (Side L/R)   ' : '4. GREY JACK (Side L/R)  '}</tspan> ──► Amfi-4 (P7, P8 Batı)</text>
+            <circle cx="20" cy="88" r="5.5" fill="#38bdf8"/>
+            <text x="31" y="91" fill="#f4f4f5"><tspan fill="#38bdf8" font-weight="700">4. GRİ (Side L/R)   </tspan> → Amfi-4 (P7/P8)</text>
           </g>
-          <text x="14" y="118" fill="#e8c476" font-size="8" font-family="JetBrains Mono, monospace">
-            ${tr ? '★ Windows Ses Ayarı: 7.1 Surround · Tam Aralık (Full-Range) · Bass Yönetimi/Subwoofer Filtresi KAPALI · 48kHz' : '★ OS Audio Setup: 7.1 Surround · All Full-Range · Disable Bass Management/Crossover · 48kHz'}
+          <!-- Right: 3.5mm TRS Jack Anatomy -->
+          <rect x="256" y="24" width="152" height="72" rx="6" fill="#111622" stroke="rgba(232,196,118,0.3)"/>
+          <text x="332" y="36" text-anchor="middle" fill="#e8c476" font-size="7.6" font-family="JetBrains Mono, monospace" font-weight="700">
+            ${tr ? '3.5 mm TRS (2 Siyah Halkalı)' : '3.5 mm TRS (2 Black Rings)'}
+          </text>
+          <!-- Plug drawing -->
+          <rect x="266" y="45" width="24" height="12" rx="2" fill="#334155"/>
+          <rect x="290" y="47" width="32" height="8" fill="#cbd5e1"/>
+          <rect x="322" y="47" width="3" height="8" fill="#09090b"/>
+          <rect x="325" y="47" width="24" height="8" fill="#cbd5e1"/>
+          <rect x="349" y="47" width="3" height="8" fill="#09090b"/>
+          <polygon points="352,47 368,47 374,51 368,55 352,55" fill="#e8c476"/>
+          <text x="306" y="69" text-anchor="middle" fill="#94a3b8" font-size="6.8" font-family="JetBrains Mono, monospace">GND</text>
+          <text x="337" y="69" text-anchor="middle" fill="#f87171" font-size="6.8" font-family="JetBrains Mono, monospace">R (Sağ)</text>
+          <text x="368" y="69" text-anchor="middle" fill="#34d399" font-size="6.8" font-family="JetBrains Mono, monospace">L (Sol)</text>
+          <text x="332" y="86" text-anchor="middle" fill="#d4d4d8" font-size="6.8" font-family="JetBrains Mono, monospace">
+            ${tr ? 'RCA ise: Beyaz=Sol · Kırmızı=Sağ' : 'If RCA: White=Left · Red=Right'}
+          </text>
+
+          <rect x="12" y="103" width="396" height="35" rx="6" fill="rgba(232,196,118,0.08)" stroke="rgba(232,196,118,0.3)"/>
+          <text x="210" y="117" text-anchor="middle" fill="#e8c476" font-size="7.8" font-family="JetBrains Mono, monospace" font-weight="700">
+            ${tr ? '★ WINDOWS / macOS SES AYARI (YAPILMAZSA P6 GÜNEY ÇALIŞMAZ!):' : '★ OS AUDIO CONFIG (REQUIRED OR SOUTH P6 WILL BE SILENT!):'}
+          </text>
+          <text x="210" y="130" text-anchor="middle" fill="#f4f4f5" font-size="7.5" font-family="JetBrains Mono, monospace">
+            ${tr ? '7.1 Surround → Tüm Hoparlörler Tam Aralık (Full-Range) → Bass Yönetimi/Subwoofer KAPALI → 48kHz' : '7.1 Surround → All Full-Range → Bass Management / Subwoofer Crossover OFF → 48kHz 16-bit'}
           </text>
         </svg>`;
 
     default: // Step 10: Calibration, Multimeter Check & Live Sand Synthesis
       return `
-        <svg viewBox="0 0 420 124" class="b3d-blueprint-svg" xmlns="http://www.w3.org/2000/svg">
-          <rect x="1" y="1" width="418" height="122" rx="10" fill="#090b10" stroke="rgba(232,196,118,0.4)"/>
-          <text x="12" y="17" fill="#e8c476" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700">
-            ${tr ? 'İLK ÇALIŞTIRMA KONTROL LİSTESİ & SORUN GİDERME' : 'FIRST POWER-ON CHECKLIST & TROUBLESHOOTING GUIDE'}
+        <svg viewBox="0 0 420 132" class="b3d-blueprint-svg" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="418" height="130" rx="10" fill="#090b10" stroke="rgba(232,196,118,0.4)"/>
+          <text x="12" y="17" fill="#e8c476" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">
+            ${tr ? 'GÜÇ ÖNCESİ MULTİMETRE TESTİ & SORUN GİDERME KILAVUZU' : 'PRE-POWER MULTIMETER CHECK & TROUBLESHOOTING GUIDE'}
           </text>
-          <g font-family="JetBrains Mono, monospace" font-size="8.1">
+          <g font-family="JetBrains Mono, monospace" font-size="7.9">
             <text x="14" y="36" fill="#34d399" font-weight="700">
-              ${tr ? '1) Multimetre Testi:' : '1) Multimeter Test:'}
-              <tspan fill="#d4d4d8" font-weight="400">${tr ? 'Amfi çıkışında kısa devre (0 Ω) olmadığını doğrula.' : 'Verify no 0 Ω short across amp terminals.'}</tspan>
+              ${tr ? '1) Multimetre (Ω):' : '1) Multimeter (Ω):'}
+              <tspan fill="#d4d4d8" font-weight="400">${tr ? 'L+/L− ve R+/R− arasında OL (sonsuz) gör; 0 Ω ise kısa devre var!' : 'Expect OL (open) across L+/L− & R+/R−; 0 Ω means short!'}</tspan>
             </text>
-            <text x="14" y="53" fill="#34d399" font-weight="700">
+            <text x="14" y="54" fill="#34d399" font-weight="700">
               ${tr ? '2) Kum Miktarı:' : '2) Sand Amount:'}
-              <tspan fill="#d4d4d8" font-weight="400">${tr ? '0.1–0.3 mm kuru silis kumu, sadece 1 tatlı kaşığı (~4 g).' : '0.1–0.3 mm dry quartz sand, 1 teaspoon (~4 g) only.'}</tspan>
+              <tspan fill="#d4d4d8" font-weight="400">${tr ? '0.1–0.3 mm kuru beyaz silis kumu, sadece 1 tatlı kaşığı (~4 g).' : '0.1–0.3 mm dry white silica sand, 1 level teaspoon (~4 g).'}</tspan>
             </text>
-            <text x="14" y="70" fill="#e8c476" font-weight="700">
-              ${tr ? '3) Kum Hiç Zıplamıyorsa:' : '3) If Sand Does Not Bounce:'}
-              <tspan fill="#d4d4d8" font-weight="400">${tr ? 'Amfi kazancını %25’ten %50’ye aç, epoksi sertliğini kontrol et.' : 'Raise amp gain from 25% to 50%, check epoxy cure.'}</tspan>
+            <text x="14" y="72" fill="#e8c476" font-weight="700">
+              ${tr ? '3) Kum Zıplamıyorsa:' : '3) No Sand Bounce:'}
+              <tspan fill="#d4d4d8" font-weight="400">${tr ? '4 amfi ses düğmesini %25 → %50 aç, epoksi sert mi bak.' : 'Raise all 4 amp knobs 25% → 50%, check epoxy cure.'}</tspan>
             </text>
-            <text x="14" y="87" fill="#e8c476" font-weight="700">
-              ${tr ? '4) Rakam Bulanık Çıkıyorsa:' : '4) If Digit Looks Blurry:'}
-              <tspan fill="#d4d4d8" font-weight="400">${tr ? 'Piezolardan birinin (+)/(−) kablosu ters lehimlenmiştir.' : 'Check that all 8 piezos share identical (+)/(−) polarity.'}</tspan>
+            <text x="14" y="90" fill="#e8c476" font-weight="700">
+              ${tr ? '4) Rakam Bulanık İse:' : '4) Blurry Digit:'}
+              <tspan fill="#d4d4d8" font-weight="400">${tr ? '1 piezoda (+)/(−) ters lehimli veya 1 kanal kablosu çıkık.' : 'One piezo has reversed (+)/(−) leads or loose terminal.'}</tspan>
             </text>
-            <text x="14" y="104" fill="#38bdf8" font-weight="700">
-              ${tr ? '5) Güney Kenar Çalışmıyorsa:' : '5) If South Edge Is Weak:'}
-              <tspan fill="#d4d4d8" font-weight="400">${tr ? 'Windows 7.1 ayarında Subwoofer Bass filtreyi kapat.' : 'Disable Subwoofer Bass Crossover in OS 7.1 settings.'}</tspan>
+            <text x="14" y="108" fill="#38bdf8" font-weight="700">
+              ${tr ? '5) Güney Zayıf İse:' : '5) Weak South Edge:'}
+              <tspan fill="#d4d4d8" font-weight="400">${tr ? 'Windows 7.1 ayarında Subwoofer/Bass filtresini KAPAT.' : 'Turn OFF Subwoofer/Bass Crossover in OS 7.1 settings.'}</tspan>
             </text>
           </g>
         </svg>`;
@@ -410,7 +456,7 @@ function getStepBlueprintSVG(stepIdx, lang = 'tr') {
 }
 
 // ---------------------------------------------------------------------------
-// 10-Stage Bilingual Master Assembly Curriculum (Zero Ambiguity)
+// 10-Stage Bilingual Master Assembly Curriculum (Zero Question Marks)
 // ---------------------------------------------------------------------------
 export const BUILD_STAGES = {
   tr: [
@@ -418,121 +464,130 @@ export const BUILD_STAGES = {
       num: '01 / 10',
       shortTitle: 'Tam Sistem & Sinyal Akışı',
       tag: 'MİMARİ GENEL BAKIŞ',
-      title: 'PULSE+ Gerçek Hayat Donanım Mimarisi: Bilgisayardan Kuma Sinyal Nasıl Akar?',
-      subtitle: 'Hiçbir mikrodenetleyici (Arduino) veya özel kesim parça kullanmadan, 7 standart bileşenle kurulan 8 kanallı akustik sentez tezgâhı.',
-      what: 'Sol taraftaki 3B sahnede bitmiş sistemin simetrik masaüstü yerleşimini görüyorsun: Ortada 4 adet yeşil sünger takoz üzerinde duran 25×25 cm düz alüminyum plaka, plakanın ALT YÜZÜNE paralel yapıştırılmış 8 adet 35 mm piezo disk, plakanın iki yanında 4 adet TPA3116D2 stereo amfi (toplam 8 kanal), önde 7.1 harici USB ses kartı ve arkada 24V güç adaptörü ile bilgisayar.',
-      how: '1) Bilgisayarındaki PULSE+ uygulaması 8 farklı frekansı ve her piezonun faz açısını hesaplar.\n2) USB üzerinden bağlanan 7.1 Ses Kartı, üzerindeki 4 adet 3.5 mm stereo jaktan 8 bağımsız analog ses kanalı çıkarır.\n3) 4 adet stereo Class-D amfi bu sinyalleri 24V güçle yükseltip 8 adet 100 Ω koruma direnci üzerinden plaka altındaki 8 piezoya iletir.\n4) Karşılıklı kenarlardan çıkan bükülme dalgaları hedef rakamın çizgisi üzerinde birbirini sıfırlar (I ≈ 0) ve kum sadece orada birikir.',
-      why: 'Neden Arduino kullanmıyoruz? Çünkü 8 ayrı piezodan aynı anda 8 farklı frekansı (200 Hz – 4500 Hz) mikrosaniye faz hassasiyetiyle sürmek için 48 kHz çok kanallı ses DAC’ı gerekir. Standart bir 7.1 USB ses kartı zaten bilgisayarla tam senkron çalışan 8 kanallı profesyonel bir faz üretecidir!',
-      check: '✓ Hazırlık: 70×50 cm düz bir masa, havya + lehim teli, cetvel, asetat kalemi, 400 kum zımpara ve 5 dk çift bileşenli epoksi hazırla.',
+      title: 'PULSE+ Gerçek Hayat Donanım Mimarisi: Bilgisayardan Kuma Tüm Kablo Akışı',
+      subtitle: 'Hiçbir Arduino veya özel CNC kesim olmadan, 7 standart parça ve 4 kademeli kablolamayla kurulan 8 kanallı akustik sentez tezgâhı.',
+      what: 'Sol taraftaki 3B tezgâhta bitmiş sistemin gerçek yerleşimini görüyorsun: Ortada 4 adet yeşil sünger takoz üzerinde duran 250×250×1.0 mm düz alüminyum plaka, plakanın ALT YÜZÜNE paralel yapıştırılmış 8 adet 35 mm piezo disk, çevresinde 8 adet 100 Ω 2W koruma direnci, sağda ve solda simetrik 4 adet TPA3116D2 stereo amfi, önde 7.1 USB ses kartı ve arkada 24V güç adaptörü ile bilgisayar.',
+      how: '1) DİJİTAL KAT (Mavi USB Kablo): Bilgisayardaki PULSE+ yazılımı 8 frekansı ve her kanalın fazını hesaplayıp tek bir USB kablosuyla öndeki 7.1 USB Ses Kartına yollar.\n2) ANALOG SİNYAL KATI (4× Renkli 3.5 mm TRS AUX Kablo): 7.1 Ses Kartının Yeşil, Siyah, Turuncu ve Gri jaklarından çıkan 4 stereo kablo, 4 adet TPA3116D2 amfinin girişine (AUX IN) takılır.\n3) GÜÇ KATI (Turuncu 24V DC Ahtapot Kablo): Arkadaki 24V 5A adaptör, 1→4 DC dağıtıcıyla 4 amfinin tamamını besler.\n4) ÇIKIŞ & PİEZO KATI (8× Kırmızı/Siyah Burgu Çift + 8× 100 Ω Direnç): Her amfinin L ve R çıkışlarından çıkan 8 bağımsız hat, 100 Ω dirençler üzerinden plaka altındaki 8 piezoya ulaşır.',
+      why: 'Neden Arduino veya ESP32 kullanmıyoruz? 8 piezodan aynı anda 8 farklı sinüs dalgasını (200 Hz – 4500 Hz) sıfır faz kaymasıyla üretmek için 48 kHz donanım senkronlu 8 kanallı DAC gerekir. Standart bir 7.1 USB ses kartı zaten bilgisayarla tam senkron çalışan hazır bir 8 kanallı laboratuvar sinyal üretecidir!',
+      warn: 'Kablo Karmaşasını Önleme İpucu: Daha başlamadan kağıt bant ve kalemle P1’den P8’e kadar 8 küçük numara etiketi hazırla; her lehimlediğin ve taktığın kablonun iki ucuna etiket yapıştır.',
+      check: '✓ Hazırlık: 70×50 cm düz masa, 320°C havya + lehim teli, 5 dk çift bileşenli epoksi, 400 kum zımpara, cetvel, asetat kalemi, yan keski ve küçük yıldız tornavida.',
       parts: ['P-01', 'P-02', 'P-03', 'P-04', 'P-05', 'P-06', 'P-07'],
     },
     {
       num: '02 / 10',
       shortTitle: 'Plaka & Milimetrik Cetvel',
       tag: 'PARÇA P-01 · 250 × 250 × 1.0 mm',
-      title: 'Metal Plaka Seçimi ve Alt Yüzeye Milimetrik Koordinatların İşaretlenmesi',
-      subtitle: '250×250 mm kare, 1.0 mm kalınlıkta 6061-T6 Alüminyum levhayı çevirip cetvelle 4 takoz ve 8 piezo merkezini işaretle.',
-      what: 'Plaka tamamen düz, deliksiz ve oluksuzdur. Kalınlık çok kritiktir: 1.0 mm (veya en fazla 1.2 mm) 6061-T6 alüminyum levha kullanmalısın. 3 mm gibi kalın bir levha kullanırsan eğilme rijitliği (D ∝ h³) 27 kat artar ve küçük piezolar plakayı titretemez.',
-      how: '1) Plakanın ALT YÜZÜNÜ yukarı gelecek şekilde masaya koy.\n2) Cetvel ve asetat kalemiyle 4 köşeden hem X hem Y yönünde 35 mm (3.5 cm) içeri girerek 4 adet Sünger Takoz Merkezini (T1..T4) kare olarak çiz.\n3) Her 250 mm’lik kenar boyunca sol köşeden 85 mm (8.5 cm) ve 165 mm (16.5 cm) mesafeyi ölç; kenardan 18 mm (1.8 cm) içeri girerek 8 adet Piezo Merkezini (P1..P8) işaretle.\n4) İşaretlediğin 8 piezo dairesini (Ø35 mm) 400 kum zımpara ile hafifçe zımparala ve izopropil alkolle (veya kolonyayla) sil.',
-      why: '85 mm ve 165 mm koordinatları, 250 mm’lik kenarı üç eşit akustik bölgeye (L/3 ve 2L/3) böler. Bu yerleşim hem simetrik hem de asimetrik plaka özmodlarını (0’dan 9’a tüm rakamları) kör nokta bırakmadan uyarabilmeyi sağlar.',
-      check: '✓ Kontrol: Plakada bükülme/bombe olmamalı; 8 piezo dairesi zımparalanmış ve parmak izi/yağdan tamamen arındırılmış olmalı.',
+      title: 'Metal Plaka Seçimi ve Alt Yüzeye P1..P8 + T1..T4 Koordinat İşaretlemesi',
+      subtitle: '250×250 mm × 1.0 mm 6061-T6 Alüminyum levhayı ters çevirip cetvelle 4 takoz ve 8 piezo merkezini milimetrik olarak çiz.',
+      what: '3B sahnede plaka ters çevrilmiş durumda ve alt yüzeyindeki cetvel koordinatları görünüyor. Plaka %100 dümdüzdür; üzerinde kesinlikle delik, vida veya oluk açılmaz. Kalınlık 1.0 mm (en fazla 1.2 mm) 6061-T6 alüminyum olmalıdır.',
+      how: '1) Plakanın ALT YÜZÜNÜ yukarı bakacak şekilde temiz bir bezin üzerine koy (üst yüzü çizilmesin).\n2) 4 köşeden hem X hem Y yönünde tam 35 mm (3.5 cm) içeri ölçüp 4 adet Sünger Takoz Merkezini (T1, T2, T3, T4) kare olarak çiz.\n3) Plakanın 4 kenarına saat yönünde KUZEY, DOĞU, GÜNEY, BATI yaz.\n4) Her 250 mm kenarda sol köşeden 85 mm ve 165 mm noktalarını işaretle; bu noktalardan kenardan 18 mm içeriye girip 8 Piezo Merkezini (Kuzey: P1-P2, Doğu: P3-P4, Güney: P5-P6, Batı: P7-P8) daire içine al.\n5) Sadece bu 8 piezo dairesini (Ø35 mm) 400 kum zımpara ile dairesel hareketle hafifçe matlaştır ve izopropil alkol/kolonyayla yağdan arındır.',
+      why: 'Eğilme rijitliği kalınlığın küpüyle artar (D ∝ h³): 3 mm plaka, 1 mm plakadan tam 27 kat daha serttir ve piezolar onu bükemez. 85 mm ve 165 mm yerleşimi ise kenarı L/3 ve 2L/3 noktalarından uyararak 0–9 arası tüm asimetrik rakam modlarını kör nokta bırakmadan kontrol eder.',
+      warn: 'Kritik Hata: Alüminyum yüzeyindeki görünmez fabrika koruma yağı alkolle silinmezse ve zımpara yapılmazsa, epoksi kuruduktan 10 dakika sonra piezo titreşimle plakadan "çıt" diye atar!',
+      check: '✓ Kontrol: Plakada eğrilik/bombe olmamalı; P1..P8 numaraları yazılmış, 8 daire zımparalanmış ve yağdan arındırılmış olmalı.',
       parts: ['P-01'],
     },
     {
       num: '03 / 10',
       shortTitle: '4× 2.5 cm Sünger Takoz',
       tag: 'PARÇA P-03 · AKUSTİK İZOLASYON',
-      title: '4 Adet 2.5 cm Yüksekliğinde Yumuşak Sünger/Silikon Takozun Yerleştirilmesi',
-      subtitle: 'Plaka ortadan vidalanmaz! Köşelerden 3.5 cm içerideki 4 yumuşak takoz üzerinde serbestçe yüzer.',
-      what: '30×30 mm tabanlı ve tam 25 mm (2.5 cm) yüksekliğinde 4 adet orta-yumuşak gözenekli EVA sünger, akustik sünger veya yumuşak silikon takoz.',
-      how: '1) Masanın üzerine 18×18 cm kare oluşturacak şekilde (plaka köşelerinden 35 mm içerideki T1..T4 işaretlerine denk gelecek biçimde) 4 takozu yerleştir.\n2) Takozların kaymaması için sadece masaya değen alt tabanlarına ince çift taraflı bant yapıştırabilirsin.\n3) Plakayı takozların üzerine koyduğunda plakanın dört köşesi de eşit yükseklikte (su terazisinde düz) durmalıdır.',
-      why: '2.5 cm yükseklik iki hayati işi aynı anda yapar: Birincisi, plaka enerjisinin masaya kaçıp sönümlenmesini engeller (serbest sınır koşulu). İkincisi, bir sonraki adımda plakanın altına yapıştıracağımız piezoların masaya değmemesi için altta 20 mm’lik güvenli bir hava boşluğu bırakır!',
-      check: '✓ Kontrol: Plaka 4 takoz üzerindeyken parmağınla hafifçe dokunduğunda serbestçe yaylanmalı, altında en az 20 mm boşluk olmalı.',
+      title: '4 Adet 2.5 cm (25 mm) Yumuşak İzolasyon Takozunun Masaya Yerleştirilmesi',
+      subtitle: 'Plaka ortadan vidalanmaz! Köşelerden 35 mm içerideki 4 yumuşak takoz üzerinde serbestçe yüzer ve altında 20 mm boşluk açar.',
+      what: '30×30 mm tabanlı, tam 25 mm (2.5 cm) yüksekliğinde 4 adet orta-yumuşak gözenekli EVA sünger, akustik sünger veya yumuşak silikon takoz.',
+      how: '1) Masanın ortasında 180 mm × 180 mm (18×18 cm) kare oluşturacak şekilde 4 takozu köşelere koy (250 mm plakanın köşelerinden 35 mm içerideki T1..T4 işaretlerine tam denk gelir).\n2) Takozların kaymaması için YALNIZCA masaya değen alt yüzlerine ince çift taraflı bant yapıştır — plakanın altına yapıştırma ki plakayı istediğin zaman kaldırabilesin.\n3) Plakayı takozların üstüne bırakıp su terazisiyle (veya telefonun su terazisi uygulamasıyla) düz durduğunu kontrol et.',
+      why: '2.5 cm yükseklik iki kritik işi çözer: (1) Metal plaka serbest sınır koşulunda (Free-Edge Kirchhoff–Love) titreşir, enerji masaya kaçmaz. (2) Plakanın altına yapıştıracağımız 8 piezo ve lehimli kablolar masaya hiç değmeden 20 mm havada kalır!',
+      warn: 'Sert ahşap, metal somun veya sert plastik ayak KULLANMA! Sert destekler plakayı düğüm noktasına zorlar ve rakam simetrisini bozar. Mutlaka parmakla bastırınca esneyen yumuşak sünger/silikon kullan.',
+      check: '✓ Kontrol: Plaka 4 takoz üstünde düz duruyor, hafifçe bastırınca yaylanıyor ve altında en az 20 mm açık mesafe var.',
       parts: ['P-01', 'P-03'],
     },
     {
       num: '04 / 10',
-      shortTitle: 'Piezo (+/−) Lehimleme',
-      tag: 'PARÇA P-02 · 35 mm PZT SERAMİK DİSK',
-      title: 'Piezo Diskin Kutupları: İç Beyaz Seramik (+) ve Dış Sarı Pirinç (−) Lehimleme',
-      subtitle: 'Piezoları plakaya yapıştırmadan ÖNCE masada 22 AWG kırmızı (+) ve siyah (−) burgu kablolarını lehimle.',
-      what: 'Sol taraftaki 3B sahnede büyütülmüş kesitini gördüğün 35 mm piezo disk iki katmandan oluşur: Altta Ø35 mm sarı pirinç metal disk (Negatif / GND kutbu) ve ortasında Ø25 mm beyaz piezoelektrik PZT seramik katman (Pozitif / Sinyal kutbu).',
-      how: '1) 8 adet piezonun her biri için 40 cm kırmızı ve 40 cm siyah ince çok telli kablo (22–24 AWG) kes.\n2) Havyayı 320°C’ye ısıt. Piezo üzerindeki beyaz seramik dairenin kenarına çok az lehim pastası sür ve KIRMIZI (+) kabloyu en fazla 2 saniye dokundurarak lehimle.\n3) Dıştaki sarı pirinç halkayı bıçak ucuyla hafifçe kazıyıp SİYAH (−) kabloyu pirinç halkaya lehimle.\n4) Her piezonun kırmızı ve siyah kablosunu kendi etrafında burgu (twisted pair) haline getir.',
-      why: '8 piezonun tamamında Kırmızı (+) kablonun beyaz seramiğe, Siyah (−) kablonun sarı pirince lehimlenmesi ŞARTTIR! Eğer tek bir piezoda bile + ve − kabloyu ters lehimlersen o piezo 180° ters fazda çalışır (plakayı yukarı iterken aşağı çeker) ve rakam şekli bozulur.',
-      check: '✓ Kontrol: 8 piezonun tamamında Kırmızı = İç Beyaz Seramik (+), Siyah = Dış Sarı Pirinç (−) olduğundan tek tek emin ol.',
+      shortTitle: 'Piezo (+/−) Kablo Lehim',
+      tag: 'PARÇA P-02 · 22 AWG BURGU ÇİFT',
+      title: 'Piezo Kablo Lehimleme: İç Beyaz Seramik (+), Dış Sarı Pirinç (−) ve Burgu Çift',
+      subtitle: 'Piezoları plakaya yapıştırmadan ÖNCE masada 40 cm kırmızı (+) ve siyah (−) çok telli 22 AWG kabloları lehimle.',
+      what: 'Sol tarafta 3B yakın çekimde dev 35 mm piezo disk, lehim noktaları, 320°C havya ucu ve bükülmüş burgu kablo çiftini görüyorsun. Piezo iki elektrottan oluşur: Ortadaki Ø25 mm BEYAZ PZT SERAMİK = Pozitif (+ Sinyal) kutup, dıştaki Ø35 mm SARI PİRİNÇ HALKA = Negatif (− Dönüş) kutup.',
+      how: '1) KABLO KESİMİ: 8 piezo için 8 adet 40 cm KIRMIZI ve 8 adet 40 cm SİYAH 22–24 AWG ÇOK TELLİ (stranded) esnek bakır kablo kes. Uçlarından 3 mm sıyırıp lehimle kalayla (tinning).\n2) KIRMIZI (+) LEHİMLEME: Havyayı 320°C’ye getir. Beyaz seramik dairenin tam ortasına değil, KENARINA yakın bir noktaya minicik pasta sür ve KIRMIZI kabloyu EN FAZLA 1.5–2 SANİYE dokundurarak lehimle.\n3) SİYAH (−) LEHİMLEME: Dıştaki sarı pirinç halkanın kenarını maket bıçağıyla 2 mm hafifçe kazı (oksit kalksın) ve SİYAH kabloyu buraya lehimle.\n4) BURGU & GERİLİM GİDERME: İki kabloyu boylu boyunca birbirine burgu (twisted pair) yap. Kabloların kopmaması için lehim noktalarının 2 mm dışındaki kılıfı minicik bir damla epoksi/bantla sabitle (seramiği kaplama!). Her kablonun boş ucuna P1..P8 etiketi yapıştır.',
+      why: 'Neden 22–24 AWG çok telli kablo ve burgu çift? (1) Tek damarlı sert kablo plakanın titreşimini kilitler ve birkaç dakikada lehim dibinden kırılır. (2) Burgu çift, 2–5 kHz sürücü sinyallerinin komşu kanallara elektromanyetik parazit (crosstalk) yaymasını engeller. (3) 8 piezoda da Kırmızı = Seramik (+) / Siyah = Pirinç (−) aynı olmazsa ters bağlı piezo 180° ters faz üretir ve rakam bozulur!',
+      warn: 'Havyayı beyaz seramiğin üstünde 3 saniyeden fazla tutarsan gümüş kaplama yanıp soyulur ve bir daha lehim tutmaz! Önce kabloyu önceden lehimle kapla (kalayla), sonra tek dokunuşta birleştir.',
+      check: '✓ Kontrol: 8 piezonun tamamında Kırmızı (+) = İç Beyaz Seramik, Siyah (−) = Dış Sarı Pirinç; kablo uçları P1..P8 etiketli ve birbirine burgu yapılmış.',
       parts: ['P-02'],
     },
     {
       num: '05 / 10',
       shortTitle: 'Alttan Paralel Epoksi Montaj',
-      tag: 'KRİTİK ADIM · YÜZ YÜZE PARALEL YAPIŞTIRMA',
+      tag: 'KRİTİK ADIM · YÜZ YÜZE YAPIŞTIRMA',
       title: 'Plakayı 180° Ters Çevirip 8 Piezoyu ALT YÜZEYE Paralel Epoksiyle Yapıştırma',
-      subtitle: 'Piezoların kablosuz düz pirinç yüzü plakanın altına yapışır; beyaz seramikli ve lehimli yüzü aşağıya (boşluğa) bakar!',
-      what: '3B animasyonda gördüğün gibi plaka ters çevrilir, zımparalanmış 8 hedef daireye (P1..P8) şırıngayla çift bileşenli sert epoksi sürülür ve 8 piezo disk plakaya tam paralel (yüz yüze) olarak yapıştırılır.',
-      how: '1) 5 dakikalık çift bileşenli (A+B) şeffaf epoksiden mercimek büyüklüğünde eşit miktarda sıkıp kürdanla 30 saniye karıştır.\n2) İşaretli P1..P8 dairelerinin üzerine ince ve homojen bir epoksi tabakası sür.\n3) Piezo diskin KABLOSUZ DÜZ PİRİNÇ YÜZÜ plakaya değecek, BEYAZ SERAMİKLİ VE LEHİMLİ YÜZÜ ise sana (yukarıya/dışarıya) bakacak şekilde yerleştir.\n4) Parmağınla 60 saniye sıkıca bastırarak içindeki hava kabarcıklarını dışarı at. Tam kürleşme için 20 dakika bekle.',
-      why: 'Neden lehimli yüz dışarıya bakar? Eğer lehimli yüzü plakaya yapıştırmaya çalışırsan lehim damlası tümsek yapar ve piezo plakaya tam değmez. Düz pirinç arka yüzü plakaya yapıştırdığında ise %100 sıfır metal-epoksi-metal teması sağlanır ve eğilme momenti kayıpsız aktarılır!',
-      whyNote: 'Asla silikon veya köpük bant kullanma!',
-      check: '✓ Kontrol: 8 piezonun tamamı plakanın ALT yüzüne sıfır boşlukla paralel yapışmış, kabloları kenarlardan dışarı uzanıyor olmalı.',
+      subtitle: 'Piezonun kablosuz düz sarı pirinç arka yüzü plakaya yapışır; beyaz seramik ve lehimli kablolar DIŞARIYA (boşluğa) bakar!',
+      what: '3B animasyonda plaka 180° ters döner, mavi 3B şırınga zımparalanmış P1..P8 dairelerine ince çift bileşenli epoksi bırakır ve lehimli 8 piezo disk sırayla plakaya tam paralel (yüz yüze) olarak yapışır.',
+      how: '1) 5 dakikalık çift bileşenli (A+B) şeffaf epoksiden eşit miktarda sıkıp kürdanla 30 saniye homojen karıştır (4’er piezo halinde iki parti karıştırmak donma riskini önler).\n2) Zımparalanmış P1..P8 dairelerinin her birine pirinç tanesi kadar ince epoksi sür.\n3) Piezo diskin KABLOSUZ DÜZ PİRİNÇ ARKA YÜZÜNÜ epoksiye bastır — BEYAZ SERAMİKLİ VE LEHİMLİ YÜZ SANA (yukarıya/dışarıya) bakmalıdır!\n4) Kabloların çıkış yönünü en yakın dış kenara doğru çevir (P1-P2 Kuzeye, P3-P4 Doğuya, P5-P6 Güneye, P7-P8 Batıya baksın).\n5) Her piezonun ortasına parmağınla 60 saniye bastırarak hava kabarcığını dışarı at, taşan epoksiyi sil ve tam kürleşme için 20 dakika bekle.',
+      why: 'Eğer lehimli yüzü plakaya yapıştırmaya çalışırsan lehim tümseği metal ile piezo arasında boşluk bırakır ve titreşim aktarılamaz. Düz pirinç arka yüzü sert epoksiyle yapıştırdığında %100 sıfır temas elde edilir ve radyal gerilme doğrudan plaka bükülmesine dönüşür!',
+      warn: 'KESİNLİKLE silikon, sıcak silikon (silikon tabancası) veya çift taraflı köpük bant kullanma! Yumuşak yapıştırıcılar amortisör gibi davranır ve 1–4 kHz dalgaların %80’ini yutar.',
+      check: '✓ Kontrol: 20 dk sonunda 8 piezo tırnakla yoklandığında taş gibi sert yapışmış ve tüm kablo çıkışları en yakın dış kenara bakıyor olmalı.',
       parts: ['P-01', 'P-02'],
     },
     {
       num: '06 / 10',
       shortTitle: 'Göz Hizası Kesit & 20mm Boşluk',
       tag: 'FİZİKSEL DOĞRULAMA · ±Z BÜKÜLME',
-      title: 'Göz Hizası Yan Kesit: Piezolar Masaya Değmez, 20 mm Havada Asılı Kalır!',
-      subtitle: 'Plakayı düz çevirip 4 yeşil takozun üzerine oturt ve yandan göz hizasında eğilerek 20 mm hava boşluğunu doğrula.',
-      what: 'Sol taraftaki 3B sahnede kamera tam göz hizasına indi: Plakanın ağırlığını yalnızca köşelerdeki 4 adet 25 mm yeşil sünger takoz taşır. Plakanın altına yapışık olan 0.5 mm’lik ince piezolar ise masanın 20 mm yukarısında, tamamen boşlukta asılı durur.',
-      how: '1) Epoksi tamamen sertleştikten sonra plakayı düz çevir (düz pürüzsüz metal yüzey üste, 8 piezo alta gelsin).\n2) Plakayı 4 adet 25 mm sünger takozun üzerine oturt.\n3) Masanın yanından göz hizasında eğilip plakanın altına bak: Hiçbir piezo veya kablo masaya değmemeli!\n4) Piezo kablolarını plakanın hareketini kasmayacak şekilde gevşek bir kavisle masa yüzeyine indir.',
-      why: 'Piezo disk plakaya paralel yapışıkken elektrik sinyaliyle radyal olarak genleşip büzülür; plakanın alt yüzeyini çekip ittiği için plakayı AŞAĞI–YUKARI (±z yönünde) büker. Eğer piezolar masaya değseydi veya plaka piezoların üstüne otursaydı bu bükülme kilitlenirdi.',
-      check: '✓ Kontrol: Plakanın altından bir kalem veya cetvel geçirdiğinde hiçbir piezoya takılmadan 20 mm boşluktan rahatça geçmeli.',
+      title: 'Göz Hizası Yan Kesit: 20 mm Hava Boşluğu ve Gerilimsiz Kablo Çıkışı',
+      subtitle: 'Plakayı düz çevirip 4 yeşil sünger takozun üzerine koy; piezolar masaya hiç değmeden 20 mm havada asılı kalır.',
+      what: '3B kamera tam masa hizasına (göz hizasına) indi: Plakanın yükünü sadece köşelerdeki 4 yeşil 25 mm sünger takoz taşır. Mavi ışıklı bölge, alttaki 8 piezo ile masa arasındaki 20 mm’lik boş hava koridorunu gösterir.',
+      how: '1) Epoksi tamamen kuruyunca plakayı dikkatlice düz çevir (pürüzsüz çıplak alüminyum üstte, 8 piezo altta).\n2) Plakayı 4 adet 25 mm yeşil sünger takozun üstüne (T1..T4 işaretleri takozlara gelecek şekilde) oturt.\n3) Göz hizasına eğilip plakanın altına bak: 8 piezonun hiçbiri ve hiçbir lehim noktası masaya değmemeli.\n4) Her kenardan çıkan 2’şer burgu kablo çiftini (toplam 8 çift), plakayı aşağı çekmeyecek biçimde 2 cm gevşek bir "U" kavisi vererek masa yüzeyine indir ve kenardan 2 cm dışarıda masaya bir parça bantla sabitle.',
+      why: 'Piezo plakaya paralel yapışıkken elektrik gerilimiyle genişleyip daralır (bimorf etki) ve plakayı AŞAĞI–YUKARI (±z ekseninde) büker. Kablolara verilen minik gevşek kavis, plakanın özgürce sallanmasını sağlar ve kabloların lehim yerini çekiştirmesini önler.',
+      warn: 'Piezoların üstüne basan veya kabloları gergin çekilmiş bir plaka yamulur, kum hep bir köşeye kayar! Masaya indirdiğin kablolar mutlaka serbest ve gevşek kavisli olmalı.',
+      check: '✓ Kontrol: Plakanın altından bir kurşun kalem geçirdiğinde hiçbir piezoya veya takılmadan 20 mm boşluktan rahatça geçmeli.',
       parts: ['P-01', 'P-02', 'P-03'],
     },
     {
       num: '07 / 10',
-      shortTitle: '8× 100 Ω 2W Koruma Direnci',
-      tag: 'PARÇA P-04 · EMPEDANS DENGELEME',
-      title: '8 Adet 100 Ω 2W Seri Koruma Direncinin Piezo (+) Hatlarına Bağlanması',
-      subtitle: 'Kapasitif piezo yükünün yüksek frekanslarda Class-D amfileri aşırı akım korumasına sokmasını önleyen seri direnç bloğu.',
-      what: '8 adet 100 Ω 2 Watt metal film veya karbon direnç (Renk kodu: Kahverengi – Siyah – Kahverengi – Altın). 3B sahnede plakanın arkasındaki 8 kanallı klemens/direnç modülü üzerinde R1..R8 olarak dizilmiştir.',
-      how: '1) Her bir piezonun KIRMIZI (+ / iç beyaz seramik) kablosunun ucuna 1 adet 100 Ω 2W direncin bir bacağını lehimle (veya vidalı klemensle sık).\n2) Direncin diğer bacağını ilgili amfi kanalının (+) çıkış klemensine gidecek kabloya bağla.\n3) Piezonun SİYAH (− / dış pirinç) kablosuna direnç takma; doğrudan amfinin (−) çıkış klemensine bağla.',
-      why: 'Sıradan hoparlör 4–8 Ω dirençli bir bobindir; piezo disk ise 15–30 nF’lık bir kapasitördür (Z = 1 / 2πfC). 4 kHz gibi yüksek frekanslarda piezonun empedansı düşer ve dirençsiz bağlanırsa TPA3116D2 amfi çipi ısınıp kendini kapatır. Seri 100 Ω direnç amfiyi %100 güvende tutar.',
-      check: '✓ Kontrol: 8 kanalın tamamında amfi (+) çıkışı ile piezo kırmızı (+) kablosu arasında seri 100 Ω 2W direnç bağlı olmalı.',
+      shortTitle: '8× 100 Ω 2W Direnç & BTL Hat',
+      tag: 'PARÇA P-04 · KRİTİK KABLO ŞEMASI',
+      title: '8× 100 Ω 2W Seri Koruma Direnci ve Bağımsız BTL (−) Dönüş Kablolaması',
+      subtitle: 'Kırmızı (+) hat 100 Ω 2W dirençten geçer; Siyah (−) hat dirençsiz ve DİĞER KANALLARLA BİRLEŞTİRİLMEDEN doğrudan amfiye gider!',
+      what: '3B sahnede plakanın 4 kenarının 2.5 cm dışına dizilmiş 8 adet klemensli 100 Ω 2W direnç bloğunu (R1..R8) ve her piezodan gelen Kırmızı (+) / Mavi-Siyah (−) çift kabloyu görüyorsun. Renk halkaları: Kahverengi – Siyah – Kahverengi – Altın.',
+      how: '1) YÖN KONTROLÜ: 100 Ω 2W direnç kutupsuzdur (sağı solu fark etmez). Her kanal (P1..P8) için 1 adet direnç ayır.\n2) KIRMIZI (+) HAT BAĞLANTISI: Piezonun KIRMIZI (+ beyaz seramik) kablosunu direncin 1. bacağına lehimle (veya 2’li vidalı klemense sık). Direncin 2. bacağına amfiye gidecek yeni bir kırmızı kabloyu (20–30 cm) bağla.\n3) YALITIM: Direnç bacaklarının çıplak metal kısımlarını ısıyla daralan makaron veya elektrik bandıyla tamamen kapat (metal plakaya veya yan tele değmesin).\n4) SİYAH (−) HAT BAĞLANTISI: Piezonun SİYAH (− sarı pirinç) kablosuna DİRENÇ TAKMA; bu kabloyu kendi kanalının amfi (−) klemensine kadar tek başına uzat.',
+      why: 'İki temel elektrik kuralı vardır: (1) Piezo 15–30 nF’lık bir kapasitördür; 4 kHz’de empedansı düşer, seri 100 Ω 2W direnç TPA3116D2 amfiyi aşırı akım korumasından korur (0.25W küçük direnç 30 saniyede yanar, mutlaka 2W kullan!). (2) TPA3116D2 BTL (Köprü) çıkışlıdır: L− ve R− uçları toprak (0V) değildir, aktif ters fazlı çıkışlardır!',
+      warn: 'EN KRİTİK KABLO UYARISI: 8 piezonun Siyah (−) kablolarını ASLA tek bir ortak toprakta (Common GND) birleştirme! Her piezonun Siyah (−) kablosu yalnızca kendi amfi kanalının (L− veya R−) klemensine bağımsız bağlanmalıdır; birleştirirsen amfi anında kısa devre yapar!',
+      check: '✓ Kontrol: 8 kanalda da Kırmızı (+) → [100 Ω 2W] → Amfi (+), Siyah (−) → [Doğrudan] → Amfi (−) şeklinde tamamen izole ve bağımsız 8 çift hazır.',
       parts: ['P-02', 'P-04'],
     },
     {
       num: '08 / 10',
-      shortTitle: '4× TPA3116D2 Amfi & 24V Güç',
-      tag: 'PARÇA P-05 & P-06 · 8 KANAL GÜÇ KATI',
-      title: '4 Adet TPA3116D2 Stereo Class-D Amfi ve 24V 5A DC Güç Bağlantısı',
-      subtitle: 'Her stereo amfi plakanın bir kenarındaki 2 piezoyu (Sol ve Sağ kanal olarak) bağımsız sürer: 4 Amfi × 2 = 8 Kanal.',
-      what: 'Plakanın solunda (Amfi-1 Kuzey, Amfi-4 Batı) ve sağında (Amfi-2 Doğu, Amfi-3 Güney) simetrik dizilmiş 4 adet TPA3116D2 (2×50W) stereo amfi kartı ve arkada 24V 5A DC güç adaptörü + 1’den 4’e DC dağıtıcı kablo.',
-      how: '1) Sağdaki şemadaki tabloya göre klemensleri vidala:\n   • Amfi-1: OUT_L → P1 (Kuzey-Sol), OUT_R → P2 (Kuzey-Sağ)\n   • Amfi-2: OUT_L → P3 (Doğu-Üst), OUT_R → P4 (Doğu-Alt)\n   • Amfi-3: OUT_L → P5 (Güney-Sağ), OUT_R → P6 (Güney-Sol)\n   • Amfi-4: OUT_L → P7 (Batı-Alt), OUT_R → P8 (Batı-Üst)\n2) 24V 5A DC adaptörü henüz fişe takmadan, 1-4 DC ahtapot dağıtıcı kabloyla 4 amfinin DC güç girişine tak.\n3) 4 amfinin üzerindeki Bass ve Treble düğmelerini tam ortaya (Saat 12 yönüne), Ses (Volume) düğmesini ise %35 seviyesine getir.',
-      why: 'Piezo disklerin 1.0 mm alüminyum plakada kumu havaya fırlatacak ivmeyi (Γ > 1g) üretebilmesi için 15–22V tepe-tepe (Vpp) voltaj salınımı gerekir. Bilgisayar kulaklık çıkışı sadece ~1V verir; 24V beslemeli TPA3116D2 amfiler bu voltajı tertemiz sağlar.',
-      check: '✓ Kontrol: Hiçbir (+) ve (−) kablo teli klemens dışında birbirine değmemeli; 4 amfinin ses düğmesi aynı hizada (%35) olmalı.',
+      shortTitle: '4× Amfi Klemens & 24V Güç',
+      tag: 'PARÇA P-05 & P-06 · 24 PIN BAĞLANTI',
+      title: '4× TPA3116D2 Stereo Amfi Klemens Vidalaması ve 24V 5A DC Güç Dağıtımı',
+      subtitle: 'Her amfinin 4 hoparlör çıkış klemensi (L+, L−, R+, R−) plakanın bir kenarını sürer; 24V DC güç arkadaki 1→4 ahtapot kablodan gelir.',
+      what: '3B sahnede plakanın solunda Amfi-1 (Kuzey) & Amfi-4 (Batı), sağında Amfi-2 (Doğu) & Amfi-3 (Güney) simetrik dizilmiştir. Tüm amfilerin mavi 4’lü çıkış klemensleri plakaya, 24V güç girişleri arkadaki 1→4 dağıtıcı bloğa, AUX girişleri ise öndeki ses kartına bakar.',
+      how: '1) KLEMENS VİDALAMA (Her kablo ucunu 6 mm soy, telleri burkup klemense sok ve vidayı iyice sık):\n   • AMFİ-1 (Kuzey): L+ ← R1(Kırmızı) · L− ← P1(Siyah)  |  R+ ← R2(Kırmızı) · R− ← P2(Siyah)\n   • AMFİ-2 (Doğu):  L+ ← R3(Kırmızı) · L− ← P3(Siyah)  |  R+ ← R4(Kırmızı) · R− ← P4(Siyah)\n   • AMFİ-3 (Güney): L+ ← R5(Kırmızı) · L− ← P5(Siyah)  |  R+ ← R6(Kırmızı) · R− ← P6(Siyah)\n   • AMFİ-4 (Batı):  L+ ← R7(Kırmızı) · L− ← P7(Siyah)  |  R+ ← R8(Kırmızı) · R− ← P8(Siyah)\n2) 24V DC GÜÇ BAĞLANTISI (Adaptör fişe TAKILI DEĞİLKEN!): 24V 5A adaptör ucunu 1 Dişi → 4 Erkek 5.5×2.5 mm DC ahtapot kabloya tak; 4 erkek ucu 4 amfinin DC IN soketine tak. (Eğer amfinde DC soket yerine vidalı VCC/GND varsa: Adaptörün İÇ MERKEZ PİMİ = +24V VCC, DIŞ KILIFI = GND−).\n3) DÜĞME AYARLARI: 4 amfinin tamamında Bass & Treble düğmelerini tam ORTAYA (Saat 12), Ses (Volume) düğmelerini ise %30 seviyesine getir.',
+      why: '1.0 mm alüminyum plakada kumu havaya sıçratacak ivme (Γ > 1g) için piezolara 15–22 Vpp gerilim gerekir. 24V beslemeli 4 adet TPA3116D2 (8×50W) kartı, ısınmadan ve sinyal kırpmadan (clipping) 8 kanala eşit kazanç sağlar.',
+      warn: 'Klemens dışına tek bir ince bakır tel bile taşarsa yan klemense değip amfiyi yakabilir! Vidaları sıktıktan sonra her kabloyu hafifçe çekip yerinden çıkmadığını test et. 24V DC ters kutup (+ / −) amfiyi anında yakar!',
+      check: '✓ Kontrol: 4 amfinin 16 hoparlör vidası sıkı, taşan bakır tel yok, 4 DC güç ucu takılı ve 4 ses düğmesi aynı hizada (%30). (Tam CH1–CH8 tablosu için üstten "Kablo & Pin Haritası"na tıkla!)',
       parts: ['P-04', 'P-05', 'P-06'],
     },
     {
       num: '09 / 10',
-      shortTitle: '7.1 USB Ses Kartı & PC Ayarı',
-      tag: 'PARÇA P-07 · 8 KANAL FAZ-SENKRON DAC',
-      title: '7.1 Harici USB Ses Kartı, 4× AUX Kablo Eşleştirmesi ve Bilgisayar Ses Ayarı',
-      subtitle: 'Renk kodlu 4 stereo jakı 4 amfiye bağla ve Windows/macOS ses ayarında 7.1 Tam Aralık (Full-Range) modunu aç.',
-      what: 'Önde duran 7.1 Harici USB Ses Kartı (üzerinde Yeşil, Siyah, Turuncu ve Gri olmak üzere 4 adet 3.5 mm stereo çıkış jakı bulunur), 4 adet 3.5 mm AUX kablosu ve arkada PULSE+ çalıştıran bilgisayar.',
-      how: '1) 4 adet 3.5 mm stereo AUX (veya 3.5 mm TRS → 2×RCA) kablosunu renk sırasıyla tak:\n   • 🟢 Yeşil Jak (Front L/R) → Amfi-1 Girişi (Kuzey P1, P2)\n   • ⚫ Siyah Jak (Rear L/R) → Amfi-2 Girişi (Doğu P3, P4)\n   • 🟠 Turuncu Jak (Center/Sub) → Amfi-3 Girişi (Güney P5, P6)\n   • ⚪ Gri Jak (Side L/R) → Amfi-4 Girişi (Batı P7, P8)\n2) USB ses kartını bilgisayara tak.\n3) Windows Ses Denetim Masası → USB Ses Kartı → Yapılandır → "7.1 Surround" seç → Tüm hoparlörleri "Tam Aralık (Full-Range)" işaretle → "Bass Management / Subwoofer Crossover" kutusunu KAPAT → 48000 Hz 16-bit seç.',
-      why: 'Çok önemli detay: Turuncu jakın bir kanalı "Subwoofer" olarak adlandırılır. Eğer işletim sisteminde Bass Management / Crossover filtresini kapatmazsan bilgisayar o kanalda 120 Hz üstündeki tüm frekansları keser ve Güney kenardaki P6 piezosu sessiz kalır! Tam Aralık seçtiğinde 8 kanalın tamamı 20 Hz – 20 kHz tam bant çalışır.',
-      check: '✓ Kontrol: İşletim sistemi ses testinde 8 hoparlör ikonuna tek tek tıkladığında plakanın 4 kenarındaki 8 piezodan sırayla ses gelmeli.',
+      shortTitle: '7.1 Ses Kartı & 4× TRS AUX',
+      tag: 'PARÇA P-07 · RENK KODLU JAK & OS AYARI',
+      title: '7.1 USB Ses Kartı, 4× 3.5 mm TRS Stereo Kablo Pinleri ve Bilgisayar Ayarı',
+      subtitle: 'Renk kodlu 4 jakı 4 amfinin AUX IN girişine tak, USB’yi bilgisayara bağla ve işletim sisteminde 7.1 Tam Aralık (Full-Range) modunu aç.',
+      what: '3B sahnede öndeki 7.1 USB Ses Kartından çıkan Yeşil, Siyah/Gri, Turuncu ve Camgöbeği renkli 4 stereo TRS AUX kablosunun her bir amfinin ön ses girişine, mavi USB kablosunun ise doğrudan bilgisayara bağlandığını görüyorsun.',
+      how: '1) 4× 3.5 mm TRS STEREO AUX KABLOSUNU TAK (Fiş üzerinde 2 siyah yalıtım halkası = 3 metal bölge: Uç=Sol/L, Orta=Sağ/R, Gövde=GND):\n   • 🟢 YEŞİL JAK (Front L/R)   → Amfi-1 AUX IN  (Sol=P1 Kuzey-Sol, Sağ=P2 Kuzey-Sağ)\n   • ⚫ SİYAH JAK (Rear L/R)    → Amfi-2 AUX IN  (Sol=P3 Doğu-Üst, Sağ=P4 Doğu-Alt)\n   • 🟠 TURUNCU JAK (Cen / Sub) → Amfi-3 AUX IN  (Sol/Tip=P5 Güney-Sağ, Sağ/Ring=P6 Güney-Sol)\n   • ⚪ GRİ JAK (Side L/R)      → Amfi-4 AUX IN  (Sol=P7 Batı-Alt, Sağ=P8 Batı-Üst)\n   *(Not: Amfinde 3.5 mm yerine RCA girişi varsa 3.5mm→2×RCA kablo kullan: BEYAZ RCA = Sol/L, KIRMIZI RCA = Sağ/R; 3 pin XH2.54 soket varsa L=Sol, G=GND, R=Sağ).* \n2) USB BAĞLANTISI: Ses kartının USB kablosunu doğrudan bilgisayarın anakart USB portuna tak (ucuz pasif çoklayıcı/hub kullanma).\n3) WINDOWS / macOS SES AYARI: Ses Denetim Masası (mmsys.cpl) → USB 7.1 Ses Kartı → Yapılandır → "7.1 Surround" seç → Tüm hoparlörleri "Tam Aralık (Full-Range)" işaretle → "Bass Management / Subwoofer Crossover" kutusunu KAPAT → Gelişmiş sekmesinde "16 bit, 48000 Hz" seç ve tüm efektleri (Enhancements) kapat.',
+      why: 'Eğer 2 halkalı Stereo (TRS) yerine 1 halkalı Mono (TS) kablo kullanırsan her kenardaki ikinci piezo (P2, P4, P6, P8) tamamen susar! Benzer şekilde, Windows ayarında Subwoofer/Bass filtresi açık kalırsa Turuncu jaktaki Sağ (Sub) kanal 120 Hz üstünü keser ve Güney kenardaki P6 piezosu 1–4 kHz sinyallerini alamaz.',
+      warn: 'Telefon kulaklığı gibi 3 siyah halkalı mikrofonlu (TRRS) kablolar bazı TPA3116D2 soketlerinde toprak (GND) kayması yapıp vızıltı çıkarır. Standart 2 siyah halkalı (3 kutuplu) TRS Stereo AUX kablo kullan!',
+      check: '✓ Kontrol: Windows 7.1 Yapılandır ekranında "Test Et" butonuna bastığında 8 kanalın her biri sırayla kendi kenarındaki piezodan (P1→P2→P3→P4→P5→P6→P7→P8) net ses vermeli.',
       parts: ['P-05', 'P-07'],
     },
     {
       num: '10 / 10',
-      shortTitle: 'İlk Çalıştırma & Kum Sentezi',
+      shortTitle: 'Multimetre Testi & Kum Sentezi',
       tag: 'CANLI KALİBRASYON · 0–9 RAKAM SENTEZİ',
-      title: 'Multimetre Güvenlik Kontrolü, Kum Serpme ve İlk Canlı “3” Rakamı Sentezi!',
-      subtitle: 'Plakaya 1 tatlı kaşığı kuru silis kumu serp, PULSE+ ekranından “3” rakamını seç ve kumun düğüm çizgisine akışını izle.',
-      what: '3B sahnede gördüğün gibi tüm sistem aktif: 4 amfi çalışıyor, 8 piezo faz-senkronlu bükülme dalgaları gönderiyor ve plaka üzerindeki 12.000 kum taneciği zıplayarak “3” rakamının sıfır titreşimli düğüm vadisinde toplanıyor.',
-      how: '1) Gücü açmadan önce multimetreyi direnç (Ω) kademesine al ve 8 amfi çıkış klemensinde kısa devre (0 Ω) olmadığını doğrula (piezo DC’de açık devredir).\n2) 24V adaptörü fişe tak.\n3) Plakanın üst yüzüne 1 tatlı kaşığı (~4 gram) 0.1–0.3 mm kuru beyaz silis/kuvars kumu ince bir tabaka halinde serp.\n4) PULSE+ ekranında üstten "Stüdyo" moduna geç, donanım olarak "8 Piezo (Ev Prototipi)" ve malzeme olarak "Alüminyum" seç.\n5) "Ses Açık" butonuna bas, "3" rakamına tıkla ve amfi ses düğmelerini yavaşça %45–%55 seviyesine kaldır!',
-      why: 'Amfi kazancı %45–%55 seviyesine ulaştığında rakamın dışındaki plaka bölgelerinde ivme yerçekimini aşar (Γ = a/g > 1). Kum tanecikleri şiddetle titreşen bölgelerden havaya fırlayıp 2–4 saniye içinde yalnız ve ancak 8 piezonun yıkıcı girişimle susturduğu (I ≈ 0) “3” vadisinde durur!',
-      check: '✓ Tebrikler! Artık 0’dan 9’a tüm rakamları, harfleri ve Fizik Lab içindeki manuel frekans kaydırıcılarını gerçek metal plakan üzerinde canlı deneyebilirsin.',
+      title: 'Güç Öncesi Multimetre Kontrolü, Kum Serpme ve Canlı “3” Rakamı Sentezi!',
+      subtitle: '30 saniyelik kısa devre testini yap, 1 tatlı kaşığı kuru kuvars kumu serp ve PULSE+ ekranıyla paralel oluşan ilk rakamını izle.',
+      what: '3B sahnede sistem tam güçle çalışıyor: 4 amfinin yeşil güç LED’leri yanık, kablolardan faz-senkronlu sinyaller akıyor, 8 piezo altın dalga halkaları yayıyor ve plaka üzerindeki 12.000 kum taneciği zıplayarak “3” rakamının düğüm vadisine kilitleniyor.',
+      how: '1) GÜÇ ÖNCESİ 30 SANİYELİK MULTİMETRE TESTİ (Adaptör henüz fişte değilken!): Multimetreyi Direnç (Ω) kademesine al. Her amfinin L+/L− ve R+/R− klemenslerine probları dokundur. Piezo DC’de kapasitör olduğu için ekranda OL / sonsuz direnç görmelisin. Eğer 0 Ω veya ~100 Ω sabit okuyorsan o piezo kablolarında kısa devre vardır — gücü açmadan düzelt!\n2) GÜCÜ VER: 24V 5A adaptörü prize tak; 4 amfinin güç LED’lerinin yandığını ve hiçbir direncin ısınmadığını kontrol et.\n3) KUM SERP: 0.1–0.3 mm kuru beyaz silis/kuvars kumundan SADECE 1 tatlı kaşığı (~4 gram) alıp çay süzgeciyle plakanın üstüne ince, homojen bir örtü gibi serp.\n4) CANLI SENTEZ: PULSE+ ekranında "Stüdyo" sekmesine geç → Donanım: "8 Piezo (Ev Prototipi)", Malzeme: "Alüminyum" seç → "Ses Açık" butonuna bas → "3" rakamına tıkla.\n5) KAZANÇ KALİBRASYONU: 4 amfinin ses düğmelerini yavaşça %30’dan %45–%55 aralığına getir. 2–4 saniye içinde titreşen bölgelerdeki kum zıplayıp ekrandaki “3” rakamıyla birebir aynı düğüm çizgisinde duracaktır!',
+      why: 'Kazanç doğru eşiğe (%45–%55) geldiğinde rakamın dışındaki plaka ivmesi yerçekimini aşar (Γ = a/g > 1). Kum tanecikleri hiçbir yazılım hilesi olmadan yalnızca 8 piezonun yıkıcı girişimle susturduğu (I ≈ 0) sessiz vadide birikir!',
+      warn: 'Sorun Giderme: (1) Kum hiç zıplamıyorsa amfi sesini biraz daha aç veya epoksinin sert kuruduğunu kontrol et. (2) Rakam yamuk/bulanık çıkıyorsa 1 piezonun (+)/(−) kablosu ters lehimlenmiştir veya 1 kanalın AUX/klemens bağlantısı gevşektir.',
+      check: '✓ Tebrikler! Artık 0’dan 9’a tüm rakamları, harfleri, kendi çizimlerini ve Fizik Lab içindeki canlı frekans kaydırıcılarını gerçek metal plakan üzerinde paralel çalıştırabilirsin.',
       parts: ['P-01', 'P-02', 'P-03', 'P-04', 'P-05', 'P-06', 'P-07'],
     },
   ],
@@ -541,24 +596,26 @@ export const BUILD_STAGES = {
       num: '01 / 10',
       shortTitle: 'System & Signal Flow',
       tag: 'ARCHITECTURE OVERVIEW',
-      title: 'PULSE+ Real-World Hardware Architecture: Signal Flow from PC to Sand',
-      subtitle: 'An 8-channel phase-coherent acoustic synthesis bench built from 7 standard off-the-shelf components — zero Arduino or CNC machining required.',
-      what: 'In the 3D stage on the left, you see the complete symmetrical workbench: a flat 25×25 cm aluminum plate resting on 4 green foam corner pads, 8 underside parallel 35 mm piezo discs, 4 stereo TPA3116D2 amplifiers (8 channels total) flanking the plate, a 7.1 USB sound card in front, and a 24V power brick + laptop in the back.',
-      how: '1) PULSE+ on your laptop computes 8 simultaneous frequencies and exact phase angles for all 8 actuators.\n2) The 7.1 USB Sound Card outputs 8 phase-locked analog audio channels across its 4× 3.5 mm stereo jacks.\n3) Four stereo Class-D amplifiers boost those signals with 24V DC power and feed the 8 underside piezos through 8× 100 Ω series protection resistors.\n4) Bending waves from opposite edges destructively interfere along the target digit curve (I ≈ 0), trapping sand cleanly inside the digit.',
-      why: 'Why no Arduino? Driving 8 piezos with 8 simultaneous sine waves (200 Hz – 4500 Hz) and microsecond phase coherence requires a multi-channel 48 kHz audio DAC. A standard 7.1 USB sound card is already a plug-and-play 8-channel phase-synchronized signal generator!',
-      check: '✓ Prep: Clear a 70×50 cm flat desk, soldering iron + solder, millimeter ruler, marker, 400-grit sandpaper, and 5-minute 2-part epoxy.',
+      title: 'PULSE+ Real-World Hardware Architecture: Full Cable Flow from PC to Sand',
+      subtitle: 'An 8-channel phase-coherent acoustic bench built from 7 standard parts and 4 clean cabling stages — zero Arduino or CNC machining.',
+      what: 'In the 3D workbench on the left, you see the complete physical layout: a 250×250×1.0 mm flat aluminum plate resting on 4 green foam corner pads, 8 underside parallel 35 mm piezo discs, 8× 100 Ω 2W series resistors around the perimeter, 4 symmetrical TPA3116D2 stereo amps on the left and right, a 7.1 USB sound card in front, and a 24V power brick + laptop in the back.',
+      how: '1) DIGITAL STAGE (Blue USB Cable): PULSE+ on your laptop computes 8 frequencies and phases, sending them via USB to the front 7.1 USB Sound Card.\n2) ANALOG LINE STAGE (4× Color-Coded 3.5 mm TRS AUX Cables): The Green, Black, Orange, and Grey stereo jacks feed the AUX IN sockets of the 4 TPA3116D2 amplifiers.\n3) POWER STAGE (Orange 24V DC 1→4 Octopus Splitter): The rear 24V 5A DC brick powers all 4 amps cleanly through a 1-to-4 barrel splitter.\n4) SPEAKER & PIEZO STAGE (8× Red/Black Twisted Pairs + 8× 100 Ω Resistors): Each amp’s independent BTL L and R outputs drive 2 underside piezos through series 100 Ω resistors.',
+      why: 'Why no Arduino? Driving 8 piezos with 8 simultaneous sine waves (200 Hz – 4500 Hz) and microsecond phase coherence requires an 8-channel 48 kHz synchronous DAC. A standard 7.1 USB sound card is already a plug-and-play phase-locked 8-channel signal generator!',
+      warn: 'Cable Hygiene Tip: Before starting, make 8 masking-tape labels (P1 through P8) and tag BOTH ends of every twisted-pair wire as you solder it.',
+      check: '✓ Prep: 70×50 cm flat desk, 320°C soldering iron + solder, 5-min 2-part epoxy, 400-grit sandpaper, mm ruler, marker, wire strippers, small Phillips screwdriver.',
       parts: ['P-01', 'P-02', 'P-03', 'P-04', 'P-05', 'P-06', 'P-07'],
     },
     {
       num: '02 / 10',
       shortTitle: 'Plate & Millimeter Grid',
       tag: 'PART P-01 · 250 × 250 × 1.0 mm',
-      title: 'Metal Plate Selection & Marking Exact Millimeter Coordinates on the Underside',
-      subtitle: 'Flip a 250×250 mm × 1.0 mm 6061-T6 Aluminum sheet upside down and mark the 4 pad centers and 8 piezo centers with a ruler.',
-      what: 'The plate is 100% flat, uncut, and groove-free. Thickness is critical: use 1.0 mm (or at most 1.2 mm) 6061-T6 aluminum. A 3 mm plate increases flexural rigidity (D ∝ h³) by 27×, making it too stiff for piezo discs to flex.',
-      how: '1) Place the plate UNDERSIDE UP on your desk.\n2) With a ruler and marker, measure 35 mm inward in both X and Y from all 4 corners to mark the 4 Foam Pad Centers (T1..T4).\n3) Along each 250 mm edge, measure 85 mm and 165 mm from the corner, and 18 mm inward from the outer edge to mark the 8 Piezo Centers (P1..P8).\n4) Lightly scuff the 8 marked Ø35 mm circles with 400-grit sandpaper and wipe clean with isopropyl alcohol.',
-      why: 'The 85 mm and 165 mm positions divide each 250 mm edge into thirds (L/3 and 2L/3), giving the array maximum controllability over both symmetric and asymmetric 2D plate eigenmodes for digits 0–9.',
-      check: '✓ Verify: Plate is completely flat without warps; all 8 piezo zones are scuffed and degreased with alcohol.',
+      title: 'Metal Plate Selection & Marking P1..P8 and T1..T4 Millimeter Coordinates',
+      subtitle: 'Flip a 250×250 mm × 1.0 mm 6061-T6 aluminum sheet upside down and mark all 4 pad centers and 8 piezo centers accurately.',
+      what: 'In the 3D view, the plate is flipped upside down displaying its millimeter ruler grid. The plate stays 100% flat with zero holes or grooves. Use 1.0 mm (max 1.2 mm) 6061-T6 aluminum.',
+      how: '1) Lay the plate UNDERSIDE UP on a soft cloth so the top face stays scratch-free.\n2) Measure 35 mm inward in both X and Y from all 4 corners to mark the 4 Foam Pad Centers (T1..T4).\n3) Label the 4 edges clockwise: NORTH, EAST, SOUTH, WEST.\n4) Along every 250 mm edge, measure 85 mm and 165 mm from the corner, and 18 mm inward from the outer rim to mark the 8 Piezo Centers (North: P1-P2, East: P3-P4, South: P5-P6, West: P7-P8).\n5) Lightly scuff only those 8 Ø35 mm circles with 400-grit sandpaper and degrease thoroughly with isopropyl alcohol.',
+      why: 'Flexural rigidity scales with thickness cubed (D ∝ h³): a 3 mm sheet is 27× stiffer than a 1 mm sheet and will not flex under piezo discs. Placing piezos at L/3 (85 mm) and 2L/3 (165 mm) excites both symmetric and asymmetric modes for all digits 0–9.',
+      warn: 'Critical Mistake: Skipping the sanding and alcohol wipe leaves invisible rolling oils on aluminum, causing epoxy-bonded piezos to pop off after 10 minutes of vibration!',
+      check: '✓ Verify: Plate is dead flat; P1..P8 are labeled, scuffed, and completely oil-free.',
       parts: ['P-01'],
     },
     {
@@ -566,97 +623,131 @@ export const BUILD_STAGES = {
       shortTitle: '4× 2.5 cm Isolation Pads',
       tag: 'PART P-03 · ACOUSTIC ISOLATION',
       title: 'Placing the 4 Soft 2.5 cm (25 mm) Foam / Silicone Corner Isolation Pads',
-      subtitle: 'Never bolt the center of the plate! It floats freely on 4 soft pads inset 3.5 cm from the corners.',
+      subtitle: 'Never bolt the center of the plate! It floats freely on 4 soft pads inset 35 mm from the corners, creating a 20 mm air gap.',
       what: 'Four 30×30 mm base × 25 mm (2.5 cm) tall medium-soft open-cell EVA foam, acoustic foam, or soft silicone blocks.',
-      how: '1) Place the 4 pads on your desk in an 18×18 cm square matching the T1..T4 marks (35 mm inset from plate corners).\n2) Optional: use thin double-sided tape under the bottom of the pads so they stay put on the desk.\n3) Rest the plate on top and verify all 4 corners sit level.',
-      why: 'The 25 mm height serves two vital purposes: first, it decouples the plate from the desk (true free-edge Kirchhoff–Love boundary condition); second, it creates a 20 mm air gap beneath the plate so the underside piezos never touch the table!',
-      check: '✓ Verify: Pressing the plate gently produces a free bounce, with at least 20 mm of open air underneath.',
+      how: '1) Arrange the 4 pads on your desk in an 180 × 180 mm square matching the T1..T4 corner marks.\n2) Stick thin double-sided tape ONLY to the bottom face touching the desk so you can still lift the plate anytime.\n3) Rest the plate on top and check with a spirit level that all 4 corners sit completely level.',
+      why: 'The 25 mm height solves two physics constraints at once: it enforces the true free-edge Kirchhoff–Love boundary condition (preventing energy leakage into the desk) and gives the underside piezos + wires a 20 mm open-air corridor.',
+      warn: 'Do NOT use hard wood, metal standoffs, or rigid plastic feet — hard mounts clamp nodal lines and distort asymmetric digits.',
+      check: '✓ Verify: Plate sits level, bounces freely when tapped lightly, and has ≥20 mm open space underneath.',
       parts: ['P-01', 'P-03'],
     },
     {
       num: '04 / 10',
-      shortTitle: 'Piezo (+/−) Soldering',
-      tag: 'PART P-02 · 35 mm PZT CERAMIC DISC',
-      title: 'Piezo Disc Polarity: Inner White Ceramic (+) vs Outer Brass Ring (−) Soldering',
-      subtitle: 'Solder 40 cm twisted-pair red (+) and black (−) 22 AWG wires to all 8 piezos BEFORE gluing them to the plate.',
-      what: 'As shown in the giant 3D cutaway model on the left, a 35 mm piezo disc has two layers: the Ø35 mm yellow brass backing plate (Negative / GND pole) and the inner Ø25 mm white PZT piezoelectric ceramic circle (Positive / Signal pole).',
-      how: '1) Cut eight 40 cm red wires and eight 40 cm black stranded wires (22–24 AWG).\n2) Set your soldering iron to 320°C. Apply a tiny dot of flux to the inner white ceramic silver electrode and solder the RED (+) wire in under 2 seconds.\n3) Lightly scratch the outer yellow brass rim and solder the BLACK (−) wire to the brass ring.\n4) Twist each piezo’s red and black wires together into a neat twisted pair.',
-      why: 'Every single piezo MUST have Red (+) on the inner white ceramic and Black (−) on the outer brass ring! Reversing polarity on even one piezo flips its phase by 180° (pulling down while others push up), blurring the nodal lines.',
-      check: '✓ Verify: All 8 piezos have Red = Inner White Ceramic (+) and Black = Outer Brass Ring (−).',
+      shortTitle: 'Piezo (+/−) Wire Solder',
+      tag: 'PART P-02 · 22 AWG TWISTED PAIR',
+      title: 'Piezo Lead Soldering: Inner White Ceramic (+), Outer Brass (−) & Twisted Pair',
+      subtitle: 'Solder 40 cm red (+) and black (−) 22 AWG stranded twisted-pair wires to all 8 piezos BEFORE gluing them to the plate.',
+      what: 'The isolated 3D closeup shows a magnified 35 mm piezo disc, solder fillets, 320°C iron tip, and helical twisted pair. Inner Ø25 mm WHITE PZT CERAMIC = Positive (+ Signal); outer Ø35 mm YELLOW BRASS RIM = Negative (− Return).',
+      how: '1) CUT & TIN: Cut eight 40 cm RED and eight 40 cm BLACK 22–24 AWG STRANDED copper wires. Strip 3 mm on each end and pre-tin with solder.\n2) RED (+) SOLDER: Set iron to 320°C. Place a tiny dab of flux near the OUTER EDGE of the inner white ceramic (not dead center) and solder the RED wire in UNDER 2 SECONDS.\n3) BLACK (−) SOLDER: Lightly scrape a 2 mm spot on the outer yellow brass rim to remove oxidation and solder the BLACK wire there.\n4) TWIST & LABEL: Twist each red/black pair together tightly along its length to cancel EMI. Add a tiny strain-relief dab on the wire insulation (not on the ceramic) and label the free ends P1..P8.',
+      why: 'Stranded 22–24 AWG wire stays flexible so it never damps plate motion or snaps off. Twisting the pair cancels 2–5 kHz electromagnetic crosstalk. Identical polarity (+ ceramic, − brass) across all 8 discs is mandatory so phases add constructively rather than inverting by 180°.',
+      warn: 'Holding the iron on the white ceramic for >3 seconds delaminates the silver electrode permanently! Pre-tin the wire first so the joint melts in one quick touch.',
+      check: '✓ Verify: All 8 piezos have Red (+) on inner white ceramic, Black (−) on outer brass rim, neatly twisted and labeled P1..P8.',
       parts: ['P-02'],
     },
     {
       num: '05 / 10',
-      shortTitle: 'Underside Parallel Epoxy Bond',
+      shortTitle: 'Underside Parallel Epoxy',
       tag: 'CRITICAL STEP · FACE-TO-FACE BONDING',
       title: 'Flip Plate 180° & Bond All 8 Piezos Parallel to the UNDERSIDE with Rigid Epoxy',
-      subtitle: 'The flat unwired brass back glues to the plate; the white ceramic + solder joints face outward into the air!',
-      what: 'In the 3D scene, the plate flips upside down, the 3D syringe dispenses rigid 2-part epoxy onto P1..P8, and all 8 piezo discs descend flat (parallel) onto the underside.',
-      how: '1) Mix equal pea-sized drops of 5-minute 2-part (A+B) rigid epoxy for 30 seconds.\n2) Spread a thin, even film over the scuffed P1..P8 circles on the plate underside.\n3) Press each piezo down with its FLAT UNWIRED BRASS BACK against the epoxy, and its WHITE CERAMIC + SOLDER SIDE facing outward.\n4) Hold firmly for 60 seconds to squeeze out air bubbles, then let cure for 20 minutes.',
-      why: 'Why face the solder joints outward? If you tried gluing the soldered side to the plate, the solder bump would prevent flat contact. Gluing the smooth brass back guarantees a 100% flush metal-epoxy-metal bond that transfers radial strain directly into plate bending!',
-      check: '✓ Verify: All 8 piezos are bonded flat against the underside with zero air gaps and leads routed outward.',
+      subtitle: 'The flat unwired brass backing glues flush to the plate; the white ceramic and solder joints face OUTWARD into the air!',
+      what: 'In the 3D scene, the plate flips upside down, the cyan 3D syringe dispenses rigid 2-part epoxy onto P1..P8, and all 8 wired piezos descend flush onto the underside.',
+      how: '1) Mix equal pea-sized portions of 5-minute 2-part (A+B) rigid clear epoxy for 30 seconds (mix in two batches of 4 piezos so it never cures early).\n2) Spread a thin, uniform coat over the scuffed P1..P8 circles.\n3) Press each piezo down with its FLAT UNWIRED BRASS BACK against the epoxy, keeping the WHITE CERAMIC + SOLDERED SIDE facing YOU (outward).\n4) Point each twisted pair straight toward its nearest outer edge (P1-P2 North, P3-P4 East, P5-P6 South, P7-P8 West).\n5) Hold firm pressure for 60 seconds to expel air bubbles, wipe excess squeeze-out, and cure undisturbed for 20 minutes.',
+      why: 'Facing the solder joints outward prevents solder bumps from lifting the piezo off the plate. The flat brass back bonds 100% flush via a thin rigid epoxy film, transferring radial piezo strain directly into vertical plate bending!',
+      warn: 'NEVER use silicone, hot-melt glue, or double-sided foam tape! Soft adhesives act like shock absorbers and eat 80% of 1–4 kHz vibration energy.',
+      check: '✓ Verify: After 20 min, all 8 piezos are rock-solid flush against the underside with leads pointing cleanly to the nearest edges.',
       parts: ['P-01', 'P-02'],
     },
     {
       num: '06 / 10',
       shortTitle: 'Eye-Level Cross-Section',
       tag: 'PHYSICAL VERIFICATION · ±Z BENDING',
-      title: 'Eye-Level Side Cross-Section: Piezos Hang in a 20 mm Air Gap & Flex the Plate ±z',
-      subtitle: 'Flip the plate right-side up onto the 4 green foam pads and inspect from eye level to confirm the 20 mm air clearance.',
-      what: 'The 3D camera drops to exact eye level: the 4 green 25 mm corner pads carry the plate’s weight, while the 8 underside piezos hang suspended 20 mm above the desk.',
-      how: '1) Once the epoxy has cured, turn the plate right-side up (smooth bare metal on top, 8 piezos underneath).\n2) Set the plate onto the 4 green 25 mm foam pads.\n3) Crouch to eye level and look under the plate: no piezo or solder joint may touch the desk!\n4) Route the 8 twisted-pair wires with gentle slack out to the terminal strip.',
-      why: 'When AC audio voltage hits an underside parallel piezo, it expands and contracts radially along the bottom skin of the plate, creating a bending moment that flexes the plate UP AND DOWN (±z) to launch sand grains toward the silent nodal valleys.',
-      check: '✓ Verify: You can slide a pencil cleanly underneath all 8 piezos without touching them.',
+      title: 'Eye-Level Side Cross-Section: 20 mm Air Gap & Slack Cable Routing',
+      subtitle: 'Turn the plate right-side up onto the 4 green corner pads and inspect from eye level — piezos float 20 mm above the desk.',
+      what: 'The 3D camera drops to desk height: the 4 green 25 mm pads carry the plate’s weight while the cyan beam highlights the 20 mm open-air gap under all 8 suspended piezos.',
+      how: '1) Once cured, turn the plate right-side up (smooth bare metal on top, 8 piezos underneath).\n2) Place the plate onto the 4 green 25 mm corner pads matching T1..T4.\n3) Crouch to eye level and verify that ZERO piezos or solder blobs touch the desk.\n4) Guide each edge’s two twisted pairs down to the tabletop with a gentle 2 cm "U" slack loop and tape them lightly to the desk 2 cm outside the plate perimeter.',
+      why: 'An underside parallel piezo expands and contracts radially with AC voltage, creating a bimorph bending moment that flexes the plate vertically (±z). The gentle cable slack lets the plate vibrate freely without tugging on the solder joints.',
+      warn: 'Tight, pulled wires tilt the plate and cause sand to slide downhill to one side! Always leave a relaxed slack loop from every piezo to the desk.',
+      check: '✓ Verify: A pencil slides smoothly under all 8 piezos inside the 20 mm air corridor without snagging.',
       parts: ['P-01', 'P-02', 'P-03'],
     },
     {
       num: '07 / 10',
-      shortTitle: '8× 100 Ω 2W Resistors',
-      tag: 'PART P-04 · IMPEDANCE PROTECTION',
-      title: 'Wiring the 8× 100 Ω 2W Series Protection Resistors on Every Piezo (+) Line',
-      subtitle: 'Prevents capacitive piezo loads from triggering high-frequency over-current shutdown on Class-D amplifiers.',
-      what: 'Eight 100 Ω 2 Watt metal-film resistors (Color bands: Brown – Black – Brown – Gold) mounted on the 8-channel terminal strip (R1..R8) behind the plate.',
-      how: '1) Connect one leg of a 100 Ω 2W resistor in series with each piezo’s RED (+ / inner white ceramic) wire.\n2) Connect the other leg of the resistor to the amplifier’s (+) speaker output terminal.\n3) Connect each piezo’s BLACK (− / outer brass) wire directly to the amplifier’s (−) speaker output terminal.',
-      why: 'Unlike an 8 Ω voice-coil speaker, a piezo disc is a 15–30 nF capacitor (Z = 1 / 2πfC). Above 3 kHz its impedance drops sharply; a series 100 Ω 2W resistor guarantees the TPA3116D2 amplifier always sees a safe ≥100 Ω load.',
-      check: '✓ Verify: Every channel has a 100 Ω 2W resistor in series on the red (+) wire between amp and piezo.',
+      shortTitle: '8× 100 Ω 2W & BTL Wires',
+      tag: 'PART P-04 · CRITICAL WIRING RULE',
+      title: 'Wiring 8× 100 Ω 2W Series Protection Resistors & Independent BTL (−) Returns',
+      subtitle: 'Each Red (+) wire passes through one 100 Ω 2W resistor; each Black (−) wire runs straight to its own amp terminal — NEVER tied together!',
+      what: 'In the 3D scene, eight terminal-mounted 100 Ω 2W metal-film resistors (R1..R8, Brown–Black–Brown–Gold) ring the plate perimeter, with Red (+) passing through the resistor and Black/Cyan (−) passing cleanly alongside it.',
+      how: '1) NO POLARITY: Resistors have no +/− direction. Prepare one 100 Ω 2W resistor per channel (R1..R8).\n2) RED (+) SERIES LINE: Connect each piezo’s RED (+ white ceramic) wire to Resistor Leg-1 (via screw terminal or solder). Connect Resistor Leg-2 to a 20–30 cm red wire heading to the amp’s (+) speaker terminal.\n3) INSULATE: Cover both exposed resistor leads completely with heat-shrink tubing or electrical tape so they can never touch the aluminum plate or neighboring channels.\n4) BLACK (−) DIRECT LINE: Do NOT put a resistor on the BLACK (− brass) wire; run it directly and independently to the matching amp’s (−) speaker terminal.',
+      why: 'Two essential electrical facts: (1) A piezo is a 15–30 nF capacitor whose impedance drops at 3–5 kHz; a series 100 Ω 2W resistor keeps the TPA3116D2 amp safely loaded (1/4W resistors burn up in seconds!). (2) TPA3116D2 outputs are BTL (Bridge-Tied Load): L− and R− are active inverted outputs, NOT common ground!',
+      warn: 'MOST IMPORTANT WIRING WARNING: NEVER tie the 8 black (−) wires together into a common ground! Each piezo’s black wire must return exclusively to its own channel’s L− or R− terminal, or the BTL amplifier will short-circuit immediately!',
+      check: '✓ Verify: All 8 channels follow Amp (+) → [100 Ω 2W] → Piezo Red (+), and Amp (−) → [Direct] → Piezo Black (−), fully insulated.',
       parts: ['P-02', 'P-04'],
     },
     {
       num: '08 / 10',
-      shortTitle: '4× TPA3116D2 Amps & 24V',
-      tag: 'PARTS P-05 & P-06 · 8-CH POWER STAGE',
-      title: 'Connecting the 4× TPA3116D2 Stereo Class-D Amplifiers & 24V 5A DC Power',
-      subtitle: 'Each stereo amplifier drives 2 piezos (Left & Right channels) on one edge of the plate: 4 Amps × 2 = 8 Channels.',
-      what: 'Four TPA3116D2 (2×50W) stereo amplifier boards arranged symmetrically on the left (Amp-1 North, Amp-4 West) and right (Amp-2 East, Amp-3 South) of the plate, powered by a 24V 5A DC brick via a 1-to-4 DC splitter.',
-      how: '1) Wire the screw terminals according to the schematic table:\n   • Amp-1 (North): OUT_L → P1 (North-Left), OUT_R → P2 (North-Right)\n   • Amp-2 (East): OUT_L → P3 (East-Top), OUT_R → P4 (East-Bottom)\n   • Amp-3 (South): OUT_L → P5 (South-Right), OUT_R → P6 (South-Left)\n   • Amp-4 (West): OUT_L → P7 (West-Bottom), OUT_R → P8 (West-Top)\n2) Connect the 1-to-4 DC barrel splitter from the unplugged 24V 5A power brick to all 4 amplifiers.\n3) Set Bass and Treble knobs to center (12 o’clock) and Volume knobs to 35% on all 4 boards.',
-      why: 'Achieving >1g surface acceleration on a 1.0 mm aluminum plate requires 15–22 Vpp drive across the piezos. A laptop headphone jack only outputs ~1 V; the 24V-powered TPA3116D2 boards deliver clean high-voltage swing across all 8 channels.',
-      check: '✓ Verify: No stray wire strands touch across screw terminals; all 4 volume knobs are matched at 35%.',
+      shortTitle: '4× Amps & 24V DC Power',
+      tag: 'PARTS P-05 & P-06 · 24-PIN WIRING',
+      title: 'Wiring the 4× TPA3116D2 Stereo Amp Terminals & 24V 5A DC Power Distribution',
+      subtitle: 'Each amp’s 4 screw terminals (L+, L−, R+, R−) drive one plate edge; the rear 1→4 barrel splitter delivers 24V DC to all 4 boards.',
+      what: 'In the 3D workbench, Amp-1 (North) & Amp-4 (West) sit on the left and Amp-2 (East) & Amp-3 (South) sit on the right. Every amp has its blue speaker terminals facing the plate, 24V DC power jack facing the rear 1→4 splitter hub, and AUX input facing the front sound card.',
+      how: '1) SCREW TERMINALS (Strip 6 mm, twist strands tightly, clamp securely):\n   • AMP-1 (North): L+ ← R1(Red) · L− ← P1(Black)  |  R+ ← R2(Red) · R− ← P2(Black)\n   • AMP-2 (East):  L+ ← R3(Red) · L− ← P3(Black)  |  R+ ← R4(Red) · R− ← P4(Black)\n   • AMP-3 (South): L+ ← R5(Red) · L− ← P5(Black)  |  R+ ← R6(Red) · R− ← P6(Black)\n   • AMP-4 (West):  L+ ← R7(Red) · L− ← P7(Black)  |  R+ ← R8(Red) · R− ← P8(Black)\n2) 24V DC POWER (With wall brick UNPLUGGED!): Plug the 24V 5A brick into the 1-female-to-4-male 5.5×2.5 mm DC octopus splitter and plug all 4 ends into the 4 amps. (If wiring screw VCC/GND instead: Center pin = +24V VCC, Outer sleeve = GND−).\n3) KNOB PRESETS: Set Bass & Treble to 12 o’clock (flat center) and Master Volume to 30% on all 4 boards.',
+      why: 'Achieving >1g surface acceleration on a 1.0 mm aluminum plate demands 15–22 Vpp drive across each piezo. Four 24V-powered TPA3116D2 (2×50W) modules deliver clean, unclipped swing across all 8 channels without overheating.',
+      warn: 'Even a single stray copper whisker bridging adjacent screw terminals can destroy a Class-D chip! Tug-test every screwed wire and verify +24V polarity before plugging into mains power.',
+      check: '✓ Verify: All 16 speaker screws tight, zero stray strands, 4 DC plugs seated, all 4 volume knobs matched at 30%. (Click "Wiring & Pin Map" above for the full CH1–CH8 table!)',
       parts: ['P-04', 'P-05', 'P-06'],
     },
     {
       num: '09 / 10',
-      shortTitle: '7.1 USB DAC & OS Audio',
-      tag: 'PART P-07 · 8-CH PHASE-LOCKED DAC',
-      title: '7.1 External USB Sound Card, 4× AUX Cable Mapping & OS Full-Range Audio Setup',
-      subtitle: 'Map the 4 color-coded stereo jacks to the 4 amplifiers and enable 7.1 Full-Range mode with Bass Management OFF.',
-      what: 'The 7.1 External USB Sound Card in front of the plate (with Green, Black, Orange, and Grey 3.5 mm stereo output jacks), 4 stereo AUX cables, and your laptop.',
-      how: '1) Plug 4 stereo 3.5 mm AUX (or 3.5 mm TRS-to-RCA) cables from the sound card to the 4 amplifiers:\n   • 🟢 Green Jack (Front L/R) → Amp-1 Input (North P1, P2)\n   • ⚫ Black Jack (Rear L/R) → Amp-2 Input (East P3, P4)\n   • 🟠 Orange Jack (Center/Sub) → Amp-3 Input (South P5, P6)\n   • ⚪ Grey Jack (Side L/R) → Amp-4 Input (West P7, P8)\n2) Connect the USB sound card to your laptop.\n3) In Windows Sound Control Panel → Configure USB Sound Card → Select "7.1 Surround" → Check all speakers as "Full-Range" → TURN OFF "Bass Management / Subwoofer Crossover" → Set 48000 Hz 16-bit.',
-      why: 'Crucial detail: One channel of the Orange jack is labeled "Subwoofer". If OS Bass Management is left on, Windows filters out frequencies above 120 Hz on that channel, silencing piezo P6! Disabling Bass Management makes all 8 channels full-range (20 Hz – 20 kHz).',
-      check: '✓ Verify: Clicking each of the 8 speaker icons in the OS sound test produces a clear tone from each corresponding edge piezo.',
+      shortTitle: '7.1 DAC & 4× TRS AUX',
+      tag: 'PART P-07 · JACK COLOR & OS SETUP',
+      title: '7.1 USB Sound Card, 4× 3.5 mm TRS Stereo Pinout & OS Full-Range Configuration',
+      subtitle: 'Connect the 4 color-coded stereo jacks to the 4 amps, plug USB directly into your PC, and enable 7.1 Full-Range with Bass Management OFF.',
+      what: 'The 3D scene shows the Green, Black/Grey, Orange, and Cyan 3.5 mm TRS cables routing cleanly from the front 7.1 USB DAC to all 4 amps, plus the blue USB data cable running straight to the laptop.',
+      how: '1) PLUG 4× 3.5 mm TRS STEREO AUX CABLES (Must have 2 black insulating rings: Tip=Left/L, Ring=Right/R, Sleeve=GND):\n   • 🟢 GREEN JACK (Front L/R)   → Amp-1 AUX IN (L=P1 North-Left, R=P2 North-Right)\n   • ⚫ BLACK JACK (Rear L/R)    → Amp-2 AUX IN (L=P3 East-Top, R=P4 East-Bottom)\n   • 🟠 ORANGE JACK (Cen / Sub)  → Amp-3 AUX IN (Tip/Cen=P5 South-Right, Ring/Sub=P6 South-Left)\n   • ⚪ GREY JACK (Side L/R)     → Amp-4 AUX IN (L=P7 West-Bottom, R=P8 West-Top)\n   *(If your amp uses RCA inputs, use 3.5mm→2×RCA cables: WHITE RCA = Left/L, RED RCA = Right/R.)*\n2) USB CONNECTION: Plug the DAC directly into a native PC USB port (avoid unpowered USB hubs).\n3) OS AUDIO SETUP: Open Sound Control Panel (mmsys.cpl) → USB 7.1 DAC → Configure → Select "7.1 Surround" → Check ALL speakers as "Full-Range" → TURN OFF "Bass Management / Subwoofer Crossover" → Set Advanced format to "16-bit, 48000 Hz" and disable all Enhancements.',
+      why: 'Using a 1-ring Mono (TS) cable silences the Right channel on every edge (P2, P4, P6, P8). Leaving Subwoofer Bass Management enabled filters everything above 120 Hz on the Orange jack’s Right (LFE) channel, silencing piezo P6!',
+      warn: 'Avoid 3-ring phone headset cables (TRRS) — their extra microphone ring can shift the ground contact in TPA3116D2 sockets and introduce hum. Use standard 2-ring Stereo TRS cables.',
+      check: '✓ Verify: Clicking Test in the OS 7.1 setup produces a crisp tone sequentially from all 8 edge piezos (P1→P8).',
       parts: ['P-05', 'P-07'],
     },
     {
       num: '10 / 10',
-      shortTitle: 'Power-On & Sand Synthesis',
-      tag: 'LIVE CALIBRATION · 0–9 DIGIT SYNTHESIS',
-      title: 'Multimeter Safety Check, Sprinkling Quartz Sand & Synthesizing Digit “3” Live!',
-      subtitle: 'Sprinkle 1 teaspoon of dry quartz sand onto the plate, select digit “3” in PULSE+, and watch the sand lock into the nodal valley.',
-      what: 'The complete 3D system is live: all 4 amps are lit, all 8 underside piezos radiate phase-locked bending waves, and 12,000 3D sand grains bounce out of the antinodes to form a razor-sharp digit “3”.',
-      how: '1) Before plugging in AC power, check with a multimeter in Ω mode across each amp output terminal to confirm there is no 0 Ω short.\n2) Plug in the 24V power brick.\n3) Sprinkle 1 level teaspoon (~4 g) of dry 0.1–0.3 mm white quartz/silica sand evenly across the top of the aluminum plate.\n4) Switch PULSE+ to "Studio" mode, select "8 Piezos (Home Prototype)" and "Aluminum", turn "Audio On", click digit "3", and slowly raise the 4 amp volume knobs to 45%–55%!',
-      why: 'At 45%–55% gain, plate acceleration outside the digit exceeds gravity (Γ = a/g > 1). Sand grains bounce out of the vibrating background and settle within 2–4 seconds inside the quiet nodal valley (I ≈ 0) carved by destructive wave interference!',
-      check: '✓ Congratulations! You can now synthesize digits 0–9, letters, custom drawings, and live Physics Lab frequency tweaks on your physical plate.',
+      shortTitle: 'Multimeter & Live Sand',
+      tag: 'LIVE CALIBRATION · 0–9 SYNTHESIS',
+      title: 'Pre-Power Multimeter Safety Check, Sand Sprinkling & Synthesizing Digit “3” Live!',
+      subtitle: 'Run a 30-second continuity check, sprinkle 1 level teaspoon of quartz sand, and watch your real plate mirror PULSE+ live.',
+      what: 'All 4 amps are powered on, glowing pulses stream through every cable, all 8 underside piezos radiate phase-locked bending waves, and 12,000 3D quartz grains lock into the nodal valley of digit “3”.',
+      how: '1) 30-SECOND MULTIMETER CHECK (Before plugging in 24V!): Set multimeter to Ω mode and probe across L+/L− and R+/R− on all 4 amps. Because piezos are capacitive, you must read OL / open circuit. If you read 0 Ω or ~100 Ω steady, locate and fix the short before applying power!\n2) POWER ON: Plug the 24V 5A brick into AC mains; verify all 4 green amp LEDs light up and no resistors get hot.\n3) SPRINKLE SAND: Sift ONLY 1 level teaspoon (~4 g) of dry 0.1–0.3 mm white silica/quartz sand evenly over the top of the aluminum plate.\n4) LAUNCH SYNTHESIS: Switch PULSE+ to "Studio" → select "8 Piezos (Home Prototype)" and "Aluminum" → turn "Audio On" → click digit "3".\n5) GAIN CALIBRATION: Slowly raise all 4 amp volume knobs from 30% to 45%–55%. Within 2–4 seconds, sand bounces out of vibrating antinodes and settles crisply into the quiet “3” nodal valley!',
+      why: 'Once gain reaches 45%–55%, antinode acceleration exceeds gravity (Γ = a/g > 1). Sand grains bounce freely until they fall into the exact curve where all 8 edge waves destructively cancel to dead silence (I ≈ 0)!',
+      warn: 'Troubleshooting: (1) Sand won’t bounce → raise amp gain toward 55% or verify rigid epoxy cure. (2) Blurry digit → check if one piezo has reversed (+)/(−) leads or a loose screw terminal.',
+      check: '✓ Congratulations! You can now run digits 0–9, words, custom drawings, and live Physics Lab frequency sliders in real time on your own desk.',
       parts: ['P-01', 'P-02', 'P-03', 'P-04', 'P-05', 'P-06', 'P-07'],
     },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// Complete End-to-End CH1–CH8 Master Wiring & Pinout Matrix (TR / EN)
+// ---------------------------------------------------------------------------
+export const WIRING_MATRIX = {
+  tr: [
+    { ch: 'CH1 · P1', pos: 'Kuzey-Sol (85 mm, 18 mm)', jack: '🟢 Yeşil Jak (Front)', trs: 'Uç (Tip = Sol / L) · Beyaz RCA', amp: 'Amfi-1 · OUT L+ / L−', res: 'R1 (100Ω 2W · L+ ile Kırmızı arası)', piezo: 'Kırmızı(+) Beyaz Seramik · Siyah(−) Pirinç' },
+    { ch: 'CH2 · P2', pos: 'Kuzey-Sağ (165 mm, 18 mm)', jack: '🟢 Yeşil Jak (Front)', trs: 'Halka (Ring = Sağ / R) · Kırmızı RCA', amp: 'Amfi-1 · OUT R+ / R−', res: 'R2 (100Ω 2W · R+ ile Kırmızı arası)', piezo: 'Kırmızı(+) Beyaz Seramik · Siyah(−) Pirinç' },
+    { ch: 'CH3 · P3', pos: 'Doğu-Üst (85 mm, 18 mm)', jack: '⚫ Siyah Jak (Rear)', trs: 'Uç (Tip = Sol / L) · Beyaz RCA', amp: 'Amfi-2 · OUT L+ / L−', res: 'R3 (100Ω 2W · L+ ile Kırmızı arası)', piezo: 'Kırmızı(+) Beyaz Seramik · Siyah(−) Pirinç' },
+    { ch: 'CH4 · P4', pos: 'Doğu-Alt (165 mm, 18 mm)', jack: '⚫ Siyah Jak (Rear)', trs: 'Halka (Ring = Sağ / R) · Kırmızı RCA', amp: 'Amfi-2 · OUT R+ / R−', res: 'R4 (100Ω 2W · R+ ile Kırmızı arası)', piezo: 'Kırmızı(+) Beyaz Seramik · Siyah(−) Pirinç' },
+    { ch: 'CH5 · P5', pos: 'Güney-Sağ (165 mm, 18 mm)', jack: '🟠 Turuncu Jak (Cen/Sub)', trs: 'Uç (Tip = Center / L) · Beyaz RCA', amp: 'Amfi-3 · OUT L+ / L−', res: 'R5 (100Ω 2W · L+ ile Kırmızı arası)', piezo: 'Kırmızı(+) Beyaz Seramik · Siyah(−) Pirinç' },
+    { ch: 'CH6 · P6', pos: 'Güney-Sol (85 mm, 18 mm)', jack: '🟠 Turuncu Jak (Cen/Sub)', trs: 'Halka (Ring = Sub / R · Filtre KAPALI)', amp: 'Amfi-3 · OUT R+ / R−', res: 'R6 (100Ω 2W · R+ ile Kırmızı arası)', piezo: 'Kırmızı(+) Beyaz Seramik · Siyah(−) Pirinç' },
+    { ch: 'CH7 · P7', pos: 'Batı-Alt (165 mm, 18 mm)', jack: '⚪ Gri Jak (Side)', trs: 'Uç (Tip = Sol / L) · Beyaz RCA', amp: 'Amfi-4 · OUT L+ / L−', res: 'R7 (100Ω 2W · L+ ile Kırmızı arası)', piezo: 'Kırmızı(+) Beyaz Seramik · Siyah(−) Pirinç' },
+    { ch: 'CH8 · P8', pos: 'Batı-Üst (85 mm, 18 mm)', jack: '⚪ Gri Jak (Side)', trs: 'Halka (Ring = Sağ / R) · Kırmızı RCA', amp: 'Amfi-4 · OUT R+ / R−', res: 'R8 (100Ω 2W · R+ ile Kırmızı arası)', piezo: 'Kırmızı(+) Beyaz Seramik · Siyah(−) Pirinç' },
+  ],
+  en: [
+    { ch: 'CH1 · P1', pos: 'North-Left (85 mm, 18 mm)', jack: '🟢 Green Jack (Front)', trs: 'Tip (Left / L) · White RCA', amp: 'Amp-1 · OUT L+ / L−', res: 'R1 (100Ω 2W · Series on L+ Red)', piezo: 'Red(+) White Ceramic · Black(−) Brass' },
+    { ch: 'CH2 · P2', pos: 'North-Right (165 mm, 18 mm)', jack: '🟢 Green Jack (Front)', trs: 'Ring (Right / R) · Red RCA', amp: 'Amp-1 · OUT R+ / R−', res: 'R2 (100Ω 2W · Series on R+ Red)', piezo: 'Red(+) White Ceramic · Black(−) Brass' },
+    { ch: 'CH3 · P3', pos: 'East-Top (85 mm, 18 mm)', jack: '⚫ Black Jack (Rear)', trs: 'Tip (Left / L) · White RCA', amp: 'Amp-2 · OUT L+ / L−', res: 'R3 (100Ω 2W · Series on L+ Red)', piezo: 'Red(+) White Ceramic · Black(−) Brass' },
+    { ch: 'CH4 · P4', pos: 'East-Bottom (165 mm, 18 mm)', jack: '⚫ Black Jack (Rear)', trs: 'Ring (Right / R) · Red RCA', amp: 'Amp-2 · OUT R+ / R−', res: 'R4 (100Ω 2W · Series on R+ Red)', piezo: 'Red(+) White Ceramic · Black(−) Brass' },
+    { ch: 'CH5 · P5', pos: 'South-Right (165 mm, 18 mm)', jack: '🟠 Orange Jack (Cen/Sub)', trs: 'Tip (Center / L) · White RCA', amp: 'Amp-3 · OUT L+ / L−', res: 'R5 (100Ω 2W · Series on L+ Red)', piezo: 'Red(+) White Ceramic · Black(−) Brass' },
+    { ch: 'CH6 · P6', pos: 'South-Left (85 mm, 18 mm)', jack: '🟠 Orange Jack (Cen/Sub)', trs: 'Ring (Sub / R · Crossover OFF)', amp: 'Amp-3 · OUT R+ / R−', res: 'R6 (100Ω 2W · Series on R+ Red)', piezo: 'Red(+) White Ceramic · Black(−) Brass' },
+    { ch: 'CH7 · P7', pos: 'West-Bottom (165 mm, 18 mm)', jack: '⚪ Grey Jack (Side)', trs: 'Tip (Left / L) · White RCA', amp: 'Amp-4 · OUT L+ / L−', res: 'R7 (100Ω 2W · Series on L+ Red)', piezo: 'Red(+) White Ceramic · Black(−) Brass' },
+    { ch: 'CH8 · P8', pos: 'West-Top (85 mm, 18 mm)', jack: '⚪ Grey Jack (Side)', trs: 'Ring (Right / R) · Red RCA', amp: 'Amp-4 · OUT R+ / R−', res: 'R8 (100Ω 2W · Series on R+ Red)', piezo: 'Red(+) White Ceramic · Black(−) Brass' },
   ],
 };
 
@@ -671,7 +762,7 @@ export const BUILD_BOM = {
       qty: '1 Adet',
       spec: '250 × 250 mm kare, 1.0 mm kalınlık (0.8 – 1.2 mm aralığı), tamamen düz ve deliksiz.',
       alt: 'C260 Pirinç Levha (250×250×0.8 mm — sıcak altın tınılı) veya 304 Paslanmaz Çelik (250×250×0.8 mm).',
-      why: '1.0 mm kalınlık piezo disklerin bükülme dalgası üretmesi için ideal rijitliktedir; 3 mm levha çok kalın gelir.',
+      why: '1.0 mm kalınlık piezo disklerin bükülme dalgası üretmesi için ideal rijitliktedir; 3 mm levha 27× daha serttir.',
     },
     {
       code: 'P-02',
@@ -686,40 +777,40 @@ export const BUILD_BOM = {
       name: 'Yumuşak Akustik İzolasyon Takozu (2.5 cm Yükseklik)',
       qty: '4 Adet',
       spec: '30 × 30 mm taban, 25 mm (2.5 cm) yükseklik, orta-yumuşak EVA sünger veya silikon küp.',
-      alt: '25 mm kalınlıkta bulaşık süngeri küpleri, neopren kauçuk takoz veya yumuşak kapı stoperi.',
-      why: 'Plakayı köşelerden 3.5 cm içeride taşır; alttaki piezolara 20 mm hava boşluğu açar ve titreşimi masadan yalıtır.',
+      alt: '25 mm kalınlıkta yoğun bulaşık süngeri küpleri, neopren kauçuk takoz veya yumuşak silikon stoper.',
+      why: 'Plakayı köşelerden 35 mm içeride taşır; alttaki piezolara 20 mm hava boşluğu açar ve titreşimi masadan yalıtır.',
     },
     {
       code: 'P-04',
-      name: '100 Ω 2 Watt Seri Koruma Direnci + 22 AWG Kablo',
-      qty: '8 Adet Direnç + 6m Kablo',
-      spec: '100 Ohm, 2 Watt (%5 veya %1) metal film / karbon direnç + 22–24 AWG kırmızı/siyah çok telli bakır kablo.',
+      name: '100 Ω 2 Watt Seri Koruma Direnci + 22 AWG Çok Telli Kablo',
+      qty: '8 Direnç + 6m Kırmızı/Siyah Kablo',
+      spec: '100 Ohm, 2 Watt (%5 veya %1) metal film / karbon direnç + 22–24 AWG çok telli esnek bakır kablo + makaron / 8’li klemens.',
       alt: '47 Ω – 150 Ω arası herhangi bir 2W / 3W taş veya metal oksit direnç (DAEX19CT-4 exciter kullanılırsa direnç gerekmez).',
-      why: 'Piezo kapasitif yük olduğu için yüksek frekansta Class-D amfiyi aşırı akım kapanmasından korur.',
+      why: 'Piezo kapasitif yük olduğu için yüksek frekansta TPA3116D2 amfiyi aşırı akım kapanmasından korur.',
     },
     {
       code: 'P-05',
       name: 'TPA3116D2 2×50W Stereo Class-D Amfi Kartı',
-      qty: '4 Adet (Toplam 8 Kanal)',
-      spec: 'Çift kanallı (Stereo L/R) TPA3116D2 dijital amfi modülü (12V–24V DC beslemeli, klemens çıkışlı).',
+      qty: '4 Adet (Toplam 8 BTL Kanal)',
+      spec: 'Çift kanallı (Stereo L/R) TPA3116D2 dijital amfi modülü (12V–24V DC beslemeli, 4 pin vidalı çıkış klemensli).',
       alt: '4× PAM8610 (2×15W 12V) mini stereo amfi kartı veya 4× TDA7297 (2×15W) stereo amfi modülü.',
-      why: 'Her kart 2 piezoyu (1 kenarı) sürer; 4 kart toplam 8 bağımsız kanalı yüksek voltaj salınımıyla besler.',
+      why: 'Her kart 2 piezoyu (1 kenarı) bağımsız BTL çıkışla sürer; 4 kart 8 bağımsız kanala 15–22 Vpp salınım verir.',
     },
     {
       code: 'P-06',
-      name: '24V 5A DC Güç Adaptörü + 1’den 4’e DC Dağıtıcı Kablo',
-      qty: '1 Adaptör + 1 Dağıtıcı',
-      spec: '24V DC, 5 Amper (120W) regüleli adaptör (5.5×2.5 mm uç) + 1 Dişi → 4 Erkek DC ahtapot kablo.',
-      alt: 'Eski bir 19V 4.74A (90W) laptop şarj adaptörü veya 12V 8A LED şerit trafo adaptörü.',
-      why: '4 adet stereo amfiyi tek prizden gürültüsüz ve dengeli biçimde besler.',
+      name: '24V 5A DC Güç Adaptörü + 1’den 4’e DC Ahtapot Dağıtıcı',
+      qty: '1 Adaptör + 1 Dağıtıcı (5.5×2.5 mm)',
+      spec: '24V DC, 5 Amper (120W) regüleli adaptör (İç Pim = +24V, Dış Kılıf = GND) + 1 Dişi → 4 Erkek DC dağıtıcı kablo.',
+      alt: 'Eski bir 19V 4.74A (90W) laptop şarj adaptörü veya 12V 8A regüleli LED şerit güç kaynağı.',
+      why: '4 adet stereo amfiyi kutup karıştırma riski olmadan tek prizden gürültüsüz ve dengeli biçimde besler.',
     },
     {
       code: 'P-07',
-      name: '7.1 / 5.1 Harici USB Ses Kartı + 4× AUX Kablo + Kuvars Kumu',
-      qty: '1 Ses Kartı + 4 Kablo + 50g Kum',
-      spec: 'Üzerinde Front(Yeşil), Rear(Siyah), Cen/Sub(Turuncu), Side(Gri) 3.5 mm jakları olan 7.1 USB DAC + 0.1–0.3 mm beyaz silis kumu.',
-      alt: '5.1 Harici USB Ses Kartı (6 kanal), masaüstü PC anakartının arka 7.1 jakları; kum yerine ince sofra tuzu veya irmik.',
-      why: 'Bilgisayardan 8 kanalı 48 kHz faz-senkronlu olarak çıkarır; Arduino veya ek kodlama ihtiyacını ortadan kaldırır.',
+      name: '7.1 Harici USB Ses Kartı + 4× 3.5 mm TRS AUX + Kuvars Kumu',
+      qty: '1 Ses Kartı + 4× TRS Kablo + 50g Kum',
+      spec: 'Front(Yeşil), Rear(Siyah), Cen/Sub(Turuncu), Side(Gri) 3.5 mm jaklı 7.1 USB DAC + 4× 2 halkalı TRS stereo kablo + 0.1–0.3 mm silis kumu.',
+      alt: '5.1 Harici USB Ses Kartı (6 kanal), masaüstü PC anakartının arka 7.1 jakları; kum yerine ince kuru sofra tuzu.',
+      why: 'Bilgisayardan 8 kanalı 48 kHz faz-senkronlu olarak çıkarır; Arduino veya ek yazılım ihtiyacını ortadan kaldırır.',
     },
   ],
   en: [
@@ -729,7 +820,7 @@ export const BUILD_BOM = {
       qty: '1 Piece',
       spec: '250 × 250 mm square, 1.0 mm thickness (0.8 – 1.2 mm range), 100% flat and uncut.',
       alt: 'C260 Brass Sheet (250×250×0.8 mm — warm golden tone) or 304 Stainless Steel (250×250×0.8 mm).',
-      why: '1.0 mm thickness provides ideal flexural rigidity for piezo bending waves; 3 mm plate is 27× too stiff.',
+      why: '1.0 mm provides ideal flexural rigidity for piezo bending waves; a 3 mm plate is 27× too stiff.',
     },
     {
       code: 'P-02',
@@ -745,38 +836,38 @@ export const BUILD_BOM = {
       qty: '4 Pieces',
       spec: '30 × 30 mm footprint, 25 mm (2.5 cm) tall medium-soft EVA foam or silicone blocks.',
       alt: '25 mm dense sponge cubes, neoprene rubber blocks, or soft silicone bumpers.',
-      why: 'Supports the plate 3.5 cm from corners, creating a 20 mm air gap beneath the underside piezos.',
+      why: 'Supports the plate 35 mm from corners, creating a 20 mm air gap beneath the underside piezos.',
     },
     {
       code: 'P-04',
-      name: '100 Ω 2 Watt Series Protection Resistors + 22 AWG Wire',
-      qty: '8 Resistors + 6m Wire',
-      spec: '100 Ohm, 2 Watt (5% or 1%) metal-film resistors + 22–24 AWG red/black stranded hookup wire.',
+      name: '100 Ω 2 Watt Series Resistors + 22 AWG Stranded Hookup Wire',
+      qty: '8 Resistors + 6m Red/Black Wire',
+      spec: '100 Ohm, 2 Watt (5% or 1%) metal-film resistors + 22–24 AWG flexible stranded copper wire + heat-shrink / terminal strip.',
       alt: 'Any 47 Ω – 150 Ω 2W / 3W power resistor (not needed if using 4 Ω voice-coil exciters).',
       why: 'Prevents capacitive piezo impedance drops at high frequencies from tripping Class-D amp protection.',
     },
     {
       code: 'P-05',
       name: 'TPA3116D2 2×50W Stereo Class-D Amplifier Board',
-      qty: '4 Boards (8 Channels Total)',
-      spec: 'Dual-channel (Stereo L/R) TPA3116D2 digital amplifier module (12V–24V DC input, screw terminals).',
+      qty: '4 Boards (8 BTL Channels)',
+      spec: 'Dual-channel (Stereo L/R) TPA3116D2 digital amp module (12V–24V DC input, 4-pin screw speaker terminals).',
       alt: '4× PAM8610 (2×15W 12V) mini stereo boards or 4× TDA7297 (2×15W) stereo amplifier modules.',
-      why: 'Each board drives 2 piezos (1 plate edge); 4 boards drive all 8 independent channels.',
+      why: 'Each board drives 2 piezos (1 plate edge) with independent BTL outputs delivering 15–22 Vpp swing.',
     },
     {
       code: 'P-06',
-      name: '24V 5A DC Power Adapter + 1-to-4 DC Splitter Cable',
-      qty: '1 Brick + 1 Splitter',
-      spec: '24V DC, 5 Amp (120W) regulated power brick (5.5×2.5 mm plug) + 1-female-to-4-male DC octopus splitter.',
+      name: '24V 5A DC Power Adapter + 1-to-4 DC Barrel Splitter',
+      qty: '1 Brick + 1 Splitter (5.5×2.5 mm)',
+      spec: '24V DC, 5 Amp (120W) regulated brick (Center Pin = +24V, Sleeve = GND) + 1-female-to-4-male DC octopus splitter.',
       alt: 'Spare 19V 4.74A (90W) laptop charger or 12V 8A regulated DC power supply.',
-      why: 'Powers all 4 stereo amplifier boards cleanly from a single wall outlet.',
+      why: 'Powers all 4 stereo amplifier boards cleanly from a single wall outlet with zero polarity guesswork.',
     },
     {
       code: 'P-07',
-      name: '7.1 / 5.1 External USB Sound Card + 4× AUX Cables + Quartz Sand',
-      qty: '1 Sound Card + 4 Cables + 50g Sand',
-      spec: 'Multi-jack 7.1 USB DAC with Front(Green), Rear(Black), Cen/Sub(Orange), Side(Grey) 3.5 mm jacks + 0.1–0.3 mm dry quartz sand.',
-      alt: '5.1 External USB Sound Card (6-ch), desktop motherboard rear 7.1 jacks; fine table salt or semolina instead of sand.',
+      name: '7.1 External USB Sound Card + 4× 3.5 mm TRS AUX + Quartz Sand',
+      qty: '1 DAC + 4× TRS Cables + 50g Sand',
+      spec: 'Multi-jack 7.1 USB DAC (Green, Black, Orange, Grey jacks) + 4× 2-ring Stereo TRS cables + 0.1–0.3 mm dry quartz sand.',
+      alt: '5.1 External USB Sound Card (6-ch), desktop motherboard rear 7.1 jacks; fine dry table salt instead of sand.',
       why: 'Outputs 8 phase-synchronized 48 kHz analog channels straight from your PC without an Arduino.',
     },
   ],
@@ -794,15 +885,15 @@ export class HowToBuild3DController {
     this.targetProgress = 0; // 0 .. 9 (10 stages: 0..9)
     this.progress = 0;
     this.activeStepIdx = 0;
-    this.cameraPreset = 'auto'; // 'auto' | 'side' | 'under' | 'Closeup' | 'elec'
+    this.cameraPreset = 'auto'; // 'auto' | 'side' | 'under' | 'closeup' | 'elec'
     this.autoPlay = false;
     this.bomOpen = false;
+    this.wiringOpen = false;
     this.clock = 0;
     this.disposed = false;
 
     this.userYaw = 0;
     this.userPitch = 0;
-    this.userZoom = 0;
     this.isDragging = false;
     this.dragStart = { x: 0, y: 0 };
 
@@ -818,21 +909,22 @@ export class HowToBuild3DController {
   _copy() {
     return this.lang === 'en'
       ? {
-          stageHeaderKicker: '3D INTERACTIVE HARDWARE WORKBENCH · DRAG TO ROTATE · SCROLL TO ADVANCE',
-          scrollHint: 'Scroll mouse wheel anywhere to scrub the 10-step 3D assembly',
+          scrollHint: 'Scroll wheel anywhere to scrub the 10-step 3D assembly · Drag to orbit',
           camAuto: 'Smart Camera',
-          camSide: 'Eye-Level Side Cut',
-          camUnder: 'Underside Piezos',
-          camCloseup: 'Piezo (+/−) Cutaway',
-          camElec: 'Amps & 7.1 DAC',
+          camSide: 'Eye-Level Cut',
+          camUnder: 'Underside Epoxy',
+          camCloseup: 'Piezo (+/−) Solder',
+          camElec: 'Amps & 7.1 Wiring',
           autoTourOff: '▶ Auto-Play',
           autoTourOn: '⏸ Pause',
-          bomBtn: 'Parts List & Alternatives (7)',
+          wiringBtn: 'Wiring Map (CH1–CH8)',
+          bomBtn: 'Parts List (7)',
           backStudio: '← Studio',
           secWhat: '1. WHAT ARE WE LOOKING AT?',
-          secHow: '2. HOW & WHERE TO INSTALL (STEP-BY-STEP)',
-          secWhy: '3. WHY IS IT DESIGNED THIS WAY? (PHYSICS & ENGINEERING)',
-          secBlueprint: 'TECHNICAL SCHEMATIC & DIMENSIONS FOR THIS STEP',
+          secHow: '2. EXACT WIRING & ASSEMBLY STEPS (MILLIMETER DETAIL)',
+          secWhy: '3. WHY IS IT WIRED & BUILT THIS WAY? (PHYSICS & CIRCUIT LOGIC)',
+          secWarn: '⚠ CRITICAL WARNING & COMMON MISTAKE TO AVOID',
+          secBlueprint: 'TECHNICAL SCHEMATIC & PINOUT FOR THIS STEP',
           prevBtn: '← Previous Step',
           nextBtn: 'Next Step →',
           finishBtn: 'Test in Live Studio →',
@@ -841,25 +933,30 @@ export class HowToBuild3DController {
           bomSpecLbl: 'Exact Specification:',
           bomAltLbl: 'Compatible Alternatives:',
           bomWhyLbl: 'Physical Role:',
-          bomClose: '✕ Close',
-          toolsLine: 'Required Hand Tools: Soldering iron (320°C) + solder, 5-min 2-part rigid epoxy, 400-grit sandpaper, millimeter ruler, marker, small screwdriver.',
+          wiringTitle: 'End-to-End CH1–CH8 Master Cable & Pinout Matrix',
+          wiringSub: 'Follow any single channel left-to-right from the 7.1 USB Sound Card all the way to its exact piezo solder pad on the plate:',
+          wiringCols: ['Channel', 'Plate Edge & Coords', '7.1 USB Jack', 'TRS / RCA Pin', 'TPA3116D2 BTL Output', '100 Ω 2W Resistor', 'Piezo Polarity'],
+          wiringFoot: 'POWER & SAFETY: 24V 5A Brick (Center +24V / Outer GND) → 1-to-4 5.5×2.5mm DC Splitter → All 4 Amps. NEVER tie the 8 Black (−) speaker returns together!',
+          modalClose: '✕ Close',
+          toolsLine: 'Required Hand Tools: 320°C soldering iron + rosin-core solder, 5-min 2-part rigid epoxy, 400-grit sandpaper, millimeter ruler, marker, heat-shrink tubing, wire stripper, small Phillips screwdriver, multimeter.',
         }
       : {
-          stageHeaderKicker: '3B İNTERAKTİF DONANIM TEZGÂHI · DÖNDÜRMEK İÇİN SÜRÜKLE · İLERLEMEK İÇİN SCROLL YAP',
-          scrollHint: '10 adımlı 3B kurulumu ileri–geri sarmak için fare tekerleğini (scroll) çevir',
+          scrollHint: '10 adımlı 3B kurulumu ilerletmek için fare tekerleğini çevir · Sürükleyerek döndür',
           camAuto: 'Akıllı Kamera',
-          camSide: 'Göz Hizası Yan Kesit',
-          camUnder: 'Alttan Piezo & Epoksi',
-          camCloseup: 'Piezo (+/−) Kesiti',
-          camElec: 'Amfiler & 7.1 Ses Kartı',
-          autoTourOff: '▶ Otomatik Oynat',
+          camSide: 'Göz Hizası Kesit',
+          camUnder: 'Alttan Epoksi',
+          camCloseup: 'Piezo (+/−) Lehim',
+          camElec: 'Amfi & 7.1 Kablo',
+          autoTourOff: '▶ Otomatik',
           autoTourOn: '⏸ Duraklat',
-          bomBtn: 'Malzeme Listesi & Alternatifler (7)',
+          wiringBtn: 'Kablo & Pin Haritası (CH1–CH8)',
+          bomBtn: 'Malzeme Listesi (7)',
           backStudio: '← Stüdyo',
           secWhat: '1. BU ADIMDA NEYİ İNCELİYORUZ?',
-          secHow: '2. NEREYE VE NASIL TAKILIR? (ADIM ADIM UYGULAMA)',
-          secWhy: '3. NEDEN BÖYLE YAPIYORUZ? (FİZİK & MÜHENDİSLİK MANTIĞI)',
-          secBlueprint: 'BU ADIMIN TEKNİK ŞEMASI VE MİLİMETRİK ÖLÇÜLERİ',
+          secHow: '2. KABLO & MONTAJ ADIMLARI (EN İNCE AYRINTISINA KADAR)',
+          secWhy: '3. NEDEN BÖYLE BAĞLIYORUZ? (ELEKTRİK & FİZİK MANTIĞI)',
+          secWarn: '⚠ KRİTİK UYARI VE SIK YAPILAN HATA',
+          secBlueprint: 'BU ADIMIN TEKNİK ŞEMASI VE PİN / ÖLÇÜ HARİTASI',
           prevBtn: '← Önceki Adım',
           nextBtn: 'Sonraki Adım →',
           finishBtn: 'Canlı Stüdyoda Dene →',
@@ -868,8 +965,12 @@ export class HowToBuild3DController {
           bomSpecLbl: 'Tam Teknik Özellik:',
           bomAltLbl: 'Bulamazsan Alternatifler:',
           bomWhyLbl: 'Sistemdeki Görevi:',
-          bomClose: '✕ Kapat',
-          toolsLine: 'Gerekli El Aletleri: Kalem havya (320°C) + lehim teli, 5 dk çift bileşenli sert epoksi, 400 kum zımpara, milimetrik cetvel, asetat kalemi, yıldız tornavida.',
+          wiringTitle: 'Uçtan Uca CH1–CH8 Tam Kablo & Pin Bağlantı Matrisi',
+          wiringSub: 'Kurulum yaparken elindeki herhangi bir kabloyu soldan sağa takip ederek hangi jaktan hangi piezoya gittiğini %100 kesinlikle gör:',
+          wiringCols: ['Kanal', 'Plaka Kenarı & Ölçü', '7.1 Ses Kartı Jakı', 'TRS / RCA Pini', 'TPA3116D2 BTL Çıkış', '100 Ω 2W Seri Direnç', 'Piezo Kutupları'],
+          wiringFoot: 'GÜÇ & GÜVENLİK: 24V 5A Adaptör (İç Pim +24V / Dış Kılıf GND) → 1→4 5.5×2.5mm DC Ahtapot Kablo → 4 Amfi. 8 Siyah (−) piezo dönüşünü ASLA ortak toprakta birleştirme!',
+          modalClose: '✕ Kapat',
+          toolsLine: 'Gerekli El Aletleri: 320°C kalem havya + reçineli lehim teli, 5 dk çift bileşenli sert epoksi, 400 kum zımpara, milimetrik cetvel, asetat kalemi, makaron/elektrik bandı, kablo soyucu, yıldız tornavida, multimetre.',
         };
   }
 
@@ -878,7 +979,6 @@ export class HowToBuild3DController {
       <div class="build3d-workbench" id="build3dViewport">
         <!-- LEFT / CENTER COLUMN: Dedicated Unobstructed 3D WebGL Stage -->
         <div class="build3d-stage-col">
-          <!-- Docked Top Camera & Action Bar (Never overlaps 3D models) -->
           <div class="build3d-stage-header">
             <div class="build3d-cam-group" id="build3dCamGroup">
               <button type="button" class="b3d-cam-btn active" data-cam="auto"></button>
@@ -889,24 +989,22 @@ export class HowToBuild3DController {
             </div>
             <div class="build3d-top-actions">
               <button type="button" class="b3d-action-btn" id="btnBuild3dAuto"></button>
+              <button type="button" class="b3d-action-btn b3d-wire-trigger" id="btnBuild3dWiring"></button>
               <button type="button" class="b3d-action-btn b3d-bom-trigger" id="btnBuild3dBom"></button>
               <button type="button" class="b3d-action-btn" id="btnBuild3dBack"></button>
             </div>
           </div>
 
-          <!-- Dedicated 3D Canvas Area -->
           <div class="build3d-stage-box">
             <div class="build3d-canvas-host" id="build3dCanvasHost"></div>
             <div class="build3d-pins" id="build3dPins"></div>
 
-            <!-- Live 3D HUD Status Pill inside stage corner -->
             <div class="build3d-hud-pill" id="build3dHudPill">
               <span class="mouse-wheel-icon"><span class="wheel-dot"></span></span>
               <span id="build3dScrollHintText"></span>
             </div>
           </div>
 
-          <!-- Docked Bottom 10-Step Interactive Timeline Strip -->
           <div class="build3d-timeline-bar">
             <div class="b3d-timeline-track">
               <div class="b3d-timeline-fill" id="build3dRailFill"></div>
@@ -915,7 +1013,7 @@ export class HowToBuild3DController {
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: Docked Step-by-Step Engineering Dossier & Technical Blueprint -->
+        <!-- RIGHT COLUMN: Docked Step-by-Step Engineering Dossier -->
         <aside class="build3d-dossier-col" id="build3dCard">
           <div class="b3d-card-header">
             <span class="b3d-step-pill" id="b3dStepPill">01 / 10</span>
@@ -925,7 +1023,6 @@ export class HowToBuild3DController {
           <h2 class="b3d-card-title" id="b3dTitle"></h2>
           <p class="b3d-card-sub" id="b3dSub"></p>
 
-          <!-- Scrollable Dossier Content with Custom Step SVG Blueprint -->
           <div class="b3d-sections" id="b3dDossierScroll">
             <div class="b3d-blueprint-card">
               <div class="b3d-blueprint-head" id="b3dLblBlueprint"></div>
@@ -947,6 +1044,11 @@ export class HowToBuild3DController {
               <p id="b3dTextWhy"></p>
             </div>
 
+            <div class="b3d-sec b3d-sec-warn" id="b3dWarnBox">
+              <span class="b3d-sec-lbl" id="b3dLblWarn"></span>
+              <p id="b3dTextWarn"></p>
+            </div>
+
             <div class="b3d-check-box" id="b3dCheckBox"></div>
 
             <div class="b3d-parts-row">
@@ -954,7 +1056,6 @@ export class HowToBuild3DController {
             </div>
           </div>
 
-          <!-- Docked Step Prev / Next Navigation -->
           <div class="b3d-card-nav">
             <button type="button" class="b3d-nav-btn" id="btnB3dPrev"></button>
             <button type="button" class="b3d-nav-btn b3d-nav-primary" id="btnB3dNext"></button>
@@ -973,6 +1074,19 @@ export class HowToBuild3DController {
           <div class="b3d-bom-grid" id="b3dBomGrid"></div>
           <div class="b3d-bom-tools" id="b3dBomTools"></div>
         </div>
+
+        <!-- Full Slide-Over CH1-CH8 Master Wiring & Pinout Matrix Modal -->
+        <div class="build3d-bom-drawer hidden" id="build3dWiringDrawer">
+          <div class="b3d-bom-head">
+            <div>
+              <h3 id="b3dWiringTitle"></h3>
+              <p id="b3dWiringSub"></p>
+            </div>
+            <button type="button" class="b3d-action-btn" id="btnB3dWiringClose"></button>
+          </div>
+          <div class="b3d-wiring-table-wrap" id="b3dWiringTableHost"></div>
+          <div class="b3d-wiring-foot" id="b3dWiringFoot"></div>
+        </div>
       </div>
     `;
 
@@ -985,6 +1099,7 @@ export class HowToBuild3DController {
 
     this.elCamGroup = this.container.querySelector('#build3dCamGroup');
     this.btnAuto = this.container.querySelector('#btnBuild3dAuto');
+    this.btnWiring = this.container.querySelector('#btnBuild3dWiring');
     this.btnBom = this.container.querySelector('#btnBuild3dBom');
     this.btnBack = this.container.querySelector('#btnBuild3dBack');
 
@@ -1001,6 +1116,9 @@ export class HowToBuild3DController {
     this.elTextHow = this.container.querySelector('#b3dTextHow');
     this.elLblWhy = this.container.querySelector('#b3dLblWhy');
     this.elTextWhy = this.container.querySelector('#b3dTextWhy');
+    this.elWarnBox = this.container.querySelector('#b3dWarnBox');
+    this.elLblWarn = this.container.querySelector('#b3dLblWarn');
+    this.elTextWarn = this.container.querySelector('#b3dTextWarn');
     this.elCheckBox = this.container.querySelector('#b3dCheckBox');
     this.elPartsChips = this.container.querySelector('#b3dPartsChips');
     this.btnPrev = this.container.querySelector('#btnB3dPrev');
@@ -1012,6 +1130,13 @@ export class HowToBuild3DController {
     this.elBomGrid = this.container.querySelector('#b3dBomGrid');
     this.elBomTools = this.container.querySelector('#b3dBomTools');
     this.btnBomClose = this.container.querySelector('#btnB3dBomClose');
+
+    this.elWiringDrawer = this.container.querySelector('#build3dWiringDrawer');
+    this.elWiringTitle = this.container.querySelector('#b3dWiringTitle');
+    this.elWiringSub = this.container.querySelector('#b3dWiringSub');
+    this.elWiringTableHost = this.container.querySelector('#b3dWiringTableHost');
+    this.elWiringFoot = this.container.querySelector('#b3dWiringFoot');
+    this.btnWiringClose = this.container.querySelector('#btnB3dWiringClose');
   }
 
   _initThree() {
@@ -1022,8 +1147,8 @@ export class HowToBuild3DController {
     this.scene.background = new THREE.Color(0x07090f);
 
     this.camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 100);
-    this.camera.position.set(0, 3.8, 5.4);
-    this.cameraLookAt = new THREE.Vector3(0, 0.2, 0);
+    this.camera.position.set(0, 4.15, 5.55);
+    this.cameraLookAt = new THREE.Vector3(0, 0.15, 0);
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -1034,17 +1159,16 @@ export class HowToBuild3DController {
     this.renderer.toneMappingExposure = 1.18;
     this.canvasHost.appendChild(this.renderer.domElement);
 
-    // Studio Lighting
-    const hemi = new THREE.HemisphereLight(0xdbeafe, 0x090b10, 0.95);
+    const hemi = new THREE.HemisphereLight(0xdbeafe, 0x090b10, 0.98);
     this.scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xfff7ed, 2.3);
-    keyLight.position.set(4.5, 7.5, 5.5);
+    const keyLight = new THREE.DirectionalLight(0xfff7ed, 2.35);
+    keyLight.position.set(4.5, 7.8, 5.2);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
     keyLight.shadow.camera.near = 1;
     keyLight.shadow.camera.far = 22;
-    const d = 5.2;
+    const d = 5.4;
     keyLight.shadow.camera.left = -d;
     keyLight.shadow.camera.right = d;
     keyLight.shadow.camera.top = d;
@@ -1052,15 +1176,18 @@ export class HowToBuild3DController {
     keyLight.shadow.bias = -0.0005;
     this.scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.15);
-    rimLight.position.set(-5.0, 4.0, -4.5);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.2);
+    rimLight.position.set(-5.0, 4.2, -4.5);
     this.scene.add(rimLight);
 
-    const underLight = new THREE.PointLight(0xe8c476, 1.35, 9);
-    underLight.position.set(0, 0.08, 1.8);
+    const underLight = new THREE.PointLight(0xe8c476, 1.4, 9);
+    underLight.position.set(0, 0.15, 1.9);
     this.scene.add(underLight);
   }
 
+  // -------------------------------------------------------------------------
+  // Procedural Silkscreen Textures (Crisp 3D Printed Engineering Labels)
+  // -------------------------------------------------------------------------
   _makeBrushedMetalTexture() {
     const c = document.createElement('canvas');
     c.width = 256;
@@ -1078,6 +1205,182 @@ export class HowToBuild3DController {
     tex.wrapS = THREE.RepeatWrapping;
     tex.wrapT = THREE.RepeatWrapping;
     return tex;
+  }
+
+  _makePlateUndersideRulerTexture() {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 512;
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, 512, 512);
+
+    // Millimeter grid lines every 25mm (51.2 px)
+    ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+    ctx.lineWidth = 1;
+    for (let i = 1; i < 10; i++) {
+      const p = (i / 10) * 512;
+      ctx.beginPath();
+      ctx.moveTo(p, 8);
+      ctx.lineTo(p, 504);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(8, p);
+      ctx.lineTo(504, p);
+      ctx.stroke();
+    }
+
+    // Outer border & ruler ticks
+    ctx.strokeStyle = 'rgba(232,196,118,0.65)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(6, 6, 500, 500);
+
+    // Edge compass labels (Note: Plane is rotated so when plateRig.rotation.x = PI, top in world = North/South)
+    ctx.fillStyle = '#e8c476';
+    ctx.font = 'bold 17px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('250 mm × 250 mm × 1.0 mm · ALT YÜZ / UNDERSIDE', 256, 252);
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = 'bold 14px monospace';
+    ctx.fillText('P1..P8: 85mm & 165mm (18mm INSET) · T1..T4: 35mm', 256, 276);
+
+    // 4 Foam pad squares (35mm / 250mm = 0.14 => 72 px from corner)
+    const padPx = [
+      { id: 'T1', x: 72, y: 72 },
+      { id: 'T2', x: 440, y: 72 },
+      { id: 'T3', x: 440, y: 440 },
+      { id: 'T4', x: 72, y: 440 },
+    ];
+    padPx.forEach((t) => {
+      ctx.strokeStyle = '#34d399';
+      ctx.fillStyle = 'rgba(52,211,153,0.16)';
+      ctx.lineWidth = 2.5;
+      ctx.fillRect(t.x - 28, t.y - 28, 56, 56);
+      ctx.strokeRect(t.x - 28, t.y - 28, 56, 56);
+      ctx.fillStyle = '#34d399';
+      ctx.font = 'bold 14px monospace';
+      ctx.fillText(t.id, t.x, t.y + 5);
+    });
+
+    // 8 Piezo circles mapped to piezoCoords: u = (x/2.5 + 0.5)*512, v = (z/2.5 + 0.5)*512
+    const pts = [
+      { id: 'P1', x: -0.42, z: -1.04 },
+      { id: 'P2', x: 0.42, z: -1.04 },
+      { id: 'P3', x: 1.04, z: -0.42 },
+      { id: 'P4', x: 1.04, z: 0.42 },
+      { id: 'P5', x: 0.42, z: 1.04 },
+      { id: 'P6', x: -0.42, z: 1.04 },
+      { id: 'P7', x: -1.04, z: 0.42 },
+      { id: 'P8', x: -1.04, z: -0.42 },
+    ];
+    pts.forEach((pt) => {
+      const cx = (pt.x / 2.5 + 0.5) * 512;
+      const cy = (pt.z / 2.5 + 0.5) * 512;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 36, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(232,196,118,0.15)';
+      ctx.fill();
+      ctx.strokeStyle = '#e8c476';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.fillStyle = '#fef08a';
+      ctx.font = 'bold 17px monospace';
+      ctx.fillText(pt.id, cx, cy + 6);
+    });
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = 4;
+    return tex;
+  }
+
+  _makeAmpSilkscreenTexture(title, chText, jackColorHex) {
+    const c = document.createElement('canvas');
+    c.width = 256;
+    c.height = 256;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#065f46';
+    ctx.fillRect(0, 0, 256, 256);
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(8, 8, 240, 240);
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 20px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(title, 128, 36);
+
+    ctx.fillStyle = '#e8c476';
+    ctx.font = 'bold 16px monospace';
+    ctx.fillText(chText, 128, 60);
+
+    // Output terminal labels on right edge (+X local = faces plate)
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 13px monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText('L+ L-', 242, 108);
+    ctx.fillText('R+ R-', 242, 166);
+
+    // DC 24V label at back (-Z local) & AUX IN at front (+Z local)
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f59e0b';
+    ctx.fillText('DC 24V (+ / -)', 128, 22);
+    ctx.fillStyle = jackColorHex;
+    ctx.font = 'bold 15px monospace';
+    ctx.fillText('AUX IN (3.5mm TRS)', 128, 240);
+
+    return new THREE.CanvasTexture(c);
+  }
+
+  _makeDacSilkscreenTexture() {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 256;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#181e2c';
+    ctx.fillRect(0, 0, 512, 256);
+    ctx.strokeStyle = 'rgba(56,189,248,0.45)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(8, 8, 496, 240);
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 24px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('7.1 USB AUDIO DAC · 48kHz', 256, 212);
+
+    const labels = [
+      { txt: '1:FRONT', sub: 'AMP-1', x: 82, col: '#22c55e' },
+      { txt: '2:REAR', sub: 'AMP-2', x: 198, col: '#cbd5e1' },
+      { txt: '3:C/SUB', sub: 'AMP-3', x: 314, col: '#f59e0b' },
+      { txt: '4:SIDE', sub: 'AMP-4', x: 430, col: '#38bdf8' },
+    ];
+    labels.forEach((l) => {
+      ctx.fillStyle = l.col;
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText(l.txt, l.x, 42);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '15px monospace';
+      ctx.fillText(l.sub, l.x, 66);
+    });
+    return new THREE.CanvasTexture(c);
+  }
+
+  _makePsuSilkscreenTexture() {
+    const c = document.createElement('canvas');
+    c.width = 256;
+    c.height = 128;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#14161c';
+    ctx.fillRect(0, 0, 256, 128);
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(6, 6, 244, 116);
+    ctx.fillStyle = '#e8c476';
+    ctx.font = 'bold 26px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('24V DC · 5A', 128, 56);
+    ctx.fillStyle = '#34d399';
+    ctx.font = 'bold 16px monospace';
+    ctx.fillText('CENTER (+) · 120W', 128, 92);
+    return new THREE.CanvasTexture(c);
   }
 
   _makeScreenTexture() {
@@ -1112,23 +1415,19 @@ export class HowToBuild3DController {
 
   _buildSceneModels() {
     // 1. Lab Workbench Desk Surface + Subtle Metric Grid
-    const deskGeo = new THREE.BoxGeometry(11.5, 0.16, 8.5);
-    const deskMat = new THREE.MeshStandardMaterial({
-      color: 0x0b0e15,
-      roughness: 0.85,
-      metalness: 0.12,
-    });
-    const desk = new THREE.Mesh(deskGeo, deskMat);
+    const desk = new THREE.Mesh(
+      new THREE.BoxGeometry(12.0, 0.16, 9.0),
+      new THREE.MeshStandardMaterial({ color: 0x0b0e15, roughness: 0.85, metalness: 0.12 })
+    );
     desk.position.set(0, -0.08, 0);
     desk.receiveShadow = true;
     this.scene.add(desk);
 
-    const grid = new THREE.GridHelper(10, 40, 0x2a3446, 0x151b26);
+    const grid = new THREE.GridHelper(10.5, 42, 0x2a3446, 0x151b26);
     grid.position.y = 0.002;
     this.scene.add(grid);
 
-    // 2. 4× Soft 25mm (0.25 unit) Green EVA / Silicone Isolation Pads
-    // Plate is 2.5 x 2.5 units (250 x 250 mm). 35 mm inset from 1.25 edge => +/- 0.90
+    // 2. 4× Soft 25mm Green EVA / Silicone Isolation Pads (35mm inset => +/-0.90)
     this.padsGroup = new THREE.Group();
     this.scene.add(this.padsGroup);
     this.padCoords = [
@@ -1155,8 +1454,7 @@ export class HowToBuild3DController {
       this.padMeshes.push(m);
     });
 
-    // 3. Rig for Plate + Underside Piezos + Millimeter Marking Overlay + Epoxy Drops + Sand
-    // Normal resting height on top of 0.25m pads = y: 0.265
+    // 3. Rig for Plate + Underside Millimeter Silkscreen + 8 Piezos + Epoxy + Sand
     this.plateRig = new THREE.Group();
     this.plateRig.position.set(0, 0.265, 0);
     this.scene.add(this.plateRig);
@@ -1175,28 +1473,22 @@ export class HowToBuild3DController {
     this.plateMesh.receiveShadow = true;
     this.plateRig.add(this.plateMesh);
 
-    // Millimeter Ruler & Target Circles Overlay on Plate Underside (y = -0.017)
+    // Millimeter Ruler Silkscreen Plane on Plate Underside (visible when plate flips!)
     this.markingGroup = new THREE.Group();
+    const rulerPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.48, 2.48),
+      new THREE.MeshBasicMaterial({
+        map: this._makePlateUndersideRulerTexture(),
+        transparent: true,
+        side: THREE.DoubleSide,
+      })
+    );
+    rulerPlane.rotation.x = Math.PI / 2;
+    rulerPlane.position.y = -0.017;
+    this.markingGroup.add(rulerPlane);
     this.plateRig.add(this.markingGroup);
 
-    // 4 Green Pad Target Squares on Underside
-    this.padCoords.forEach(([px, pz]) => {
-      const sqGeo = new THREE.RingGeometry(0.14, 0.175, 4);
-      sqGeo.rotateX(Math.PI / 2);
-      sqGeo.rotateY(Math.PI / 4);
-      const sqMat = new THREE.MeshBasicMaterial({
-        color: 0x34d399,
-        side: THREE.DoubleSide,
-        transparent: true,
-        opacity: 0.85,
-      });
-      const sq = new THREE.Mesh(sqGeo, sqMat);
-      sq.position.set(px, -0.017, pz);
-      this.markingGroup.add(sq);
-    });
-
     // 4. 8× 35mm Underside Parallel Piezo Discs + Epoxy Layer
-    // 250mm edge: 85mm and 165mm from corner => -0.40 and +0.40 from center; 18mm inset from edge => 1.25 - 0.18 = 1.07
     this.piezoCoords = [
       { id: 'P1', edge: 'N', x: -0.42, z: -1.04, ampIdx: 0, ch: 0 },
       { id: 'P2', edge: 'N', x: 0.42, z: -1.04, ampIdx: 0, ch: 1 },
@@ -1213,92 +1505,62 @@ export class HowToBuild3DController {
     this.waveRings = [];
 
     const brassGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.012, 32);
-    const brassMat = new THREE.MeshStandardMaterial({
-      color: 0xeab308,
-      roughness: 0.25,
-      metalness: 0.88,
-    });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.24, metalness: 0.88 });
     const ceramicGeo = new THREE.CylinderGeometry(0.125, 0.125, 0.008, 32);
-    const ceramicMat = new THREE.MeshStandardMaterial({
-      color: 0xf8fafc,
-      roughness: 0.35,
-      metalness: 0.08,
-    });
+    const ceramicMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35, metalness: 0.08 });
     const epoxyGeo = new THREE.CylinderGeometry(0.165, 0.165, 0.006, 28);
     const epoxyMat = new THREE.MeshStandardMaterial({
       color: 0x38bdf8,
       emissive: 0x0284c7,
       emissiveIntensity: 0.45,
       transparent: true,
-      opacity: 0.82,
+      opacity: 0.85,
       roughness: 0.15,
     });
 
     this.piezoCoords.forEach((pc) => {
-      // Target outline ring on underside
-      const targetRingGeo = new THREE.RingGeometry(0.17, 0.195, 32);
-      targetRingGeo.rotateX(Math.PI / 2);
-      const targetRingMat = new THREE.MeshBasicMaterial({
-        color: 0xe8c476,
-        side: THREE.DoubleSide,
-        transparent: true,
-        opacity: 0.8,
-      });
-      const targetRing = new THREE.Mesh(targetRingGeo, targetRingMat);
-      targetRing.position.set(pc.x, -0.0165, pc.z);
-      this.markingGroup.add(targetRing);
-
-      // Cyan Epoxy layer between plate underside (y = -0.015) and piezo
       const ep = new THREE.Mesh(epoxyGeo, epoxyMat.clone());
       ep.position.set(pc.x, -0.018, pc.z);
       this.plateRig.add(ep);
       this.epoxyDrops.push(ep);
 
-      // Piezo group (brass touches epoxy; white ceramic + red/black solder pads face outward to -y)
       const pGroup = new THREE.Group();
       pGroup.position.set(pc.x, -0.025, pc.z);
-
-      const brass = new THREE.Mesh(brassGeo, brassMat);
-      pGroup.add(brass);
+      pGroup.add(new THREE.Mesh(brassGeo, brassMat));
 
       const ceramic = new THREE.Mesh(ceramicGeo, ceramicMat);
       ceramic.position.y = -0.007;
       pGroup.add(ceramic);
 
-      // Red (+) solder pad on inner white ceramic & Black (-) solder pad on outer brass ring
       const padPos = new THREE.Mesh(
         new THREE.SphereGeometry(0.02, 12, 12),
         new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.3 })
       );
-      padPos.position.set(0.04, -0.012, 0);
+      padPos.position.set(0.05, -0.012, 0);
       pGroup.add(padPos);
 
       const padNeg = new THREE.Mesh(
         new THREE.SphereGeometry(0.02, 12, 12),
         new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 })
       );
-      padNeg.position.set(-0.14, -0.006, 0);
+      padNeg.position.set(-0.145, -0.006, 0);
       pGroup.add(padNeg);
 
       this.plateRig.add(pGroup);
       this.piezoUnits.push(pGroup);
 
-      // Glowing acoustic wave ring for Step 1 & Step 10
       const ringGeo = new THREE.RingGeometry(0.17, 0.21, 32);
       ringGeo.rotateX(-Math.PI / 2);
-      const ringMat = new THREE.MeshBasicMaterial({
-        color: 0xe8c476,
-        transparent: true,
-        opacity: 0,
-        side: THREE.DoubleSide,
-      });
-      const ring = new THREE.Mesh(ringGeo, ringMat);
+      const ring = new THREE.Mesh(
+        ringGeo,
+        new THREE.MeshBasicMaterial({ color: 0xe8c476, transparent: true, opacity: 0, side: THREE.DoubleSide })
+      );
       ring.position.set(pc.x, -0.032, pc.z);
       this.plateRig.add(ring);
       this.waveRings.push(ring);
     });
 
-    // 5. Animated 3D Epoxy Syringe (for Step 5 Underside Bonding)
+    // 5. Animated 3D Epoxy Syringe (Step 5 Underside Bonding)
     this.syringeGroup = new THREE.Group();
     const barrel = new THREE.Mesh(
       new THREE.CylinderGeometry(0.06, 0.06, 0.42, 20),
@@ -1322,95 +1584,33 @@ export class HowToBuild3DController {
     this.syringeGroup.visible = false;
     this.scene.add(this.syringeGroup);
 
-    // 6. Giant 3D Magnified Piezo Disc Cutaway Showcase (for Step 4 Polarity & Soldering)
-    this.giantPiezoGroup = new THREE.Group();
-    this.giantPiezoGroup.position.set(0, 1.05, 0.35);
-    this.giantPiezoGroup.rotation.x = 0.55;
+    // 6. Giant 3D Magnified Piezo Disc + Twisted Pair + Soldering Iron Cutaway (Step 4)
+    this._buildGiantPiezoShowcase();
 
-    const gBrass = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.88, 0.88, 0.045, 48),
-      new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.22, metalness: 0.9 })
-    );
-    this.giantPiezoGroup.add(gBrass);
-
-    const gCeramic = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.62, 0.62, 0.032, 48),
-      new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3, metalness: 0.06 })
-    );
-    gCeramic.position.y = 0.035;
-    this.giantPiezoGroup.add(gCeramic);
-
-    // Solder joints & thick twisted pair leads on Giant Piezo
-    const gPadRed = new THREE.Mesh(
-      new THREE.SphereGeometry(0.075, 20, 20),
-      new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x991b1b, emissiveIntensity: 0.35 })
-    );
-    gPadRed.position.set(0.22, 0.055, 0.08);
-    this.giantPiezoGroup.add(gPadRed);
-
-    const gPadBlk = new THREE.Mesh(
-      new THREE.SphereGeometry(0.075, 20, 20),
-      new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0369a1, emissiveIntensity: 0.35 })
-    );
-    gPadBlk.position.set(-0.72, 0.03, 0.08);
-    this.giantPiezoGroup.add(gPadBlk);
-
-    const redLeadCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.22, 0.055, 0.08),
-      new THREE.Vector3(0.45, 0.14, 0.55),
-      new THREE.Vector3(0.15, 0.1, 1.15),
-    ]);
-    this.giantPiezoGroup.add(
-      new THREE.Mesh(
-        new THREE.TubeGeometry(redLeadCurve, 24, 0.032, 12, false),
-        new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.4 })
-      )
-    );
-
-    const blkLeadCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.72, 0.03, 0.08),
-      new THREE.Vector3(-0.45, 0.12, 0.55),
-      new THREE.Vector3(-0.08, 0.1, 1.15),
-    ]);
-    this.giantPiezoGroup.add(
-      new THREE.Mesh(
-        new THREE.TubeGeometry(blkLeadCurve, 24, 0.032, 12, false),
-        new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.4 })
-      )
-    );
-    this.giantPiezoGroup.visible = false;
-    this.scene.add(this.giantPiezoGroup);
-
-    // 7. 3D Air-Gap Highlight Beam under Plate (for Step 6 Eye-Level Cross-Section)
+    // 7. 3D Air-Gap Highlight Beam under Plate (Step 6 Eye-Level Cross-Section)
     this.airGapBeam = new THREE.Mesh(
       new THREE.BoxGeometry(1.45, 0.19, 0.35),
-      new THREE.MeshBasicMaterial({
-        color: 0x38bdf8,
-        transparent: true,
-        opacity: 0.18,
-      })
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.18 })
     );
     this.airGapBeam.position.set(0, 0.11, 0.95);
     this.airGapBeam.visible = false;
     this.scene.add(this.airGapBeam);
 
-    // 8. 8× 100 Ω 2W Series Protection Resistors mounted around the plate edges
+    // 8. 8× 100 Ω 2W Series Protection Resistors mounted cleanly on perimeter terminal blocks
     this.resistorsGroup = new THREE.Group();
     this.scene.add(this.resistorsGroup);
     this.resistorUnits = [];
-
-    const resLayout = [
-      { x: -0.52, z: -1.48, rotY: 0 },
-      { x: 0.52, z: -1.48, rotY: 0 },
-      { x: 1.48, z: -0.52, rotY: Math.PI / 2 },
-      { x: 1.48, z: 0.52, rotY: Math.PI / 2 },
-      { x: 0.52, z: 1.48, rotY: 0 },
-      { x: -0.52, z: 1.48, rotY: 0 },
-      { x: -1.48, z: 0.52, rotY: Math.PI / 2 },
-      { x: -1.48, z: -0.52, rotY: Math.PI / 2 },
+    this.resLayout = [
+      { id: 'R1', x: -0.45, z: -1.48, rotY: 0, leadIn: [-0.45, -1.36], leadOut: [-0.63, -1.48], gndPass: [-0.45, -1.56] },
+      { id: 'R2', x: 0.45, z: -1.48, rotY: 0, leadIn: [0.45, -1.36], leadOut: [0.27, -1.48], gndPass: [0.45, -1.56] },
+      { id: 'R3', x: 1.48, z: -0.45, rotY: Math.PI / 2, leadIn: [1.36, -0.45], leadOut: [1.62, -0.45], gndPass: [1.56, -0.35] },
+      { id: 'R4', x: 1.48, z: 0.45, rotY: Math.PI / 2, leadIn: [1.36, 0.45], leadOut: [1.62, 0.45], gndPass: [1.56, 0.35] },
+      { id: 'R5', x: 0.45, z: 1.48, rotY: 0, leadIn: [0.45, 1.36], leadOut: [0.63, 1.48], gndPass: [0.45, 1.56] },
+      { id: 'R6', x: -0.45, z: 1.48, rotY: 0, leadIn: [-0.45, 1.36], leadOut: [-0.27, 1.48], gndPass: [-0.45, 1.56] },
+      { id: 'R7', x: -1.48, z: 0.45, rotY: Math.PI / 2, leadIn: [-1.36, 0.45], leadOut: [-1.62, 0.45], gndPass: [-1.56, 0.35] },
+      { id: 'R8', x: -1.48, z: -0.45, rotY: Math.PI / 2, leadIn: [-1.36, -0.45], leadOut: [-1.62, -0.45], gndPass: [-1.56, -0.35] },
     ];
-
-    resLayout.forEach((rl) => {
+    this.resLayout.forEach((rl) => {
       const rUnit = this._createResistorMesh();
       rUnit.position.set(rl.x, 0.08, rl.z);
       rUnit.rotation.y = rl.rotY;
@@ -1418,44 +1618,51 @@ export class HowToBuild3DController {
       this.resistorUnits.push(rUnit);
     });
 
-    // 9. Symmetrical 4× TPA3116D2 Stereo Amplifier Boards (2 on Left, 2 on Right of Plate!)
-    // Amp-1 (North) at (-2.25, -0.58), Amp-4 (West) at (-2.25, +0.58)
-    // Amp-2 (East) at (+2.25, -0.58), Amp-3 (South) at (+2.25, +0.58)
+    // 9. Properly Oriented Symmetrical 4× TPA3116D2 Stereo Amplifier Boards
+    // Left amps (Amp-1, Amp-4) face INWARD (+X -> plate); Right amps (Amp-2, Amp-3) face INWARD (-X -> plate)
     this.ampsGroup = new THREE.Group();
     this.scene.add(this.ampsGroup);
     this.ampUnits = [];
     this.ampCoords = [
-      { x: -2.25, z: -0.62, label: 'AMP-1 (N)' },
-      { x: 2.25, z: -0.62, label: 'AMP-2 (E)' },
-      { x: 2.25, z: 0.62, label: 'AMP-3 (S)' },
-      { x: -2.25, z: 0.62, label: 'AMP-4 (W)' },
+      { x: -2.42, z: -0.68, side: 'L', title: 'AMP-1 · N', chText: 'L:P1  R:P2', jackHex: '#22c55e' },
+      { x: 2.42, z: -0.68, side: 'R', title: 'AMP-2 · E', chText: 'L:P3  R:P4', jackHex: '#cbd5e1' },
+      { x: 2.42, z: 0.68, side: 'R', title: 'AMP-3 · S', chText: 'L:P5  R:P6', jackHex: '#f59e0b' },
+      { x: -2.42, z: 0.68, side: 'L', title: 'AMP-4 · W', chText: 'L:P7  R:P8', jackHex: '#38bdf8' },
     ];
     this.ampCoords.forEach((ac) => {
-      const amp = this._createAmplifierMesh();
+      const amp = this._createAmplifierMesh(ac);
       amp.position.set(ac.x, 0, ac.z);
       this.ampsGroup.add(amp);
       this.ampUnits.push(amp);
     });
 
-    // 10. 24V 5A DC Power Adapter Brick (Back-Left: x = -1.55, z = -1.98)
+    // 10. 24V 5A DC Power Adapter Brick + 1-to-4 DC Splitter Hub (Rear Perimeter)
     this.psuUnit = this._createPowerBrickMesh();
-    this.psuUnit.position.set(-1.55, 0, -1.98);
+    this.psuUnit.position.set(-1.68, 0, -2.25);
     this.ampsGroup.add(this.psuUnit);
 
-    // 11. 7.1 External USB Sound Card (Front-Center: x = 0, z = +1.98)
+    this.dcSplitterHub = new THREE.Mesh(
+      new THREE.BoxGeometry(0.42, 0.14, 0.24),
+      new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.4, metalness: 0.3 })
+    );
+    this.dcSplitterHub.position.set(0, 0.07, -2.25);
+    this.dcSplitterHub.castShadow = true;
+    this.ampsGroup.add(this.dcSplitterHub);
+
+    // 11. 7.1 External USB Sound Card (Front-Center: x = 0, z = +2.22)
     this.dacGroup = new THREE.Group();
     this.scene.add(this.dacGroup);
     this.dacUnit = this._createUsbDacMesh();
-    this.dacUnit.position.set(0, 0, 1.98);
+    this.dacUnit.position.set(0, 0, 2.22);
     this.dacGroup.add(this.dacUnit);
 
-    // 12. 3D Laptop Running PULSE+ (Back-Right: x = +1.45, z = -2.05)
+    // 12. 3D Laptop Running PULSE+ (Back-Right: x = +1.68, z = -2.3)
     this.laptopUnit = this._createLaptopMesh();
-    this.laptopUnit.position.set(1.45, 0, -2.05);
-    this.laptopUnit.rotation.y = -0.22;
+    this.laptopUnit.position.set(1.68, 0, -2.3);
+    this.laptopUnit.rotation.y = -0.24;
     this.dacGroup.add(this.laptopUnit);
 
-    // 13. Realistic Color-Coded 3D Spline Wires
+    // 13. Zero-Clipping Perimeter Cable Splines + Animated Electrical Flow Pulses
     this._buildWiringSplines();
 
     // 14. 12,000 3D Ballistic Quartz Sand Grains on Top of the Plate
@@ -1465,102 +1672,230 @@ export class HowToBuild3DController {
     this._initCalloutPins();
   }
 
+  _buildGiantPiezoShowcase() {
+    this.giantPiezoGroup = new THREE.Group();
+    this.giantPiezoGroup.position.set(0, 0.92, 0.15);
+    this.giantPiezoGroup.rotation.x = 0.52;
+
+    // Brass disc (Ø35 mm scaled up)
+    const gBrass = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.95, 0.95, 0.05, 56),
+      new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.22, metalness: 0.9 })
+    );
+    this.giantPiezoGroup.add(gBrass);
+
+    // White PZT ceramic disc (Ø25 mm scaled up)
+    const gCeramic = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.66, 0.66, 0.036, 56),
+      new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3, metalness: 0.06 })
+    );
+    gCeramic.position.y = 0.04;
+    this.giantPiezoGroup.add(gCeramic);
+
+    // Shiny silver solder fillets + Red (+) and Black/Cyan (−) pads
+    const solderMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.95, roughness: 0.15 });
+    const f1 = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 20), solderMat);
+    f1.scale.set(1.1, 0.65, 1.1);
+    f1.position.set(0.45, 0.06, 0.06);
+    this.giantPiezoGroup.add(f1);
+
+    const f2 = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 20), solderMat);
+    f2.scale.set(1.1, 0.65, 1.1);
+    f2.position.set(-0.78, 0.035, 0.06);
+    this.giantPiezoGroup.add(f2);
+
+    // Helical Twisted-Pair 22 AWG Red (+) and Cyan/Black (−) Wires!
+    const redPts = [new THREE.Vector3(0.45, 0.07, 0.06), new THREE.Vector3(0.55, 0.14, 0.45)];
+    const blkPts = [new THREE.Vector3(-0.78, 0.04, 0.06), new THREE.Vector3(-0.52, 0.12, 0.45)];
+    for (let i = 0; i <= 14; i++) {
+      const t = i / 14;
+      const z = 0.65 + t * 1.15;
+      const ang = t * Math.PI * 5;
+      const r = 0.045;
+      redPts.push(new THREE.Vector3(Math.cos(ang) * r, 0.1 + Math.sin(ang) * r, z));
+      blkPts.push(new THREE.Vector3(Math.cos(ang + Math.PI) * r, 0.1 + Math.sin(ang + Math.PI) * r, z));
+    }
+    this.giantPiezoGroup.add(
+      new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(redPts), 64, 0.03, 10, false),
+        new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.4 })
+      )
+    );
+    this.giantPiezoGroup.add(
+      new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(blkPts), 64, 0.03, 10, false),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.4 })
+      )
+    );
+
+    // 3D Soldering Iron demonstrating gentle <2s touch on the ceramic edge!
+    this.solderIron = new THREE.Group();
+    const handle = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.06, 0.07, 0.72, 16),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 })
+    );
+    handle.position.y = 0.76;
+    this.solderIron.add(handle);
+    const shaft = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.025, 0.032, 0.4, 16),
+      new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.9, roughness: 0.25 })
+    );
+    shaft.position.y = 0.22;
+    this.solderIron.add(shaft);
+    const ironTip = new THREE.Mesh(
+      new THREE.ConeGeometry(0.025, 0.16, 16),
+      new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.7, metalness: 0.85 })
+    );
+    ironTip.rotation.x = Math.PI;
+    ironTip.position.y = -0.04;
+    this.solderIron.add(ironTip);
+    this.solderIron.position.set(0.55, 0.22, 0.06);
+    this.solderIron.rotation.z = -0.45;
+    this.giantPiezoGroup.add(this.solderIron);
+
+    this.giantPiezoGroup.visible = false;
+    this.scene.add(this.giantPiezoGroup);
+  }
+
   _createResistorMesh() {
     const g = new THREE.Group();
-    // Small terminal carrier base
+    // 2-pole screw barrier block base
     const base = new THREE.Mesh(
-      new THREE.BoxGeometry(0.34, 0.03, 0.14),
-      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 })
+      new THREE.BoxGeometry(0.38, 0.04, 0.2),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65 })
     );
     base.position.y = -0.04;
     g.add(base);
 
-    const bodyGeo = new THREE.CylinderGeometry(0.038, 0.038, 0.22, 16);
+    // Blue 2W Metal Film Resistor Body
+    const bodyGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.22, 16);
     bodyGeo.rotateZ(Math.PI / 2);
-    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.35, metalness: 0.1 });
-    g.add(new THREE.Mesh(bodyGeo, bodyMat));
+    g.add(new THREE.Mesh(bodyGeo, new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.35, metalness: 0.1 })));
 
-    const leadGeo = new THREE.CylinderGeometry(0.009, 0.009, 0.36, 10);
+    const leadGeo = new THREE.CylinderGeometry(0.01, 0.01, 0.36, 10);
     leadGeo.rotateZ(Math.PI / 2);
-    const leadMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.9, roughness: 0.2 });
-    g.add(new THREE.Mesh(leadGeo, leadMat));
+    g.add(new THREE.Mesh(leadGeo, new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.9, roughness: 0.2 })));
 
-    // Color bands: Brown, Black, Brown, Gold (100 Ohm)
+    // 100 Ohm Color Bands: Brown, Black, Brown, Gold
     const bandColors = [0x78350f, 0x09090b, 0x78350f, 0xeab308];
     [-0.06, -0.02, 0.02, 0.07].forEach((bx, idx) => {
-      const bGeo = new THREE.CylinderGeometry(0.041, 0.041, 0.018, 16);
+      const bGeo = new THREE.CylinderGeometry(0.043, 0.043, 0.018, 16);
       bGeo.rotateZ(Math.PI / 2);
-      const bMat = new THREE.MeshStandardMaterial({ color: bandColors[idx], roughness: 0.3 });
-      const b = new THREE.Mesh(bGeo, bMat);
+      const b = new THREE.Mesh(bGeo, new THREE.MeshStandardMaterial({ color: bandColors[idx], roughness: 0.3 }));
       b.position.x = bx;
       g.add(b);
+    });
+
+    // Brass screw terminals at both ends of the block
+    const screwGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.02, 12);
+    const screwMat = new THREE.MeshStandardMaterial({ color: 0xe8c476, metalness: 0.9, roughness: 0.25 });
+    [
+      [-0.14, 0.05],
+      [0.14, 0.05],
+      [-0.14, -0.06],
+      [0.14, -0.06],
+    ].forEach(([sx, sz]) => {
+      const s = new THREE.Mesh(screwGeo, screwMat);
+      s.position.set(sx, -0.015, sz);
+      g.add(s);
     });
     return g;
   }
 
-  _createAmplifierMesh() {
+  _createAmplifierMesh(ac) {
     const g = new THREE.Group();
-    // Green PCB
+    const inwardSign = ac.side === 'L' ? 1 : -1; // Left amps have speaker terminals at +X; Right amps at -X
+
+    // Green PCB with custom silkscreen top texture
+    const pcbTex = this._makeAmpSilkscreenTexture(ac.title, ac.chText, ac.jackHex);
+    const pcbSideMat = new THREE.MeshStandardMaterial({ color: 0x064e3b, roughness: 0.5 });
+    const pcbTopMat = new THREE.MeshStandardMaterial({ map: pcbTex, roughness: 0.42, metalness: 0.15 });
     const pcb = new THREE.Mesh(
-      new THREE.BoxGeometry(0.84, 0.035, 0.78),
-      new THREE.MeshStandardMaterial({ color: 0x065f46, roughness: 0.45, metalness: 0.2 })
+      new THREE.BoxGeometry(0.88, 0.036, 0.84),
+      [pcbSideMat, pcbSideMat, pcbTopMat, pcbSideMat, pcbSideMat, pcbSideMat]
     );
     pcb.position.y = 0.04;
     pcb.castShadow = true;
     g.add(pcb);
 
-    // Finned Black Aluminum Heatsink
+    // Finned Black Aluminum Heatsink (center)
     const hs = new THREE.Mesh(
-      new THREE.BoxGeometry(0.36, 0.16, 0.34),
+      new THREE.BoxGeometry(0.32, 0.15, 0.3),
       new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.35, metalness: 0.85 })
     );
-    hs.position.set(0, 0.13, 0);
+    hs.position.set(0, 0.125, 0);
     hs.castShadow = true;
     g.add(hs);
 
-    // 2 Copper Toroid Inductors
-    const torGeo = new THREE.TorusGeometry(0.07, 0.026, 12, 24);
+    // 2 Copper Toroid Inductors next to speaker terminals
+    const torGeo = new THREE.TorusGeometry(0.062, 0.024, 12, 24);
     torGeo.rotateX(Math.PI / 2);
     const torMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.3, metalness: 0.88 });
     [-0.18, 0.18].forEach((tz) => {
       const tor = new THREE.Mesh(torGeo, torMat);
-      tor.position.set(-0.26, 0.09, tz);
+      tor.position.set(inwardSign * 0.22, 0.09, tz);
       g.add(tor);
     });
 
-    // 2 Electrolytic Capacitors
-    const capGeo = new THREE.CylinderGeometry(0.055, 0.055, 0.16, 16);
+    // 2 Blue Electrolytic Filter Capacitors
+    const capGeo = new THREE.CylinderGeometry(0.052, 0.052, 0.16, 16);
     const capMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.3, metalness: 0.4 });
-    [-0.2, 0.2].forEach((cz) => {
+    [-0.18, 0.18].forEach((cz) => {
       const cap = new THREE.Mesh(capGeo, capMat);
-      cap.position.set(0.24, 0.13, cz);
+      cap.position.set(-inwardSign * 0.23, 0.13, cz);
       g.add(cap);
     });
 
-    // Blue Screw Terminal Block
+    // Blue 4-Pin Speaker Output Screw Terminal Block (faces INWARD toward plate!)
     const term = new THREE.Mesh(
-      new THREE.BoxGeometry(0.12, 0.11, 0.44),
-      new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.4 })
+      new THREE.BoxGeometry(0.13, 0.11, 0.5),
+      new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.38 })
     );
-    term.position.set(-0.35, 0.1, 0);
+    term.position.set(inwardSign * 0.37, 0.1, 0);
     g.add(term);
 
-    // 3 Gold Volume / Tone Knobs
+    // 4 Brass Screw Heads on top of Speaker Terminal Block (L+, L-, R+, R-)
+    const scGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.015, 12);
+    const scMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, metalness: 0.9, roughness: 0.2 });
+    [-0.18, -0.06, 0.06, 0.18].forEach((sz) => {
+      const s = new THREE.Mesh(scGeo, scMat);
+      s.position.set(inwardSign * 0.37, 0.16, sz);
+      g.add(s);
+    });
+
+    // 3.5mm Stereo AUX Input Socket (on FRONT edge +Z facing 7.1 DAC!)
+    const auxJack = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.042, 0.042, 0.09, 16),
+      new THREE.MeshStandardMaterial({ color: new THREE.Color(ac.jackHex), roughness: 0.35 })
+    );
+    auxJack.rotation.x = Math.PI / 2;
+    auxJack.position.set(0, 0.085, 0.42);
+    g.add(auxJack);
+
+    // 24V DC Barrel Power Jack (on REAR edge -Z facing 24V PSU Splitter!)
+    const dcJack = new THREE.Mesh(
+      new THREE.BoxGeometry(0.12, 0.11, 0.13),
+      new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.5 })
+    );
+    dcJack.position.set(0, 0.09, -0.39);
+    g.add(dcJack);
+
+    // 3 Gold Volume / Bass / Treble Knobs on OUTER edge
     const knobGeo = new THREE.CylinderGeometry(0.036, 0.036, 0.07, 16);
     knobGeo.rotateZ(Math.PI / 2);
     const knobMat = new THREE.MeshStandardMaterial({ color: 0xe8c476, roughness: 0.25, metalness: 0.9 });
     [-0.2, 0, 0.2].forEach((kz) => {
       const k = new THREE.Mesh(knobGeo, knobMat);
-      k.position.set(0.43, 0.085, kz);
+      k.position.set(-inwardSign * 0.44, 0.085, kz);
       g.add(k);
     });
 
-    // Power LED
+    // Green Power LED
     const led = new THREE.Mesh(
       new THREE.SphereGeometry(0.022, 10, 10),
       new THREE.MeshBasicMaterial({ color: 0x34d399 })
     );
-    led.position.set(0.32, 0.075, 0);
+    led.position.set(-inwardSign * 0.32, 0.08, 0.28);
     g.add(led);
 
     return g;
@@ -1568,35 +1903,25 @@ export class HowToBuild3DController {
 
   _createPowerBrickMesh() {
     const g = new THREE.Group();
+    const topMat = new THREE.MeshStandardMaterial({ map: this._makePsuSilkscreenTexture(), roughness: 0.45 });
+    const sideMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.55, metalness: 0.2 });
     const box = new THREE.Mesh(
-      new THREE.BoxGeometry(0.95, 0.24, 0.48),
-      new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.55, metalness: 0.2 })
+      new THREE.BoxGeometry(1.02, 0.24, 0.52),
+      [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]
     );
     box.position.y = 0.12;
     box.castShadow = true;
     g.add(box);
-
-    const badge = new THREE.Mesh(
-      new THREE.BoxGeometry(0.55, 0.01, 0.22),
-      new THREE.MeshBasicMaterial({ color: 0xe8c476 })
-    );
-    badge.position.set(0, 0.245, 0);
-    g.add(badge);
-
-    const led = new THREE.Mesh(
-      new THREE.SphereGeometry(0.025, 10, 10),
-      new THREE.MeshBasicMaterial({ color: 0x34d399 })
-    );
-    led.position.set(0.36, 0.245, 0.14);
-    g.add(led);
     return g;
   }
 
   _createUsbDacMesh() {
     const g = new THREE.Group();
+    const topMat = new THREE.MeshStandardMaterial({ map: this._makeDacSilkscreenTexture(), roughness: 0.35, metalness: 0.45 });
+    const sideMat = new THREE.MeshStandardMaterial({ color: 0x1e2433, roughness: 0.4, metalness: 0.65 });
     const chassis = new THREE.Mesh(
-      new THREE.BoxGeometry(1.15, 0.2, 0.52),
-      new THREE.MeshStandardMaterial({ color: 0x1e2433, roughness: 0.35, metalness: 0.65 })
+      new THREE.BoxGeometry(1.36, 0.2, 0.58),
+      [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]
     );
     chassis.position.y = 0.1;
     chassis.castShadow = true;
@@ -1606,16 +1931,16 @@ export class HowToBuild3DController {
       new THREE.CylinderGeometry(0.11, 0.11, 0.06, 24),
       new THREE.MeshStandardMaterial({ color: 0xe8c476, roughness: 0.25, metalness: 0.88 })
     );
-    wheel.position.set(0, 0.22, 0);
+    wheel.position.set(0, 0.22, 0.08);
     g.add(wheel);
 
-    // 4 Color-Coded 3.5mm Stereo Jacks: Green, Black, Orange, Grey
+    // 4 Color-Coded 3.5mm Stereo Jacks: Green (Front), Black/Silver (Rear), Orange (Cen/Sub), Cyan (Side)
     const jackColors = [0x22c55e, 0x94a3b8, 0xf59e0b, 0x38bdf8];
-    const jackGeo = new THREE.CylinderGeometry(0.036, 0.036, 0.06, 16);
+    const jackGeo = new THREE.CylinderGeometry(0.038, 0.038, 0.07, 16);
     jackGeo.rotateX(Math.PI / 2);
-    [-0.39, -0.13, 0.13, 0.39].forEach((jx, idx) => {
+    [-0.45, -0.15, 0.15, 0.45].forEach((jx, idx) => {
       const j = new THREE.Mesh(jackGeo, new THREE.MeshStandardMaterial({ color: jackColors[idx], roughness: 0.3 }));
-      j.position.set(jx, 0.1, -0.27);
+      j.position.set(jx, 0.1, -0.3);
       g.add(j);
     });
     return g;
@@ -1653,6 +1978,10 @@ export class HowToBuild3DController {
     return g;
   }
 
+  // -------------------------------------------------------------------------
+  // Zero-Clipping Perimeter Cable Routing (ALL 16 Piezo Leads + 16 Amp BTL
+  // Wires + 1-to-4 DC Power + 4 Color-Coded TRS AUX + USB + Live Flow Pulses)
+  // -------------------------------------------------------------------------
   _buildWiringSplines() {
     this.piezoWiresGroup = new THREE.Group();
     this.ampWiresGroup = new THREE.Group();
@@ -1661,82 +1990,220 @@ export class HowToBuild3DController {
     this.scene.add(this.ampWiresGroup);
     this.scene.add(this.dacWiresGroup);
 
-    const resPositions = [
-      [-0.52, -1.48],
-      [0.52, -1.48],
-      [1.48, -0.52],
-      [1.48, 0.52],
-      [0.52, 1.48],
-      [-0.52, 1.48],
-      [-1.48, 0.52],
-      [-1.48, -0.52],
+    this.flowPulses = []; // { curve, mesh, group, speed, offset }
+
+    const redMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.4 });
+    const blkMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.4 });
+
+    const addCable = (parent, pts, radius, mat, pulseColor = null, speed = 0.45) => {
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 28, radius, 8, false), mat);
+      parent.add(mesh);
+      if (pulseColor !== null) {
+        const dot = new THREE.Mesh(
+          new THREE.SphereGeometry(radius * 2.1, 10, 10),
+          new THREE.MeshBasicMaterial({ color: pulseColor })
+        );
+        parent.add(dot);
+        this.flowPulses.push({ curve, mesh: dot, parent, speed, offset: Math.random() });
+      }
+    };
+
+    // 1. Piezos (underside) -> 8× 100 Ω 2W Resistor Terminal Blocks (BOTH Red + & Cyan/Black −!)
+    this.piezoCoords.forEach((pc, idx) => {
+      const rl = this.resLayout[idx];
+      // Red (+) wire drops smoothly into 20mm air gap and enters resistor leadIn
+      addCable(
+        this.piezoWiresGroup,
+        [
+          new THREE.Vector3(pc.x, 0.23, pc.z),
+          new THREE.Vector3(pc.x * 1.16, 0.08, pc.z * 1.16),
+          new THREE.Vector3(rl.leadIn[0], 0.08, rl.leadIn[1]),
+          new THREE.Vector3(rl.x, 0.08, rl.z),
+        ],
+        0.013,
+        redMat,
+        0xfca5a5,
+        0.55
+      );
+
+      // Black/Cyan (−) independent BTL return runs alongside to pass-through terminal
+      addCable(
+        this.piezoWiresGroup,
+        [
+          new THREE.Vector3(pc.x + 0.05, 0.23, pc.z + 0.05),
+          new THREE.Vector3(pc.x * 1.16 + 0.05, 0.05, pc.z * 1.16 + 0.05),
+          new THREE.Vector3(rl.gndPass[0], 0.05, rl.gndPass[1]),
+        ],
+        0.011,
+        blkMat
+      );
+    });
+
+    // 2. 8× Resistor Terminal Blocks -> Exact Amp BTL Screw Terminals (L+/L− & R+/R−) via Perimeter Channels!
+    this.piezoCoords.forEach((pc, idx) => {
+      const rl = this.resLayout[idx];
+      const ac = this.ampCoords[pc.ampIdx];
+      const inwardSign = ac.side === 'L' ? 1 : -1;
+      const termX = ac.x + inwardSign * 0.37;
+      const zPos = ac.z + (pc.ch === 0 ? -0.18 : 0.06);
+      const zNeg = ac.z + (pc.ch === 0 ? -0.06 : 0.18);
+
+      // Clean perimeter waypoints so NO wire ever clips through the plate or foam pads!
+      let midPtsPos = [];
+      let midPtsNeg = [];
+      if (pc.edge === 'N') {
+        // Route behind north edge (z = -1.68) over to Amp-1 on the Left (-2.42, -0.68)
+        midPtsPos = [
+          new THREE.Vector3(rl.leadOut[0], 0.05, -1.64),
+          new THREE.Vector3(-1.74, 0.05, -1.62),
+          new THREE.Vector3(-1.82, 0.06, zPos),
+        ];
+        midPtsNeg = [
+          new THREE.Vector3(rl.gndPass[0], 0.035, -1.72),
+          new THREE.Vector3(-1.8, 0.035, -1.7),
+          new THREE.Vector3(-1.88, 0.05, zNeg),
+        ];
+      } else if (pc.edge === 'E') {
+        // Direct short span from East resistors (x=1.48) to Amp-2 on Right (x=2.42)
+        midPtsPos = [new THREE.Vector3(1.82, 0.06, (rl.z + zPos) * 0.5)];
+        midPtsNeg = [new THREE.Vector3(1.82, 0.04, (rl.gndPass[1] + zNeg) * 0.5)];
+      } else if (pc.edge === 'S') {
+        // Route along front perimeter (z = +1.64) over to Amp-3 on Right (+2.42, +0.68)
+        midPtsPos = [
+          new THREE.Vector3(rl.leadOut[0], 0.05, 1.64),
+          new THREE.Vector3(1.74, 0.05, 1.62),
+          new THREE.Vector3(1.82, 0.06, zPos),
+        ];
+        midPtsNeg = [
+          new THREE.Vector3(rl.gndPass[0], 0.035, 1.72),
+          new THREE.Vector3(1.8, 0.035, 1.7),
+          new THREE.Vector3(1.88, 0.05, zNeg),
+        ];
+      } else {
+        // West edge: direct short span from West resistors (x=-1.48) to Amp-4 on Left (x=-2.42)
+        midPtsPos = [new THREE.Vector3(-1.82, 0.06, (rl.z + zPos) * 0.5)];
+        midPtsNeg = [new THREE.Vector3(-1.82, 0.04, (rl.gndPass[1] + zNeg) * 0.5)];
+      }
+
+      addCable(
+        this.ampWiresGroup,
+        [new THREE.Vector3(rl.leadOut[0], 0.08, rl.leadOut[1]), ...midPtsPos, new THREE.Vector3(termX, 0.1, zPos)],
+        0.013,
+        redMat,
+        0xef4444,
+        0.5
+      );
+      addCable(
+        this.ampWiresGroup,
+        [new THREE.Vector3(rl.gndPass[0], 0.05, rl.gndPass[1]), ...midPtsNeg, new THREE.Vector3(termX, 0.1, zNeg)],
+        0.011,
+        blkMat
+      );
+    });
+
+    // 3. 24V 5A PSU (-1.68, -2.25) -> 1-to-4 DC Splitter Hub (0, -2.25) -> All 4 Amps Rear DC Jacks (Zero Plate Clipping!)
+    const psuMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35 });
+    addCable(
+      this.ampWiresGroup,
+      [new THREE.Vector3(-1.17, 0.08, -2.25), new THREE.Vector3(-0.21, 0.07, -2.25)],
+      0.022,
+      psuMat,
+      0xfef08a,
+      0.6
+    );
+    const dcRoutes = [
+      // Amp-1 (-2.42, -0.68) rear DC jack at (-2.42, -1.07)
+      [new THREE.Vector3(-0.18, 0.07, -2.2), new THREE.Vector3(-2.42, 0.05, -2.02), new THREE.Vector3(-2.42, 0.09, -1.07)],
+      // Amp-2 (+2.42, -0.68) rear DC jack at (+2.42, -1.07)
+      [new THREE.Vector3(0.18, 0.07, -2.2), new THREE.Vector3(2.42, 0.05, -2.02), new THREE.Vector3(2.42, 0.09, -1.07)],
+      // Amp-3 (+2.42, +0.68) outer-right channel around Amp-2 to (+2.42, +0.29)
+      [
+        new THREE.Vector3(0.2, 0.07, -2.24),
+        new THREE.Vector3(3.08, 0.04, -1.85),
+        new THREE.Vector3(3.08, 0.04, 0.12),
+        new THREE.Vector3(2.42, 0.09, 0.29),
+      ],
+      // Amp-4 (-2.42, +0.68) outer-left channel around Amp-1 to (-2.42, +0.29)
+      [
+        new THREE.Vector3(-0.2, 0.07, -2.24),
+        new THREE.Vector3(-3.08, 0.04, -1.85),
+        new THREE.Vector3(-3.08, 0.04, 0.12),
+        new THREE.Vector3(-2.42, 0.09, 0.29),
+      ],
     ];
+    dcRoutes.forEach((pts) => addCable(this.ampWiresGroup, pts, 0.015, psuMat, 0xf59e0b, 0.42));
 
-    const redMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.45 });
-    const blkMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.45 });
-
-    // 1. Piezos -> 8x 100 Ohm Resistors
-    this.piezoCoords.forEach((pc, idx) => {
-      const [rx, rz] = resPositions[idx];
-      const pStart = new THREE.Vector3(pc.x, 0.22, pc.z);
-      const pMid = new THREE.Vector3((pc.x + rx) * 0.5, 0.07, (pc.z + rz) * 0.5);
-      const pEnd = new THREE.Vector3(rx, 0.08, rz);
-      const curve = new THREE.CatmullRomCurve3([pStart, pMid, pEnd]);
-      this.piezoWiresGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 18, 0.013, 8, false), redMat));
-
-      // Return black GND wire
-      const curveGnd = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(pc.x + 0.04, 0.22, pc.z + 0.04),
-        new THREE.Vector3((pc.x + rx) * 0.5 + 0.05, 0.05, (pc.z + rz) * 0.5 + 0.04),
-        new THREE.Vector3(rx + 0.05, 0.06, rz + 0.04),
-      ]);
-      this.piezoWiresGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curveGnd, 18, 0.011, 8, false), blkMat));
+    // 4. 7.1 USB Sound Card (0, +2.22) -> 4 Color-Coded 3.5mm TRS Stereo AUX Cables -> Front AUX IN of each Amp!
+    const auxRoutes = [
+      // 1: Green (Front L/R) -> Amp-1 (-2.42, -0.26) around outer-left
+      {
+        col: 0x22c55e,
+        pts: [
+          new THREE.Vector3(-0.45, 0.1, 1.92),
+          new THREE.Vector3(-1.55, 0.04, 1.95),
+          new THREE.Vector3(-3.18, 0.04, 1.4),
+          new THREE.Vector3(-3.18, 0.04, -0.15),
+          new THREE.Vector3(-2.42, 0.085, -0.26),
+        ],
+      },
+      // 2: Silver/Black (Rear L/R) -> Amp-2 (+2.42, -0.26) around outer-right
+      {
+        col: 0x94a3b8,
+        pts: [
+          new THREE.Vector3(-0.15, 0.1, 1.92),
+          new THREE.Vector3(1.55, 0.04, 1.95),
+          new THREE.Vector3(3.18, 0.04, 1.4),
+          new THREE.Vector3(3.18, 0.04, -0.15),
+          new THREE.Vector3(2.42, 0.085, -0.26),
+        ],
+      },
+      // 3: Orange (Cen/Sub) -> Amp-3 (+2.42, +1.1) front-right
+      {
+        col: 0xf59e0b,
+        pts: [
+          new THREE.Vector3(0.15, 0.1, 1.92),
+          new THREE.Vector3(1.65, 0.04, 1.85),
+          new THREE.Vector3(2.42, 0.06, 1.45),
+          new THREE.Vector3(2.42, 0.085, 1.1),
+        ],
+      },
+      // 4: Cyan/Grey (Side L/R) -> Amp-4 (-2.42, +1.1) front-left
+      {
+        col: 0x38bdf8,
+        pts: [
+          new THREE.Vector3(0.45, 0.1, 1.92),
+          new THREE.Vector3(-1.35, 0.04, 2.08),
+          new THREE.Vector3(-2.42, 0.06, 1.55),
+          new THREE.Vector3(-2.42, 0.085, 1.1),
+        ],
+      },
+    ];
+    auxRoutes.forEach((ar) => {
+      addCable(
+        this.dacWiresGroup,
+        ar.pts,
+        0.016,
+        new THREE.MeshStandardMaterial({ color: ar.col, roughness: 0.35 }),
+        ar.col,
+        0.38
+      );
     });
 
-    // 2. 8x Resistors -> 4x Amplifiers + 24V PSU Splitter Cables
-    this.piezoCoords.forEach((pc, idx) => {
-      const [rx, rz] = resPositions[idx];
-      const ampCoord = this.ampCoords[pc.ampIdx];
-      const start = new THREE.Vector3(rx, 0.08, rz);
-      const mid = new THREE.Vector3((rx + ampCoord.x) * 0.5, 0.04, (rz + ampCoord.z) * 0.5);
-      const end = new THREE.Vector3(ampCoord.x, 0.09, ampCoord.z + (pc.ch === 0 ? -0.14 : 0.14));
-      const curve = new THREE.CatmullRomCurve3([start, mid, end]);
-      this.ampWiresGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 20, 0.013, 8, false), redMat));
-    });
-
-    // 24V DC Power Splitter (1-to-4 from PSU at (-1.55, -1.98) to all 4 amps)
-    const psuMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.4 });
-    this.ampCoords.forEach((ac) => {
-      const curve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-1.55, 0.1, -1.75),
-        new THREE.Vector3((ac.x - 1.55) * 0.5, 0.03, (ac.z - 1.75) * 0.5),
-        new THREE.Vector3(ac.x, 0.08, ac.z),
-      ]);
-      this.ampWiresGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 20, 0.015, 8, false), psuMat));
-    });
-
-    // 3. 7.1 USB Sound Card (0, 1.98) -> 4 Amplifiers (Color-coded Green, Grey, Orange, Cyan)
-    const auxColors = [0x22c55e, 0x94a3b8, 0xf59e0b, 0x38bdf8];
-    const jackXs = [-0.39, -0.13, 0.13, 0.39];
-    this.ampCoords.forEach((ac, idx) => {
-      const mat = new THREE.MeshStandardMaterial({ color: auxColors[idx], roughness: 0.35 });
-      const curve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(jackXs[idx], 0.1, 1.72),
-        new THREE.Vector3(ac.x * 0.65, 0.04, 1.35),
-        new THREE.Vector3(ac.x, 0.09, ac.z),
-      ]);
-      this.dacWiresGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 22, 0.016, 8, false), mat));
-    });
-
-    // USB Cable from 7.1 DAC (0.58, 0.1, 1.98) to Laptop (1.45, 0.04, -2.05)
-    const usbMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.3 });
-    const usbCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.58, 0.1, 1.98),
-      new THREE.Vector3(2.85, 0.04, 1.25),
-      new THREE.Vector3(2.85, 0.04, -1.25),
-      new THREE.Vector3(1.45, 0.04, -1.65),
-    ]);
-    this.dacWiresGroup.add(new THREE.Mesh(new THREE.TubeGeometry(usbCurve, 32, 0.018, 8, false), usbMat));
+    // 5. Blue USB Cable from 7.1 DAC (0.68, 0.1, 2.22) around far right edge to Laptop (1.68, 0.04, -1.9)
+    addCable(
+      this.dacWiresGroup,
+      [
+        new THREE.Vector3(0.68, 0.1, 2.22),
+        new THREE.Vector3(3.38, 0.04, 1.75),
+        new THREE.Vector3(3.38, 0.04, -1.55),
+        new THREE.Vector3(2.15, 0.04, -1.9),
+      ],
+      0.02,
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.3 }),
+      0x7dd3fc,
+      0.5
+    );
   }
 
   _buildSandParticles() {
@@ -1745,7 +2212,6 @@ export class HowToBuild3DController {
     this.sandScattered = new Float32Array(N * 2);
     this.sandTarget3 = new Float32Array(N * 2);
 
-    // Rasterize crisp "3" mask on an offscreen canvas
     const c = document.createElement('canvas');
     c.width = 128;
     c.height = 128;
@@ -1785,19 +2251,12 @@ export class HowToBuild3DController {
 
     this.sandGeo = new THREE.BufferGeometry();
     this.sandGeo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
-    this.sandMat = new THREE.PointsMaterial({
-      color: 0xf5d996,
-      size: 0.022,
-      transparent: true,
-      opacity: 0.92,
-    });
+    this.sandMat = new THREE.PointsMaterial({ color: 0xf5d996, size: 0.022, transparent: true, opacity: 0.92 });
     this.sandPoints = new THREE.Points(this.sandGeo, this.sandMat);
     this.plateRig.add(this.sandPoints);
   }
 
   _initCalloutPins() {
-    // Each pin specifies `steps`: array of step indices (0..9) where this pin is relevant.
-    // That way only 2-3 clean, non-overlapping callout pins appear on any step!
     this.calloutDefs = [
       {
         id: 'plate',
@@ -1811,8 +2270,8 @@ export class HowToBuild3DController {
         pos: new THREE.Vector3(-0.9, 0.14, 0.9),
         steps: [1, 2, 5],
         color: 'mint',
-        tr: 'P-03 · 4× 25 mm Sünger Takoz (Köşeden 35 mm İçeride)',
-        en: 'P-03 · 4× 25 mm Foam Pads (35 mm Inset from Corners)',
+        tr: 'P-03 · 4× 25 mm Sünger Takoz (35 mm İçeride)',
+        en: 'P-03 · 4× 25 mm Foam Pads (35 mm Inset)',
       },
       {
         id: 'airgap',
@@ -1820,41 +2279,49 @@ export class HowToBuild3DController {
         steps: [2, 5],
         color: 'cyan',
         tr: '20 mm Hava Boşluğu (Piezolar Masaya Değmez!)',
-        en: '20 mm Air Clearance (Piezos Never Touch Desk!)',
+        en: '20 mm Air Clearance (Piezos Float Free!)',
       },
       {
         id: 'polarity_pos',
-        pos: new THREE.Vector3(0.28, 1.15, 0.45),
+        pos: new THREE.Vector3(0.45, 1.15, 0.25),
         steps: [3],
-        tr: 'Kırmızı Kablo (+) → İç Beyaz PZT Seramik Yüzey',
-        en: 'Red Wire (+) → Inner White PZT Ceramic Circle',
+        tr: 'Kırmızı (+) → Beyaz Seramik Kenarı (320°C, <2 sn)',
+        en: 'Red (+) → White Ceramic Rim (320°C, <2s)',
       },
       {
         id: 'polarity_neg',
-        pos: new THREE.Vector3(-0.72, 1.02, 0.45),
+        pos: new THREE.Vector3(-0.78, 0.98, 0.25),
         steps: [3],
         color: 'cyan',
-        tr: 'Siyah Kablo (− GND) → Dış Sarı Pirinç Halka',
-        en: 'Black Wire (− GND) → Outer Yellow Brass Ring',
+        tr: 'Siyah (− BTL) → Dış Sarı Pirinç Halka (Kazı & Lehimle)',
+        en: 'Black (− BTL) → Outer Brass Rim (Scrape & Solder)',
       },
       {
         id: 'piezos',
-        pos: new THREE.Vector3(0.42, 0.25, 1.04),
-        steps: [0, 4, 5],
+        pos: new THREE.Vector3(0.42, 0.65, 1.04),
+        steps: [4],
         color: 'cyan',
-        tr: 'P-02 · 8× 35 mm Piezo (ALT YÜZEYE Paralel Epoksi)',
-        en: 'P-02 · 8× 35 mm Piezos (Parallel Epoxy on UNDERSIDE)',
+        tr: 'P-02 · Düz Pirinç Yüz Yapışır · Lehimli Yüz Dışarı Bakar',
+        en: 'P-02 · Flat Brass Bonds Flush · Solder Faces Outward',
+      },
+      {
+        id: 'piezos_side',
+        pos: new THREE.Vector3(0.42, 0.24, 1.04),
+        steps: [5],
+        color: 'cyan',
+        tr: '8× 35 mm Piezo (Alttan Paralel · Gevşek U Kablo Kavisi)',
+        en: '8× 35 mm Piezos (Underside Parallel · Slack U-Loop)',
       },
       {
         id: 'resistors',
-        pos: new THREE.Vector3(0.52, 0.15, 1.48),
+        pos: new THREE.Vector3(0.45, 0.16, 1.48),
         steps: [6],
-        tr: 'P-04 · 8× 100 Ω 2W Seri Koruma Direnci (+ Hattında)',
-        en: 'P-04 · 8× 100 Ω 2W Series Protection Resistors (on + Line)',
+        tr: 'P-04 · 100 Ω 2W Seri (+ Hattında) · Siyah (−) Dirençsiz BTL',
+        en: 'P-04 · 100 Ω 2W Series (+ Line) · Black (−) Direct BTL',
       },
       {
         id: 'ampsL',
-        pos: new THREE.Vector3(-2.25, 0.28, 0),
+        pos: new THREE.Vector3(-2.42, 0.3, 0),
         steps: [0, 7],
         color: 'mint',
         tr: 'P-05 · Amfi-1 (Kuzey P1-P2) & Amfi-4 (Batı P7-P8)',
@@ -1862,7 +2329,7 @@ export class HowToBuild3DController {
       },
       {
         id: 'ampsR',
-        pos: new THREE.Vector3(2.25, 0.28, 0),
+        pos: new THREE.Vector3(2.42, 0.3, 0),
         steps: [7],
         color: 'mint',
         tr: 'P-05 · Amfi-2 (Doğu P3-P4) & Amfi-3 (Güney P5-P6)',
@@ -1870,25 +2337,25 @@ export class HowToBuild3DController {
       },
       {
         id: 'psu',
-        pos: new THREE.Vector3(-1.55, 0.3, -1.98),
+        pos: new THREE.Vector3(-0.85, 0.28, -2.25),
         steps: [7],
-        tr: 'P-06 · 24V 5A DC Güç Adaptörü + 4’lü Dağıtıcı',
-        en: 'P-06 · 24V 5A DC Power Brick + 1-to-4 Splitter',
+        tr: 'P-06 · 24V 5A Adaptör → 1→4 DC Ahtapot (Merkez +24V)',
+        en: 'P-06 · 24V 5A Brick → 1→4 DC Splitter (Center +24V)',
       },
       {
         id: 'dac',
-        pos: new THREE.Vector3(0, 0.28, 1.98),
+        pos: new THREE.Vector3(0, 0.3, 2.22),
         steps: [0, 8],
         color: 'cyan',
-        tr: 'P-07 · 7.1 USB Ses Kartı (Yeşil/Siyah/Turuncu/Gri Jak)',
-        en: 'P-07 · 7.1 USB Sound Card (Green/Black/Orange/Grey Jacks)',
+        tr: 'P-07 · 7.1 USB DAC (Yeşil/Siyah/Turuncu/Gri TRS Jak)',
+        en: 'P-07 · 7.1 USB DAC (Green/Black/Orange/Grey TRS Jacks)',
       },
       {
         id: 'laptop',
-        pos: new THREE.Vector3(1.45, 0.72, -2.05),
+        pos: new THREE.Vector3(1.68, 0.72, -2.3),
         steps: [8, 9],
-        tr: 'Bilgisayar · PULSE+ 48 kHz 8 Kanal Faz-Senkron Sentez',
-        en: 'Laptop · PULSE+ 48 kHz 8-Channel Phase-Locked Synth',
+        tr: 'Bilgisayar · PULSE+ 48 kHz 8 Kanal (Bass Filtresi KAPALI)',
+        en: 'Laptop · PULSE+ 48 kHz 8-Ch (Bass Crossover OFF)',
       },
     ];
 
@@ -1903,10 +2370,8 @@ export class HowToBuild3DController {
   }
 
   _bindEvents() {
-    // 1. Wheel listener on the 3D Stage & Timeline (while allowing normal scrolling inside the right dossier text!)
     this._onWheel = (e) => {
-      if (this.bomOpen) return;
-      // If user is scrolling inside the dossier text column and it has scroll room, let them read comfortably
+      if (this.bomOpen || this.wiringOpen) return;
       const inDossier = e.target.closest('#b3dDossierScroll');
       if (inDossier) {
         const atTop = inDossier.scrollTop <= 0 && e.deltaY < 0;
@@ -1924,7 +2389,6 @@ export class HowToBuild3DController {
     };
     this.elViewport.addEventListener('wheel', this._onWheel, { passive: false });
 
-    // 2. Drag to Orbit 3D Scene
     this.canvasHost.addEventListener('pointerdown', (e) => {
       this.isDragging = true;
       this.dragStart.x = e.clientX;
@@ -1937,7 +2401,7 @@ export class HowToBuild3DController {
       const dy = e.clientY - this.dragStart.y;
       this.dragStart.x = e.clientX;
       this.dragStart.y = e.clientY;
-      this.userYaw = clamp(this.userYaw - dx * 0.006, -1.35, 1.35);
+      this.userYaw = clamp(this.userYaw - dx * 0.006, -1.45, 1.45);
       this.userPitch = clamp(this.userPitch + dy * 0.005, -0.45, 0.65);
     });
     const endDrag = () => {
@@ -1946,7 +2410,6 @@ export class HowToBuild3DController {
     this.canvasHost.addEventListener('pointerup', endDrag);
     this.canvasHost.addEventListener('pointercancel', endDrag);
 
-    // 3. Camera Preset Buttons
     this.elCamGroup.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-cam]');
       if (!btn) return;
@@ -1959,20 +2422,21 @@ export class HowToBuild3DController {
         this.jumpToStep(4, true);
       } else if (this.cameraPreset === 'side' && Math.round(this.targetProgress) !== 5) {
         this.jumpToStep(5, true);
+      } else if (this.cameraPreset === 'elec' && Math.round(this.targetProgress) < 7) {
+        this.jumpToStep(8, true);
       }
       this._syncCamPresetButtons();
     });
 
-    // 4. Auto-Play Tour, BOM Drawer & Back to Studio
     this.btnAuto.addEventListener('click', () => {
       this.autoPlay = !this.autoPlay;
-      if (this.autoPlay && this.targetProgress >= 8.95) {
-        this.targetProgress = 0;
-      }
+      if (this.autoPlay && this.targetProgress >= 8.95) this.targetProgress = 0;
       this._syncTopButtons();
     });
 
     this.btnBom.addEventListener('click', () => {
+      this.wiringOpen = false;
+      this.elWiringDrawer.classList.add('hidden');
       this.bomOpen = !this.bomOpen;
       this.elBomDrawer.classList.toggle('hidden', !this.bomOpen);
     });
@@ -1981,11 +2445,21 @@ export class HowToBuild3DController {
       this.elBomDrawer.classList.add('hidden');
     });
 
+    this.btnWiring.addEventListener('click', () => {
+      this.bomOpen = false;
+      this.elBomDrawer.classList.add('hidden');
+      this.wiringOpen = !this.wiringOpen;
+      this.elWiringDrawer.classList.toggle('hidden', !this.wiringOpen);
+    });
+    this.btnWiringClose.addEventListener('click', () => {
+      this.wiringOpen = false;
+      this.elWiringDrawer.classList.add('hidden');
+    });
+
     this.btnBack.addEventListener('click', () => {
       if (typeof this.onBackToStudio === 'function') this.onBackToStudio();
     });
 
-    // 5. Prev / Next Step Buttons
     this.btnPrev.addEventListener('click', () => {
       this.autoPlay = false;
       this.jumpToStep(Math.max(0, Math.round(this.targetProgress) - 1));
@@ -2000,9 +2474,16 @@ export class HowToBuild3DController {
       }
     });
 
-    // 6. Keyboard Left/Right/Up/Down navigation
     this._onKeyDown = (e) => {
-      if (this.container.classList.contains('hidden') || this.bomOpen) return;
+      if (this.container.classList.contains('hidden')) return;
+      if (e.key === 'Escape' && (this.bomOpen || this.wiringOpen)) {
+        this.bomOpen = false;
+        this.wiringOpen = false;
+        this.elBomDrawer.classList.add('hidden');
+        this.elWiringDrawer.classList.add('hidden');
+        return;
+      }
+      if (this.bomOpen || this.wiringOpen) return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         e.preventDefault();
         this.autoPlay = false;
@@ -2025,9 +2506,7 @@ export class HowToBuild3DController {
 
   jumpToStep(idx, keepPreset = false) {
     this.targetProgress = clamp(idx, 0, 9);
-    if (!keepPreset) {
-      this.cameraPreset = 'auto';
-    }
+    if (!keepPreset) this.cameraPreset = 'auto';
     this.userYaw = 0;
     this.userPitch = 0;
     this._syncCamPresetButtons();
@@ -2072,14 +2551,15 @@ export class HowToBuild3DController {
       this.elCamGroup.querySelector('[data-cam="under"]').textContent = c.camUnder;
       this.elCamGroup.querySelector('[data-cam="closeup"]').textContent = c.camCloseup;
       this.elCamGroup.querySelector('[data-cam="elec"]').textContent = c.camElec;
+      this.btnWiring.textContent = c.wiringBtn;
       this.btnBom.textContent = c.bomBtn;
       this.btnBack.textContent = c.backStudio;
       this.elLblBlueprint.textContent = c.secBlueprint;
       this.elLblWhat.textContent = c.secWhat;
       this.elLblHow.textContent = c.secHow;
       this.elLblWhy.textContent = c.secWhy;
+      this.elLblWarn.textContent = c.secWarn;
 
-      // Render 10 timeline stops in the docked bottom timeline bar
       this.elRailStops.innerHTML = stages
         .map(
           (st, i) => `
@@ -2103,6 +2583,7 @@ export class HowToBuild3DController {
       });
 
       this._renderBomDrawer();
+      this._renderWiringDrawer();
       this._syncTopButtons();
       this._syncCamPresetButtons();
     }
@@ -2115,13 +2596,18 @@ export class HowToBuild3DController {
     this.elBlueprintHost.innerHTML = getStepBlueprintSVG(this.activeStepIdx, this.lang);
     this.elTextWhat.textContent = st.what;
 
-    // Render step-by-step numbered paragraphs cleanly
     this.elTextHow.innerHTML = st.how
       .split('\n')
       .map((line) => `<div class="b3d-how-item">${line}</div>`)
       .join('');
 
     this.elTextWhy.textContent = st.why;
+    if (st.warn) {
+      this.elWarnBox.classList.remove('hidden');
+      this.elTextWarn.textContent = st.warn;
+    } else {
+      this.elWarnBox.classList.add('hidden');
+    }
     this.elCheckBox.textContent = st.check;
 
     if (this.elDossierScroll) {
@@ -2140,6 +2626,8 @@ export class HowToBuild3DController {
 
     this.elPartsChips.querySelectorAll('[data-open-bom]').forEach((chip) => {
       chip.addEventListener('click', () => {
+        this.wiringOpen = false;
+        this.elWiringDrawer.classList.add('hidden');
         this.bomOpen = true;
         this.elBomDrawer.classList.remove('hidden');
       });
@@ -2160,7 +2648,7 @@ export class HowToBuild3DController {
     const list = BUILD_BOM[this.lang] || BUILD_BOM.tr;
     this.elBomTitle.textContent = c.bomTitle;
     this.elBomSub.textContent = c.bomSub;
-    this.btnBomClose.textContent = c.bomClose;
+    this.btnBomClose.textContent = c.modalClose;
     this.elBomTools.innerHTML = `<strong>🛠️</strong> ${c.toolsLine}`;
 
     this.elBomGrid.innerHTML = list
@@ -2181,65 +2669,90 @@ export class HowToBuild3DController {
       .join('');
   }
 
+  _renderWiringDrawer() {
+    const c = this._copy();
+    const rows = WIRING_MATRIX[this.lang] || WIRING_MATRIX.tr;
+    this.elWiringTitle.textContent = c.wiringTitle;
+    this.elWiringSub.textContent = c.wiringSub;
+    this.btnWiringClose.textContent = c.modalClose;
+    this.elWiringFoot.textContent = c.wiringFoot;
+
+    const headCells = c.wiringCols.map((col) => `<th>${col}</th>`).join('');
+    const bodyRows = rows
+      .map(
+        (r) => `
+        <tr>
+          <td class="w-ch">${r.ch}</td>
+          <td>${r.pos}</td>
+          <td>${r.jack}</td>
+          <td>${r.trs}</td>
+          <td class="w-amp">${r.amp}</td>
+          <td class="w-res">${r.res}</td>
+          <td class="w-piezo">${r.piezo}</td>
+        </tr>
+      `
+      )
+      .join('');
+
+    this.elWiringTableHost.innerHTML = `
+      <table class="b3d-wiring-table">
+        <thead><tr>${headCells}</tr></thead>
+        <tbody>${bodyRows}</tbody>
+      </table>
+    `;
+  }
+
   // -------------------------------------------------------------------------
   // Continuous 10-Stage 3D Animation Choreography (`progress` in 0.0 .. 9.0)
   // -------------------------------------------------------------------------
   _updateSceneForProgress(p, dt) {
     this.clock += dt;
 
-    // 0: Overview (0)
-    // 1: Plate & Millimeter Grid (1) -> Plate flips upside down to show bottom ruler coordinates
-    // 2: 4x 2.5cm Isolation Pads (2) -> Plate right-side up lowering onto 4 green pads
-    // 3: Piezo (+/-) Soldering Cutaway (3) -> Giant 3D Piezo Cutaway center stage
-    // 4: Underside Parallel Epoxy Bond (4) -> Plate flipped 180°, syringe + 8 piezos landing
-    // 5: Eye-Level Side Cross-Section (5) -> Plate on pads, 20mm air gap beam, ±z bending wave
-    // 6: 8x 100 Ohm Resistors (6) -> Resistors + twisted-pair wires
-    // 7: 4x TPA3116D2 Amps & 24V PSU (7) -> Symmetrical left/right amps + power splitter
-    // 8: 7.1 USB Sound Card & Laptop (8) -> Front 7.1 DAC + color-coded AUX cables + Laptop
-    // 9: Live Sand Synthesis "3" (9) -> Full wave rings + 12,000 sand grains forming "3"
+    const isOverview = 1 - smoothstep(0.0, 0.72, p);
+    const inGiantPiezoStep = smoothstep(2.45, 2.85, p) * (1 - smoothstep(3.2, 3.6, p));
 
-    const isOverview = 1 - smoothstep(0.0, 0.75, p);
-
-    // Plate flip state: flipped upside-down (PI) during Step 2 (p≈1, marking underside) and Step 5 (p≈4, gluing piezos)
+    // Plate flip state: flipped upside-down (PI) during Step 2 (p≈1, marking) and Step 5 (p≈4, gluing)
     const flipStep2 = smoothstep(0.45, 0.9, p) * (1 - smoothstep(1.35, 1.85, p));
     const flipStep5 = smoothstep(3.35, 3.85, p) * (1 - smoothstep(4.35, 4.85, p));
     const flipFactor = Math.max(flipStep2, flipStep5);
 
+    // Hide/slide plate & pads cleanly out of the way during Step 4 (Giant Piezo Soldering Showcase)
+    const stageMainVis = 1 - inGiantPiezoStep;
+    this.plateRig.visible = stageMainVis > 0.05;
     this.plateRig.rotation.x = flipFactor * Math.PI;
-    // Lift plate higher when flipped or during pad placement
     const padDropLift = (1 - smoothstep(1.6, 2.2, p)) * smoothstep(1.1, 1.5, p) * 0.45;
-    this.plateRig.position.y = lerp(0.265, 0.65, flipFactor) + padDropLift;
+    this.plateRig.position.y = lerp(0.265, 0.65, flipFactor) + padDropLift - inGiantPiezoStep * 1.4;
 
-    // Underside millimeter coordinate markings visible in Step 2 (p≈1) and Step 5 (p≈4)
     this.markingGroup.visible = flipFactor > 0.05;
 
-    // 4 Foam pads visibility: visible in Step 1 (overview), and from Step 3 (p>=1.5) onward
-    const padsVis = Math.max(isOverview, smoothstep(1.4, 2.0, p));
+    // 4 Foam pads visibility
+    const padsVis = Math.max(isOverview, smoothstep(1.4, 2.0, p)) * stageMainVis;
     this.padMeshes.forEach((m, idx) => {
       const sc = clamp(padsVis * 1.15 - idx * 0.04, 0, 1);
       m.scale.setScalar(Math.max(0.001, sc));
       m.visible = sc > 0.01;
     });
 
-    // Giant 3D Piezo Cutaway (Step 4: p ≈ 3.0)
-    const giantVis = smoothstep(2.4, 2.85, p) * (1 - smoothstep(3.2, 3.65, p));
-    this.giantPiezoGroup.visible = giantVis > 0.01;
-    this.giantPiezoGroup.scale.setScalar(Math.max(0.001, giantVis));
+    // Giant 3D Piezo Soldering Showcase (Step 4: p ≈ 3.0)
+    this.giantPiezoGroup.visible = inGiantPiezoStep > 0.01;
+    this.giantPiezoGroup.scale.setScalar(Math.max(0.001, inGiantPiezoStep));
     if (this.giantPiezoGroup.visible) {
-      this.giantPiezoGroup.rotation.y = Math.sin(this.clock * 0.9) * 0.25;
+      this.giantPiezoGroup.rotation.y = Math.sin(this.clock * 0.65) * 0.22;
+      // Gently animate soldering iron touching pad for <2s then lifting
+      const touch = Math.max(0, Math.sin(this.clock * 2.2));
+      this.solderIron.position.y = 0.24 - touch * 0.12;
     }
 
-    // 8 Underside Piezos & Cyan Epoxy Drops (visible in Overview p=0, and from Step 5 p>=3.4 onward)
+    // 8 Underside Piezos & Cyan Epoxy Drops
     const piezoAssemble = smoothstep(3.45, 4.15, p);
     const piezoVis = Math.max(isOverview, piezoAssemble);
 
-    // Animated 3D Epoxy Syringe orbiting over the 8 piezo zones during Step 5 (p ≈ 3.5..4.3)
+    // Animated 3D Epoxy Syringe over the 8 piezo zones during Step 5 (p ≈ 3.5..4.3)
     const syringeVis = smoothstep(3.45, 3.75, p) * (1 - smoothstep(4.25, 4.55, p));
     this.syringeGroup.visible = syringeVis > 0.02;
     if (this.syringeGroup.visible) {
       const activePIdx = Math.floor((this.clock * 1.8) % this.piezoCoords.length);
       const targetPc = this.piezoCoords[activePIdx];
-      // Since plateRig is flipped by PI around X, world Z of piezo is -targetPc.z and world Y is ~0.68
       this.syringeGroup.position.x = lerp(this.syringeGroup.position.x, targetPc.x, 0.14);
       this.syringeGroup.position.z = lerp(this.syringeGroup.position.z, -targetPc.z, 0.14);
       this.syringeGroup.position.y = 0.72 + Math.sin(this.clock * 6) * 0.04;
@@ -2261,8 +2774,8 @@ export class HowToBuild3DController {
     this.airGapBeam.visible = airBeamVis > 0.02;
     this.airGapBeam.material.opacity = airBeamVis * (0.16 + 0.08 * Math.sin(this.clock * 4));
 
-    // 8× 100 Ohm Resistors & Piezo Wires (Overview or Step 7: p >= 5.5)
-    const resVis = Math.max(isOverview, smoothstep(5.45, 6.15, p));
+    // 8× 100 Ω Resistors & Piezo Wires (Overview or Step 7: p >= 5.5)
+    const resVis = Math.max(isOverview, smoothstep(5.45, 6.15, p)) * stageMainVis;
     this.resistorsGroup.visible = resVis > 0.01;
     this.piezoWiresGroup.visible = resVis > 0.15;
     this.resistorUnits.forEach((ru, idx) => {
@@ -2271,8 +2784,8 @@ export class HowToBuild3DController {
       ru.position.y = lerp(0.32, 0.08, sc);
     });
 
-    // 4× TPA3116D2 Amplifiers & 24V Power Brick (Overview or Step 8: p >= 6.5)
-    const ampVis = Math.max(isOverview, smoothstep(6.45, 7.15, p));
+    // 4× TPA3116D2 Amplifiers, 24V Brick & 1-to-4 DC Splitter (Overview or Step 8: p >= 6.5)
+    const ampVis = Math.max(isOverview, smoothstep(6.45, 7.15, p)) * stageMainVis;
     this.ampsGroup.visible = ampVis > 0.01;
     this.ampWiresGroup.visible = ampVis > 0.2;
     this.ampUnits.forEach((au, idx) => {
@@ -2281,15 +2794,23 @@ export class HowToBuild3DController {
       au.position.y = lerp(0.45, 0, sc);
     });
     this.psuUnit.scale.setScalar(Math.max(0.001, ampVis));
+    this.dcSplitterHub.scale.setScalar(Math.max(0.001, ampVis));
 
     // 7.1 USB Sound Card & Laptop (Overview or Step 9: p >= 7.5)
-    const dacVis = Math.max(isOverview, smoothstep(7.45, 8.15, p));
+    const dacVis = Math.max(isOverview, smoothstep(7.45, 8.15, p)) * stageMainVis;
     this.dacGroup.visible = dacVis > 0.01;
     this.dacWiresGroup.visible = dacVis > 0.25;
     this.dacUnit.scale.setScalar(Math.max(0.001, dacVis));
     this.laptopUnit.scale.setScalar(Math.max(0.001, dacVis));
 
-    // Vertical (±z) Plate Bending Animation (active in Step 1 Overview, Step 6 Eye-Level Cross-Section, and Step 10 Live Sand)
+    // Animated Signal Flow Pulses along active cables!
+    this.flowPulses.forEach((fp) => {
+      if (!fp.parent.visible) return;
+      const t = (this.clock * fp.speed + fp.offset) % 1.0;
+      fp.curve.getPointAt(t, fp.mesh.position);
+    });
+
+    // Vertical (±z) Plate Bending Animation
     const bendStrength = Math.max(
       isOverview * 0.45,
       smoothstep(4.5, 5.0, p) * (1 - smoothstep(5.3, 5.7, p)) * 1.15,
@@ -2317,12 +2838,12 @@ export class HowToBuild3DController {
         return;
       }
       ring.visible = true;
-      const pulse = ((this.clock * 1.6 + idx * 0.15) % 1.0);
+      const pulse = (this.clock * 1.6 + idx * 0.15) % 1.0;
       ring.scale.setScalar(1 + pulse * 0.9);
       ring.material.opacity = (1 - pulse) * 0.65 * ringStrength;
     });
 
-    // 12,000 3D Ballistic Sand Grains (visible in Overview p=0 and Step 10 p>=8.2)
+    // 12,000 3D Ballistic Sand Grains
     const sandVis = Math.max(isOverview, smoothstep(8.15, 8.55, p));
     this.sandPoints.visible = sandVis > 0.02 && flipFactor < 0.1;
     if (this.sandPoints.visible) {
@@ -2345,45 +2866,44 @@ export class HowToBuild3DController {
   }
 
   _updateCamera(p) {
-    // 10 Camera Keyframes (Centered around the symmetrical workbench so nothing ever clips!)
     const keyframes = [
-      // 0: Full Symmetrical Workbench Overview
-      { pos: [0.0, 4.15, 5.45], look: [0.0, 0.15, 0.0] },
+      // 0: Full Symmetrical Workbench Overview (fits amps, PSU, DAC, laptop cleanly!)
+      { pos: [0.0, 4.75, 6.25], look: [0.0, 0.12, 0.0] },
       // 1: Top-Down Close-up on Flipped Plate Underside Millimeter Grid
-      { pos: [0.0, 3.25, 1.55], look: [0.0, 0.55, 0.0] },
+      { pos: [0.0, 3.4, 1.35], look: [0.0, 0.62, 0.0] },
       // 2: 4× 2.5cm Green Corner Isolation Pads Close-Up
-      { pos: [2.15, 1.25, 2.45], look: [0.0, 0.18, 0.0] },
-      // 3: Giant 3D Piezo Disc (+ White Ceramic / - Brass Ring) Cutaway Showcase
-      { pos: [0.0, 1.75, 2.45], look: [0.0, 1.02, 0.35] },
+      { pos: [2.15, 1.25, 2.5], look: [0.0, 0.18, 0.0] },
+      // 3: Giant Isolated 3D Piezo Disc + Twisted Pair + Soldering Iron Cutaway
+      { pos: [0.0, 1.75, 2.55], look: [0.0, 0.9, 0.35] },
       // 4: Flipped Underside Parallel Epoxy Bonding + Animated Syringe
-      { pos: [0.0, 2.85, 2.05], look: [0.0, 0.62, 0.0] },
+      { pos: [0.0, 2.95, 2.0], look: [0.0, 0.62, 0.0] },
       // 5: Exact Eye-Level Side Cross-Section (20mm Air Gap + ±z Bending!)
-      { pos: [0.0, 0.24, 3.05], look: [0.0, 0.21, 0.0] },
-      // 6: 8× 100 Ohm 2W Series Protection Resistors & Twisted Pairs
-      { pos: [1.65, 2.35, 3.15], look: [0.0, 0.14, 0.35] },
-      // 7: Symmetrical 4× TPA3116D2 Stereo Amplifiers & 24V Power Splitter
-      { pos: [0.0, 3.65, 4.65], look: [0.0, 0.15, -0.15] },
-      // 8: 7.1 USB Sound Card Front Jacks & Laptop
-      { pos: [0.65, 2.75, 4.75], look: [0.15, 0.2, 0.35] },
+      { pos: [0.0, 0.24, 3.1], look: [0.0, 0.2, 0.0] },
+      // 6: 8× 100 Ω 2W Series Protection Resistors & Independent BTL Wires
+      { pos: [1.65, 2.55, 3.3], look: [0.0, 0.12, 0.3] },
+      // 7: Symmetrical 4× TPA3116D2 Stereo Amplifiers, 1-to-4 DC Splitter & BTL Speaker Wires
+      { pos: [0.0, 4.45, 5.15], look: [0.0, 0.12, -0.25] },
+      // 8: 7.1 USB Sound Card Color-Coded TRS Cables & Laptop
+      { pos: [0.45, 3.75, 5.65], look: [0.0, 0.15, 0.35] },
       // 9: Live 3D Ballistic Quartz Sand Forming Digit "3" on Plate
-      { pos: [0.0, 2.85, 2.55], look: [0.0, 0.26, 0.0] },
+      { pos: [0.0, 2.95, 2.6], look: [0.0, 0.26, 0.0] },
     ];
 
     let targetPos;
     let targetLook;
 
     if (this.cameraPreset === 'side') {
-      targetPos = new THREE.Vector3(0.0, 0.24, 3.05);
-      targetLook = new THREE.Vector3(0.0, 0.21, 0.0);
+      targetPos = new THREE.Vector3(0.0, 0.24, 3.1);
+      targetLook = new THREE.Vector3(0.0, 0.2, 0.0);
     } else if (this.cameraPreset === 'under') {
-      targetPos = new THREE.Vector3(0.0, 2.85, 2.05);
+      targetPos = new THREE.Vector3(0.0, 2.95, 2.0);
       targetLook = new THREE.Vector3(0.0, 0.62, 0.0);
     } else if (this.cameraPreset === 'closeup') {
-      targetPos = new THREE.Vector3(0.0, 1.75, 2.45);
-      targetLook = new THREE.Vector3(0.0, 1.02, 0.35);
+      targetPos = new THREE.Vector3(0.0, 1.75, 2.55);
+      targetLook = new THREE.Vector3(0.0, 0.9, 0.35);
     } else if (this.cameraPreset === 'elec') {
-      targetPos = new THREE.Vector3(0.0, 3.75, 4.75);
-      targetLook = new THREE.Vector3(0.0, 0.15, 0.1);
+      targetPos = new THREE.Vector3(0.0, 4.6, 5.75);
+      targetLook = new THREE.Vector3(0.0, 0.12, 0.05);
     } else {
       const i0 = clamp(Math.floor(p), 0, 9);
       const i1 = clamp(i0 + 1, 0, 9);
@@ -2402,15 +2922,14 @@ export class HowToBuild3DController {
       );
     }
 
-    // Auto-Aspect Distance Scaling: guarantees the 3D scene never clips horizontally on narrow viewports!
+    // Auto-Aspect Distance Scaling so models never clip on narrow screens
     const aspect = this.camera.aspect || 1.35;
-    const aspectPullback = aspect < 1.28 ? clamp(1.28 / Math.max(0.65, aspect), 1.0, 1.45) : 1.0;
+    const aspectPullback = aspect < 1.32 ? clamp(1.32 / Math.max(0.65, aspect), 1.0, 1.55) : 1.0;
 
-    // Apply user drag orbit offset + aspect pullback
     const offset = targetPos.clone().sub(targetLook).multiplyScalar(aspectPullback);
     const radius = offset.length();
-    let theta = Math.atan2(offset.x, offset.z) + this.userYaw;
-    let phi = clamp(Math.asin(clamp(offset.y / Math.max(0.001, radius), -0.98, 0.98)) + this.userPitch, -0.1, 1.42);
+    const theta = Math.atan2(offset.x, offset.z) + this.userYaw;
+    const phi = clamp(Math.asin(clamp(offset.y / Math.max(0.001, radius), -0.98, 0.98)) + this.userPitch, -0.08, 1.42);
 
     const finalPos = new THREE.Vector3(
       targetLook.x + radius * Math.cos(phi) * Math.sin(theta),
@@ -2439,9 +2958,9 @@ export class HowToBuild3DController {
         p.el.style.opacity = '0';
         return;
       }
-      // Clamp safely inside the dedicated 3D stage box so pins never touch edges
-      const sx = clamp((v.x * 0.5 + 0.5) * w, 110, w - 110);
-      const sy = clamp((-v.y * 0.5 + 0.5) * h, 36, h - 36);
+      const padX = Math.min(175, w * 0.24);
+      const sx = clamp((v.x * 0.5 + 0.5) * w, padX, w - padX);
+      const sy = clamp((-v.y * 0.5 + 0.5) * h, 42, h - 54);
       p.el.style.opacity = '1';
       p.el.style.transform = `translate3d(${Math.round(sx)}px, ${Math.round(sy)}px, 0) translate(-50%, -100%)`;
     });
@@ -2454,7 +2973,7 @@ export class HowToBuild3DController {
       return;
     }
 
-    if (this.autoPlay && !this.bomOpen) {
+    if (this.autoPlay && !this.bomOpen && !this.wiringOpen) {
       this.targetProgress += 0.0042;
       if (this.targetProgress >= 9) {
         this.targetProgress = 9;
